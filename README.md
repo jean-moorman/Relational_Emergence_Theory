@@ -18,7 +18,7 @@ and the whitepapers.
 | `Quarantine/` | modules removed from the build (kept for the record; not part of `lake build`) |
 | `scripts/axiom_audit.py` | checks that every declaration of a module depends only on `propext`, `Classical.choice` and `Quot.sound` |
 | `docs/` | `00_RESEARCH_GUIDE.md` (the canonical framework), `00_LEAN_ORIENTATION.md` (a map of the Lean substrate and its traps), `foundational_math.md`, and the native articulations: `riemann-self-coincidence.md`, `yang-mills-mass-gap.md`, `navier_stokes.md`, `empirical-physics.md`, `cosmological-constant-self-address.md`, `matter-mass-horizon.md` |
-| `whitepapers/` | *Foundations from Nothing* (mathematics; PDF and HTML), *Deriving foundational physics from one theorem about Nothing* (PDF and HTML), and the living whitepaper draft |
+| `whitepapers/` | *Foundations from Nothing* (mathematics; PDF and HTML) and *Deriving foundational physics from one theorem about Nothing* (PDF and HTML) |
 
 Start with `docs/00_RESEARCH_GUIDE.md`, then `docs/00_LEAN_ORIENTATION.md`.
 
