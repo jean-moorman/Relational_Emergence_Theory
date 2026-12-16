@@ -2,7 +2,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Equiv.Defs
 import RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 import RET.Foundations.GroundedRoutes.Correspondences.FourierXBSPontryagin
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.META.ADirlockDiscipline
 
 -- # A-C-BRIDGE-MACRO-MICRO-EXCHANGE-RATE (Round 5 second module)
@@ -47,7 +47,7 @@ namespace RET.Foundations.GroundedRoutes.Correspondences.CExchangeRate
 
 open RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 open RET.Foundations.GroundedRoutes.Correspondences.FourierXBSPontryagin
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- §2 — Bridge-macro substrate (PIVOT-BRIDGE.macro: 2D spatial-surface)
@@ -266,9 +266,9 @@ def honest_scope_flag_ggg4_exponent_consumed : Unit := ()
 --     currently realized; Planck-unit c = 1 forced; SI dimensionful value
 --     conditional.
 --   Adj 10 per-view dual-route citation:
---     * Bridge-leg dual-route: WS6 Part YY + IRCCoupling.ircB + A164
+--     * Bridge-leg dual-route: WS6 Part YY + IntrinsicRecursiveCoupling.ircB + A164
 --       PIVOT-BRIDGE substrate.
---     * Spectral-leg dual-route: IRCCoupling.ircS + WS17 §1-2 modular-flow.
+--     * Spectral-leg dual-route: IntrinsicRecursiveCoupling.ircS + WS17 §1-2 modular-flow.
 --     * Cross-view: A-FOURIER one-axis substrate + A165 U(1)_struct foundational.
 --
 -- ============================================================================
@@ -287,7 +287,7 @@ def honest_scope_flag_ggg4_exponent_consumed : Unit := ()
 --
 -- A-FOURIER substrate composed at one-axis (t↔E) reading.
 --
--- IRCCoupling.ircB_steps_to_ircS consumed.
+-- IntrinsicRecursiveCoupling.ircB_steps_to_ircS consumed.
 --
 -- Q-SS17.9 SS Hypothesis floor preserved.
 --

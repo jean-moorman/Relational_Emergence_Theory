@@ -9,7 +9,7 @@ Per the 2026-05-19 dual-pair architectural correction +
 `RET.Micro.EnergyFirstClass:80-81, 208`: energy's primary level binding
 is `HopfLevel.Eta` (first-class micro-spectral content), and the L3
 macro-projection manifestation is explicit Tier-2 work that composes
-against a `Macro.TimeAtL3.lean` (if/when shipped) for the macro-
+against a `Macro.TimeAtL3.lean` (quarantined) (if/when shipped) for the macro-
 projection coupling.
 
 This module ships the **L3 macro-projection observable witness** for
@@ -37,7 +37,7 @@ at L3 macro-projection.
   class micro-spectral at L1; L3 manifestation is downstream macro-
   projection.
 * **`RET.Micro.EnergyFirstClass:208` (spec citation)**: "Tier-2 work;
-  composes against `Macro.TimeAtL3.lean` for the macro-projection
+  composes against `Macro.TimeAtL3.lean` (quarantined) for the macro-projection
   coupling".
 * **WS6 Part WW (candidate-horizon)**: Trinary-of-Macros 3+1 ensemble;
   spectral-macro → 1D time-parameter at L3.
@@ -49,7 +49,7 @@ at L3 macro-projection.
 * `RET.Micro.EnergyFirstClass` — L1 first-class micro-spectral source
   (the load-bearing substrate this module composes against).
 * `RET.Levels` — the levels, `HopfTowerDecomposition.HopfLevel`.
-* `RET.TimeEmergence.RouteC` — Pontryagin-Fourier time-emergence at
+* `RET.TimeEmergence.RouteC` (quarantined) — Pontryagin-Fourier time-emergence at
   L3 (the dual-companion target this module couples to).
 * `RET.Macro.SpaceComposition` — Module 3 of the 2026-05-21
   foundational quartet; sibling `Macro/` namespace.
@@ -166,7 +166,7 @@ Per Principle 4 + WS13 Protocol §5 amendment:
    `l1_source_primary_level_is_L1` theorem).
 
 2. **`RET.Micro.EnergyFirstClass:208` (spec citation)**: "Tier-2 work;
-   composes against `Macro.TimeAtL3.lean` for the macro-projection
+   composes against `Macro.TimeAtL3.lean` (quarantined) for the macro-projection
    coupling". This module ships the energy-side L3 manifestation
    per that Tier-2 spec.
 

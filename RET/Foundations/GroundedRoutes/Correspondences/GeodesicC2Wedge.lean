@@ -103,7 +103,7 @@ structure C2Wedge where
   c2_open : Unit
   /-- One computation, four faces: c₂'s value (smallness D-NEXT.b₂) + its home
   field's discriminant (does the prime 5 survive? PROBE-C-RES.5) + h₂
-  (chromatic/self-map) + HigherDeckTwoGroup's level-3 β-cell. -/
+  (chromatic/self-map) + the level-3 β-cell of HigherDeckTwoGroup (quarantined). -/
   fourFaces : Unit
 
 def C2Wedge.targets : C2Wedge := ⟨(), (), ()⟩

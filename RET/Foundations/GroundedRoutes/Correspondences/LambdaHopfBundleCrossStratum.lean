@@ -41,7 +41,7 @@ witnesses over finite inductives + Unit attestations.
 ## Cross-links
 
 - `HopfTowerWithAmbient.lean`: provides the η element (stem 1) used here.
-- `LambdaAtXDS.lean`: provides Λ-as-X_DS ambient self-coupling.
+- `LambdaAtXDS.lean` (quarantined): provides Λ-as-X_DS ambient self-coupling.
 - `HelicityHopfFormalIdentity.lean`: provides η Hopf-invariant at
   integer-cardinality grade.
 - `AmbientCascadeFromSource.lean`: provides ambient-cascade structural

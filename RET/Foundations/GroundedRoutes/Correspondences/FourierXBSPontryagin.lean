@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Equiv.Defs
 import RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.META.ADirlockDiscipline
 
 -- # A-FOURIER-X_BS-PONTRYAGIN-AXIS-CONJUGACY (Round 5 first module)
@@ -26,7 +26,7 @@ import RET.META.ADirlockDiscipline
 --   * A165 U-γ ≃ U-δ canonical equivalence at K(1)|_p Lubin-Tate Height 1
 --   * WS5 X_BS Gelfand-projection cross-view (FM-WS5-005/-018/-020)
 --   * IRC(B), whose locus steps immediately to IRC(S)'s and to nothing else
---     (`IRCCoupling.ircB_steps_to_ircS`)
+--     (`IntrinsicRecursiveCoupling.ircB_steps_to_ircS`)
 --   * IRC(S) with KMS-fixed micro content (PIVOT-SPECTRAL.micro)
 --   * WS6 UU.7 energy as Ω/Σ-distortion
 --   * WS6 Part WW spectral-leg time-axis macro
@@ -39,7 +39,7 @@ import RET.META.ADirlockDiscipline
 namespace RET.Foundations.GroundedRoutes.Correspondences.FourierXBSPontryagin
 
 open RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- §2 — Time-axis substrate (PIVOT-SPECTRAL.macro reading)
@@ -64,7 +64,7 @@ structure TimeAxisSubstrate where
 
 /-- Energy-axis substrate-supply witness. Composes A164 PIVOT-SPECTRAL.micro
     (KMS-fixed content under σ_ω^t = Δ^{it} at canonical β = 1) + WS6 UU.7
-    (energy as Ω/Σ-distortion) + IRCCoupling.ircS at PIVOT-SPECTRAL.micro. -/
+    (energy as Ω/Σ-distortion) + IntrinsicRecursiveCoupling.ircS at PIVOT-SPECTRAL.micro. -/
 structure EnergyAxisSubstrate where
   /-- PIVOT-SPECTRAL.micro: KMS-fixed modular-flow-invariant content. -/
   pivotSpectralMicro : Unit
@@ -80,7 +80,7 @@ structure EnergyAxisSubstrate where
 -- ============================================================================
 
 /-- X_BS Gelfand-projection cross-view substrate-supply witness. Composes
-    IRCCoupling.ircB (whose locus steps immediately to IRC(S)'s) + A165 canonical
+    IntrinsicRecursiveCoupling.ircB (whose locus steps immediately to IRC(S)'s) + A165 canonical
     equivalence + WS5 §K4/§X6 Gelfand structure + CA-0 kernel Part VI
     clause IV (Bridge↔Spectral coupling). -/
 structure XBSCrossViewSubstrate where
@@ -129,7 +129,7 @@ structure OneAxisPontryaginConjugacy where
 
 /-- The one-axis Pontryagin-conjugacy theorem: given a substrate-supply
     witness, IRC(B)'s locus steps immediately to IRC(S)'s and to nothing else — the field
-    `ircBStepsToIrcS`, which `IRCCoupling.ircB_steps_to_ircS` proves. -/
+    `ircBStepsToIrcS`, which `IntrinsicRecursiveCoupling.ircB_steps_to_ircS` proves. -/
 theorem one_axis_pontryagin_conjugacy
     (w : OneAxisPontryaginConjugacy) :
     ∀ j : IRCCoupling, ImmediateStep ircB.locus j.locus ↔ j = ircS :=
@@ -238,7 +238,7 @@ def honest_scope_flag_per_axis_not_separately_supplied : Unit := ()
 --     H-LIFT.1 closure (4) cluster.
 --   Adj 10 per-view dual-route citation:
 --     * Spectral-leg dual-route: WS17 §1-2 + WS5 §327 IRC × GCC layer.
---     * Bridge-leg dual-route: IRCCoupling.ircB + WS5 X_BS substrate.
+--     * Bridge-leg dual-route: IntrinsicRecursiveCoupling.ircB + WS5 X_BS substrate.
 --     * Cross-view: WSH §XIX Bridge↔Spectral backbone + A165 substrate.
 --
 -- ============================================================================
@@ -256,7 +256,7 @@ def honest_scope_flag_per_axis_not_separately_supplied : Unit := ()
 -- A165 substrate consumed without advancement (still candidate-derivation
 -- under R-α at structural-shape grade).
 --
--- IRCCoupling.ircB_steps_to_ircS consumed.
+-- IntrinsicRecursiveCoupling.ircB_steps_to_ircS consumed.
 --
 -- Q-SS17.9 SS Hypothesis floor preserved.
 --

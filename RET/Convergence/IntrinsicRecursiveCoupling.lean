@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 RET program. GPL-3.0.
 
-# RET.Couplings.CA0.IRCCoupling — the intrinsic recursive coupling: the self-relation of Nothing's
+# RET.Convergence.IntrinsicRecursiveCoupling — the intrinsic recursive coupling: the self-relation of Nothing's
   arrow, its fixed point and its recurrence through the self-relation tower; at every carrier, the
   passage, the legs' distinction and the two traversals; the two self-composing cells; the four loci;
   and the carry from each rung's bedrock to the next
@@ -71,7 +71,7 @@ import RET.Foundations.SelfRelation
 import RET.Convergence.TheTrinaryIsTheMinimalBinaryAtTheTwoEnds
 import RET.Convergence.TheCarryAndTheGluingAreForced
 
-namespace RET.Couplings.CA0.IRCCoupling
+namespace RET.Convergence.IntrinsicRecursiveCoupling
 
 open RET.Philosophy.PriorityFromInitiality
   (Source Sink Nothing theArrow initialMap terminalMap Prior nothing_is_the_arrow
@@ -604,4 +604,4 @@ theorem the_intrinsic_recursive_coupling :
 #print axioms the_forced_advances_from_bedrock_to_bedrock
 #print axioms the_intrinsic_recursive_coupling
 
-end RET.Couplings.CA0.IRCCoupling
+end RET.Convergence.IntrinsicRecursiveCoupling

@@ -51,8 +51,8 @@ weaker than candidate-derivation. The Lean module ships:
 (Hopf invariant one) + Adams 1966 (J(X)) + WS17 §219 (spectral-steady-
 state hypothesis) + WS3 §S65 (cardinality-cascade substrate).
 
-Reuses L56's `h_ds_1_D_exists` (spectral face), L60's
-`TodaBracketStage` (secondary-operation route), L66's `FourPole`
+Reuses L56's `h_ds_1_D_exists` (spectral face), `HopfTowerDecomposition.HopfLevel`
+(the three levels of the doubling), L66's `FourPole`
 inductive (channel inventory), the return loop's parity spectrum (cardinality),
 L80's mass-gap.
 
@@ -79,8 +79,8 @@ instanton-integrality, WS3 cardinality, WS16 η-descent).
 * Adams 1966 *On the groups J(X) IV*.
 * `RET.Foundations.GroundedRoutes.CA0.HDSOneDynamical` (L56) — opaque-carrier
   template + H-DS.1 𝒟 spectral-face cross-reference.
-* `RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded` (L60) — Toda
-  secondary operations.
+* `RET.Architecture.HopfTowerDecomposition` — `HopfLevel`, the doubled depths
+  keeping the floor, three of them (`hopfLevel_card`).
 * `RET.Foundations.GroundedRoutes.PartIII.TwoLayerConvergence` (L66) —
   FourPole inductive (4-channel inventory).
 * `RET.Convergence.StemsAreTheReturnDegree` — the return loop's parity
@@ -90,7 +90,7 @@ instanton-integrality, WS3 cardinality, WS16 η-descent).
 -/
 
 import RET.Foundations.GroundedRoutes.CA0.HDSOneDynamical
-import RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded
+import RET.Architecture.HopfTowerDecomposition
 import RET.Foundations.GroundedRoutes.PartIII.TwoLayerConvergence
 import RET.Convergence.StemsAreTheReturnDegree
 import RET.Foundations.GroundedRoutes.WSY.MassGap
@@ -267,27 +267,23 @@ theorem H_SIG_1_via_H_DS_1 :
   ⟨RET.Foundations.GroundedRoutes.CA0.HDSOneDynamical.h_ds_1_D_exists,
    h_sig_1_signature_exists⟩
 
-/-! ## Toda-bracket secondary-operation route
+/-! ## The levels of the doubling
 
-Per maintainer principle #11, the signature carries Toda-bracket
-secondary-operation content. L60 supplies the Toda inductive. -/
+The doubled depths keeping the floor are three (`HopfTowerDecomposition.hopfLevel_card`, from
+`TheDoublingKeepsItsFloorExactlyToItsBreak.card_doublingLevel`). -/
 
-/-- **Toda-bracket secondary-operation route**: signature channels
-correspond to Toda-bracket stages (η/ν/σ). -/
-theorem signature_toda_correspondence :
-    Fintype.card RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.TodaBracketStage = 3
-      ∧ Fintype.card SignatureChannel = 4 := by
-  exact ⟨RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.toda_stage_card,
-         signature_channel_card⟩
+/-- **The level count beside the channel count**: three levels, four signature channels. -/
+theorem signature_level_correspondence :
+    Fintype.card RET.Architecture.HopfTowerDecomposition.HopfLevel = 3
+      ∧ Fintype.card SignatureChannel = 4 :=
+  ⟨RET.Architecture.HopfTowerDecomposition.hopfLevel_card, signature_channel_card⟩
 
-/-- **Excess-channel observation**: |SignatureChannel| - |TodaStage| = 1
-(instanton excess; same as L66's instanton non-Hopf structural fact). -/
-theorem signature_toda_excess :
+/-- **Excess-channel observation**: |SignatureChannel| - |HopfLevel| = 1. -/
+theorem signature_level_excess :
     Fintype.card SignatureChannel
-      - Fintype.card RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.TodaBracketStage
+      - Fintype.card RET.Architecture.HopfTowerDecomposition.HopfLevel
       = 1 := by
-  rw [signature_channel_card,
-      RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.toda_stage_card]
+  rw [signature_channel_card, RET.Architecture.HopfTowerDecomposition.hopfLevel_card]
 
 /-! ## L82 capstone — H-SIG.1 four-channel signature theorem -/
 
@@ -347,8 +343,8 @@ The L82 HSIGOneSignature module supplies:
 
 7. **H-DS.1 𝒟 mediation theorem** cross-citing L56.
 
-8. **Toda-bracket secondary-operation correspondence** + excess-channel
-   observation (|SignatureChannel| - |TodaStage| = 1).
+8. **Level correspondence** + excess-channel observation
+   (|SignatureChannel| - |HopfLevel| = 1).
 
 9. **L82 capstone** packaging all of the above.
 

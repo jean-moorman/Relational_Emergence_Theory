@@ -17,7 +17,7 @@ This module is the **GravityAtXBS counterpart** to `HiggsAtXDB`
 (wave-2 module 5): composes the Reading C-prime X_BS cross-view (from
 the foundational quartet's Module 2) with the substantive ambient-
 triple substrate (from `GAmbientTripleSubstrate`). Together, the
-three modules `GravityAtXBS` + `HiggsAtXDB` + `LambdaAtXDS` complete
+three modules `GravityAtXBS` + `HiggsAtXDB` + `LambdaAtXDS` (quarantined) complete
 the row-mirror Lean coverage of all three Reading C-prime cross-
 cutters.
 
@@ -40,7 +40,7 @@ cutters.
   — Round-4 gravity-as-ambient-triple substrate.
 * `RET.Foundations.GroundedRoutes.Correspondences.HiggsAtXDB` — wave-2
   Module 5; X_DB row companion.
-* `RET.Foundations.GroundedRoutes.Correspondences.LambdaAtXDS` — wave-6
+* `RET.Foundations.GroundedRoutes.Correspondences.LambdaAtXDS` (quarantined) — wave-6
   Module 1b; X_DS row companion (parallel ship).
 
 ## R-α verification
@@ -50,13 +50,13 @@ See `§R-alpha-GravityAtXBS` subsection at module bottom.
 
 import RET.Foundations.GroundedRoutes.Correspondences.ThreeCrossCutterReadingCPrime
 import RET.Foundations.GroundedRoutes.Correspondences.GAmbientTripleSubstrate
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 
 namespace RET.Foundations.GroundedRoutes.Correspondences.GravityAtXBS
 
 open RET.Foundations.GroundedRoutes.Correspondences.ThreeCrossCutterReadingCPrime
 open RET.Foundations.GroundedRoutes.Correspondences.GAmbientTripleSubstrate
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 /-! ## Gravity-at-X_BS substantive triadic-placement witness -/
 
@@ -135,7 +135,7 @@ theorem gravity_non_quantizability_attestation
     (g : GravityAtXBSPlacement) :
     g.ambientTriple.twoFacesOneSource = () := rfl
 
-/-- IRC(A) is at the ambient cell (`IRCCoupling.ircA_is_the_ambient`). -/
+/-- IRC(A) is at the ambient cell (`IntrinsicRecursiveCoupling.ircA_is_the_ambient`). -/
 theorem gravity_ambient_cascade_source_is_ircA
     (g : GravityAtXBSPlacement) :
     ircA.locus = RET.Convergence.TheTrinaryIsTheMinimalBinaryAtTheTwoEnds.ambientCell :=

@@ -13,7 +13,7 @@ Mathlib-grounded carrier: **ℝ-translation projecting to rotation on the
 phase circle**, with NO type-III von Neumann machinery.
 
 This module makes that carrier a theorem (it was previously docstring-only
-in `RET.Null.LightPhaseCircleWitness`):
+in `RET.Null.LightPhaseCircleWitness` (quarantined)):
 
 * the rotation flow `rotateR t : x ↦ x + ↑t` on `AddCircle 1`, lifted from
   ℝ-translation along the covering map ℝ → ℝ/ℤ, is a **one-parameter group**

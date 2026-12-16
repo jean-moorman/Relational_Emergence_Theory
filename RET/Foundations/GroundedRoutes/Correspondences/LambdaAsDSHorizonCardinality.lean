@@ -9,7 +9,7 @@ Per X_DS.ambient recharacterization (2026-05-22): Λ ≈ 1/A_dS_horizon
 is the inverse of a foundational integer cardinality ~10^122. The
 smallness of Λ IS the largeness of the horizon as integer cardinality.
 
-Substrate: existing `LambdaAtXDS.lean` + my `LambdaHopfBundleCrossStratum.lean`
+Substrate: existing `LambdaAtXDS.lean` (quarantined) + my `LambdaHopfBundleCrossStratum.lean`
 (Q-DARK.16 AFFIRMATIVE) + `HorizonEntropyOneQuarter.lean` + WS14 Phase B
 DESI fit + WS17 SS17.359.
 
@@ -75,7 +75,7 @@ theorem lambda_dS_horizon_joint_specification :
 
 /-! ## R-α verification
 
-1. `LambdaAtXDS.lean` (Λ as X_DS ambient self-coupling): attribution-grade.
+1. `LambdaAtXDS.lean` (quarantined) (Λ as X_DS ambient self-coupling): attribution-grade.
 2. `LambdaHopfBundleCrossStratum.lean` (Q-DARK.16 AFFIRMATIVE, this session):
    composition-grade.
 3. `HorizonEntropyOneQuarter.lean` (S = A/4): attribution-grade.

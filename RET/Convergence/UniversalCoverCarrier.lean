@@ -10,7 +10,7 @@ one-parameter ℝ-action. RET's claim is that its carrier is **RET's own derived
 continuum ℝ — the universal cover of the phase circle** U(1) = ℝ/ℤ (the
 null/light projection; ι = ℝ-as-universal-cover-of-U(1)). This module promotes
 that carrier identity from a docstring remark (it lived only in
-`RET.Null.LightPhaseCircleWitness`) to theorems:
+`RET.Null.LightPhaseCircleWitness` (quarantined)) to theorems:
 
 * `coverπ : ℝ → U(1)`, `t ↦ ↑t`, is a **covering map** (`coverπ_isCoveringMap`,
   Mathlib `AddCircle.isCoveringMap_coe`) — ℝ genuinely covers the phase circle;
@@ -94,7 +94,7 @@ theorem fourier_coverπ (n : ℤ) (t : ℝ) :
    descent, along the covering map `coverπ : ℝ → U(1)`, of ℝ-translation on the
    universal cover. `coverπ_isCoveringMap` (Mathlib `AddCircle.isCoveringMap_coe`)
    certifies ℝ as a genuine cover. This was previously only a docstring remark
-   in `RET.Null.LightPhaseCircleWitness`.
+   in `RET.Null.LightPhaseCircleWitness` (quarantined).
 
 2. **Honest forcing boundary**: this discharges the GEOMETRY only. That this ℝ
    IS RET's ambient continuum (ι = ℝ-as-universal-cover-of-U(1),

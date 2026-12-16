@@ -13,7 +13,7 @@ and the whitepapers.
 
 | path | contents |
 |---|---|
-| `RET/` | the Lean library (1,222 modules): `Philosophy/` (Q1–Q3, Moves 4–5, the kernel: Nothing as the arrow `Source → Sink`, the two legs), `Convergence/` (the bulk of the derivations), `Foundations/`, `Neuro/`, and the remaining subtrees |
+| `RET/` | the Lean library (1,176 modules): `Philosophy/` (Q1–Q3, Moves 4–5, the kernel: Nothing as the arrow `Source → Sink`, the two legs), `Convergence/` (the bulk of the derivations), `Foundations/`, `Neuro/`, and the remaining subtrees |
 | `RET.lean` | root import list |
 | `Quarantine/` | modules removed from the build (kept for the record; not part of `lake build`) |
 | `scripts/axiom_audit.py` | checks that every declaration of a module depends only on `propext`, `Classical.choice` and `Quot.sound` |

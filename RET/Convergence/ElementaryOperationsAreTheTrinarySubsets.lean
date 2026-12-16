@@ -17,7 +17,7 @@ side is a classical import carried in a docstring; none is constructed.
 
 A bijection onto a bare label set respects all the structure that set has — there is none — so all
 `5040` bijections qualify equally and uniqueness cannot be posed. That is the defect in
-`CayleyDicksonCascade.three_sevens` (`7 ∧ 7 ∧ 7`) and in `RET0.BridgeFunctor.B_macro` (a pairing by
+`CayleyDicksonCascade.three_sevens` (`7 ∧ 7 ∧ 7`) and in `RET0.BridgeFunctor.B_macro` (quarantined) (a pairing by
 declaration index). Neither is repaired by a better pairing; both are repaired by deriving a septet
 that *has* structure. This module derives one, and then puts structure on it.
 

@@ -3,7 +3,7 @@ import Mathlib.Logic.Equiv.Defs
 import RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 import RET.Foundations.GroundedRoutes.Correspondences.FourierXBSPontryagin
 import RET.Foundations.GroundedRoutes.Correspondences.CExchangeRate
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.META.ADirlockDiscipline
 
 -- # A-EMC2-STRUCTURAL-IDENTIFICATION (Round 5 third module)
@@ -48,7 +48,7 @@ namespace RET.Foundations.GroundedRoutes.Correspondences.EmcSquared
 open RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 open RET.Foundations.GroundedRoutes.Correspondences.FourierXBSPontryagin
 open RET.Foundations.GroundedRoutes.Correspondences.CExchangeRate
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- §2 — Mass: PIVOT-DISCRETE.micro Im(J)-e-invariant content
@@ -251,7 +251,7 @@ def honest_scope_flag_matter_content_axis_scope : Unit := ()
 --     A029 P2; PIVOT-DISCRETE.micro per A164.
 --   * Energy: WS17 §2 KMS-fixed + WS6 UU.7 Ω/Σ-distortion + PIVOT-SPECTRAL.micro
 --     per A164.
---   * X_BS pairing: IRCCoupling.ircB + A-FOURIER one-axis substrate + WS4 EE3
+--   * X_BS pairing: IntrinsicRecursiveCoupling.ircB + A-FOURIER one-axis substrate + WS4 EE3
 --     matter-content axis.
 --   * c² exponent: WS6 GGG.4 candidate-validated; CExchangeRate.CExponentStructure.
 --
@@ -295,10 +295,10 @@ def honest_scope_flag_matter_content_axis_scope : Unit := ()
 --   Adj 11 §II precision-grade declaration: structural-shape match grade
 --     currently realized at rest-energy case only.
 --   Adj 10 per-view dual-route citation:
---     * Discrete-leg dual-route: WS3 §S82 + WS9 v2 §83 + IRCCoupling.ircD
+--     * Discrete-leg dual-route: WS3 §S82 + WS9 v2 §83 + IntrinsicRecursiveCoupling.ircD
 --       Level-3.
---     * Bridge-leg dual-route: IRCCoupling.ircB + A-FOURIER + WS6 GGG.4.
---     * Spectral-leg dual-route: IRCCoupling.ircS + WS17 §2 + WS6 UU.7.
+--     * Bridge-leg dual-route: IntrinsicRecursiveCoupling.ircB + A-FOURIER + WS6 GGG.4.
+--     * Spectral-leg dual-route: IntrinsicRecursiveCoupling.ircS + WS17 §2 + WS6 UU.7.
 --     * Cross-view: A165 + A-FOURIER + WSH §XIX Bridge↔Spectral backbone.
 --
 -- ============================================================================

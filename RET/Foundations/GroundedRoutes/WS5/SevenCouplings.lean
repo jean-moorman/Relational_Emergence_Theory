@@ -26,11 +26,10 @@ checkable place there is.
 
 **What the index was actually used for.** Call sites all of the form `toFin7 X ≠ toFin7 Y` —
 distinctness, never comparison. Each now states the distinctness directly (`X ≠ Y`, by `decide`),
-which needs no index and says exactly what those theorems meant:
-`IntegrationCoupling.integration_ne_crossView` / `integration_ne_phase`,
-`IntegrationCouplingDepthLadder.integration_is_generating_type`,
-`EMProjection.em_via_gluing_not_generating`, `StandingTwistMassFormation`. Nothing lost a theorem;
-they stopped routing through a fabricated order to say two constructors differ.
+which needs no index and says exactly what those theorems meant (in
+`StandingTwistMassFormation`, and in the since-quarantined `IntegrationCoupling`, `EMProjection` and
+the conjunct `IntegrationCouplingDepthLadder` has dropped). Nothing lost a theorem; they stopped
+routing through a fabricated order to say two constructors differ.
 
 **Anything order-bearing takes `CanonicalCouplingOrder.rank`.** The constructor sequence below is a
 Lean requirement and carries no content.

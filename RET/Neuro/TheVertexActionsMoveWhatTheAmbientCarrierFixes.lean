@@ -16,16 +16,16 @@ the four is the whole of `ℂ`.
 
 ## The contrast
 
-`RET.Couplings.CA0.IRCCoupling.every_endomorphism_fixes_everything`: on the IRC's ambient carrier,
+`RET.Convergence.IntrinsicRecursiveCoupling.every_endomorphism_fixes_everything`: on the IRC's ambient carrier,
 Nothing's arrow, every endomorphism fixes every point. The four actions above are not endomorphisms of
-that carrier; `IRCCoupling.every_endomorphism_assigned_to_an_irc_is_the_ambients` proves that every
+that carrier; `IntrinsicRecursiveCoupling.every_endomorphism_assigned_to_an_irc_is_the_ambients` proves that every
 endomorphism of the ambient carrier assigned to an IRC is the ambient's self-relation. Assembled:
 `the_four_actions_and_the_ambient_carrier`.
 
 0-sorry, standard trio, no `native_decide`. No domain term occurs in any statement.
 -/
 
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.Neuro.TheFaceFamilyIsClosed
 import Mathlib
 
@@ -37,7 +37,7 @@ open RET.Neuro.IRCVertexSelfRelations
   (isoSelfRel radSelfRel bridgeSelfRel ambientFace
    isoSelfRel_fixed_iff radSelfRel_fixed_iff bridgeSelfRel_fixed_iff)
 open RET.Neuro.IdempotenceSeparatesAmbientFromBridge (ambientFace_fixed_iff)
-open RET.Couplings.CA0.IRCCoupling (ircCarrier every_endomorphism_fixes_everything)
+open RET.Convergence.IntrinsicRecursiveCoupling (ircCarrier every_endomorphism_fixes_everything)
 
 /-- **F — each of the four actions has a fixed point**: the origin for `isoSelfRel`, the point `½` for
 the other three. -/

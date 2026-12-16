@@ -241,7 +241,7 @@ ratification firing; WS13-leg substrate-owner-ratification of this Lean
 module is independent.
 
 Audit code: see
-`RET.Foundations.GroundedRoutes.Bridge.MaintainerAdjudications20260513`. -/
+`RET.Foundations.GroundedRoutes.Bridge.MaintainerAdjudications20260513` (quarantined). -/
 theorem L17_3_grounded_geom_witness :
     ∃ c : Δ2Cocycle, c.d0 0 = 1 :=
   ⟨WS6_orient_cocycle, WS6_orient_cocycle_nontrivial⟩

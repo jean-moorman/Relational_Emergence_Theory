@@ -9,7 +9,7 @@ import RET.Foundations.GroundedRoutes.Correspondences.GaugeBosonLegAssignment
 import RET.Foundations.GroundedRoutes.Correspondences.FundamentalSubstrateObjectEnumeration
 import RET.META.EtaPhotonHelicityIdentification
 import RET.META.ADirlockDiscipline
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 
 -- # A-LIGHT-AS-MACRO-MICRO-WITNESS (Round 6 — ontological-recognition; final)
 --
@@ -63,7 +63,7 @@ open RET.Foundations.GroundedRoutes.Correspondences.EmcSquared
 open RET.Foundations.GroundedRoutes.Correspondences.GaugeBosonLegAssignment
 open RET.Foundations.GroundedRoutes.Correspondences.FundamentalSubstrateObjectEnumeration
 open RET.META.EtaPhotonHelicityIdentification
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- §2 — Photon distinctive properties (each derived from substrate)
@@ -151,7 +151,7 @@ theorem light_witnesses_eta_two_helicity
   w.photonProperties.twoHelicityStates
 
 /-- IRC(B)'s locus steps immediately to IRC(S)'s and to nothing else
-    (`IRCCoupling.ircB_steps_to_ircS`). -/
+    (`IntrinsicRecursiveCoupling.ircB_steps_to_ircS`). -/
 theorem light_witnesses_x_bs_via_ircB :
     ∀ j : IRCCoupling, ImmediateStep ircB.locus j.locus ↔ j = ircS :=
   ircB_steps_to_ircS

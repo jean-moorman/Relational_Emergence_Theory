@@ -17,7 +17,7 @@ identification, so every step of that septet is a theorem.
 `WS1.SevenElementaries.PElementary` and `WS6.SevenOperations.FOperation` are, read whole, seven
 constructors and a cardinality theorem. The obvious move is to look for a bridge, and the obvious
 objection is that all `5040` bijections are equally good — which is what sank
-`RET0.BridgeFunctor.B_macro` (a pairing by declaration index) and `CayleyDicksonCascade.three_sevens`
+`RET0.BridgeFunctor.B_macro` (quarantined) (a pairing by declaration index) and `CayleyDicksonCascade.three_sevens`
 (`7 ∧ 7 ∧ 7`).
 
 **That objection is about the labelling, not about the structure, and the two come apart.** A
@@ -228,7 +228,7 @@ theorem couplingtype_receives_the_structure :
 
 /-- **F — the identification `B_macro` picks is one of many, and the choice carries nothing.** An
 identification `PElementary ≃ FOperation` exists, and every one of them transports the same grading
-and the same exchange. So `RET0.BridgeFunctor.B_macro` names *an* identification, never *the* one:
+and the same exchange. So `RET0.BridgeFunctor.B_macro` (quarantined) names *an* identification, never *the* one:
 its row assignments are free, and what is forced is what they all agree on. -/
 theorem pelementary_foperation_identification :
     Nonempty (PElementary ≃ FOperation) ∧

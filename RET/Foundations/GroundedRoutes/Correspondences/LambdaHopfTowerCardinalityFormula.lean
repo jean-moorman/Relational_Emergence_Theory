@@ -163,7 +163,7 @@ theorem lambda_explicit_formula_joint_specification :
 
 1. **HopfTowerWithAmbient.iota** (stem 0, cardinality none = π_0^s = ℤ):
    composition-grade.
-2. **LambdaAtXDS.lean** (Λ as X_DS ambient self-coupling): composition-grade.
+2. **LambdaAtXDS.lean** (quarantined) (Λ as X_DS ambient self-coupling): composition-grade.
 3. **LambdaHopfBundleCrossStratum.lean** (Q-DARK.16 AFFIRMATIVE
    coordinator-synthesis at WSH §HH-followup msg `01KS8QMXE5K0N4KYJX70S8Z9VA`):
    composition-grade.

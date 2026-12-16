@@ -16,16 +16,12 @@ import RET.Foundations.BridgeLemma1Cat
 -- Per drafts/2026-05-19_lean-tier1-specs/ + maintainer authorization 2026-05-19.
 -- Six Tier-1 modules implementing the architectural-correction cluster:
 -- Levels, CA0.Tier1Wrapper, DualPair, HopfTowerDecomposition (+ sub-modules),
--- EnergyFirstClass, TimeEmergence.RouteC. Shipped in priority order; each
--- per-bug-commit with 0 sorry per A-1 + WS13 Protocol §5 amendment.
+-- EnergyFirstClass, TimeEmergence.RouteC (RouteC since quarantined). Shipped in priority
+-- order; each per-bug-commit with 0 sorry per A-1 + WS13 Protocol §5 amendment.
 
 -- Module 1: L1/L2/L3 type-level encoding (Principle 6 amendment-in-flight).
 import RET.Levels
--- Module 2: ALREADY DISCHARGED — RET.Couplings.CA0 (452 LOC, 0 sorry) is
--- the Adj-8 Tier-1 thin-wrapper per its own docstring; this session's spec
--- at drafts/2026-05-19_lean-tier1-specs/01_CA0_Tier1Wrapper_SPEC.md is
--- superseded by the already-shipped substrate. No new module created;
--- existing import at line ~19 (RET.Couplings.CA0) stands.
+-- Module 2 (RET.Couplings.CA0) is quarantined (lean/Quarantine).
 
 -- Module 3: macro/micro × discrete/spectral dual-pair 2×2 architecture
 -- (per 2026-05-19 maintainer architectural correction).
@@ -46,18 +42,10 @@ import RET.Micro.MassAtL1
 import RET.Micro.MassEnergyDuality
 import RET.Micro.StandingTwistMassFormation
 import RET.Micro.TrinaryOfMicros
-import RET.Null.LightPhaseCircleWitness
-import RET.Null.EMProjection
 
--- Module 6: Time-emergence Route C (Pontryagin-Fourier at X_BS).
--- Per 2026-05-19 TTH-alternatives analysis: highest-leverage near-term
--- time-emergence Lean route; bypasses Tomita-Takesaki Δ-construction
--- via ℝ̂≅ℝ Pontryagin self-duality. 95% shipped at FourierXBSPontryagin.
-import RET.TimeEmergence.RouteC
+-- Module 6 (TimeEmergence.RouteC) is quarantined (lean/Quarantine, 2026-12-16).
 
 -- WS13 Tier-2 modules (statement-level scaffolds).
-import RET.RET0.Statement
-import RET.RET0.BridgeFunctor
 import RET.Architecture.CA0
 import RET.Architecture.Trinaries
 import RET.Philosophy.Q1ImpossibilityOfAbsence
@@ -78,7 +66,6 @@ import RET.Philosophy.FeatureBundle
 import RET.Philosophy.Timelessness
 import RET.Philosophy.IrregularityAsStructural
 import RET.Philosophy.NoPrivilegedSelection
-import RET.Continuum.Smooth2
 
 -- WSG-geom-arc grounded-route submodules (Q-WSG-geom.19/20/21 → WS13;
 -- shipped 2026-05-08 per WSG-geom Sessions 2–3 + WS13 Session 21 §201).
@@ -103,7 +90,6 @@ import RET.Foundations.GroundedRoutes.WS1.SevenElementaries
 import RET.Foundations.GroundedRoutes.WS5.SevenCouplings
 import RET.Foundations.GroundedRoutes.WS6.SevenOperations
 import RET.Foundations.GroundedRoutes.CayleyDicksonCascade
-import RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded
 import RET.Foundations.GroundedRoutes.PartIII.TwoLayerConvergence
 import RET.Foundations.GroundedRoutes.PartIII.FourProgramConvergence
 import RET.Foundations.GroundedRoutes.KernelPartX.JointCascade
@@ -134,7 +120,6 @@ import RET.Foundations.GroundedRoutes.WSY.MassGap
 -- bidirectional flow generates failed-but-valuable attempts (§10) and
 -- retraction-deprecated modules (§11).
 import RET.HonestFails.README
-import RET.Retracted.README
 -- (Further WS13 modules added as they ship.)
 
 -- ============================================================================
@@ -170,21 +155,14 @@ import RET.Foundations.GroundedRoutes.Correspondences.U1StructFromZ
 import RET.Foundations.GroundedRoutes.Correspondences.GaugeBosonLegAssignment
 -- N_gen=3 first FPCI Type C4 NPP correspondence (Phase 5.C Gate 7 shipped).
 
--- A-IRC-FOUR-POLE-DOUBLED-ROLE Tier-1 IRCCoupling thin-wrapper (coord 2026-
--- 05-15 line 24395 explicit forward-binding deliverable per Adj 8 §IV).
--- Concrete IRCClause + CrossViewFunctorTag + IntegrationCascadeTag types;
--- four IRC instances (ircD/ircB/ircS/ircA); three-coherent-levels structure
--- (Architectural / Spacetime-emergence / Force-content-extraction);
--- doubled-role coherence theorem; (K, σ, μ) architectural-grounding map at
--- concrete-type level. WS13 named substantive ship; 0-sorry achieved.
-import RET.Couplings.CA0.IRCCoupling
-import RET.Couplings.IntegrationCoupling
+-- The intrinsic recursive coupling (moved from Couplings/CA0/IRCCoupling, 2026-12-16).
+import RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- Round 5 physics-equation structural-identification cluster
 -- ============================================================================
 -- First physics-equation structural identifications in program history.
--- A-FOURIER + A-C-BRIDGE-MACRO-MICRO + A-EMC2 compose A164 + A165 + IRCCoupling
+-- A-FOURIER + A-C-BRIDGE-MACRO-MICRO + A-EMC2 compose A164 + A165 + IntrinsicRecursiveCoupling
 -- substrate into named physics-equations at structural-shape grade.
 
 -- A-FOURIER-X_BS-PONTRYAGIN-AXIS-CONJUGACY: one-axis (t↔E) Pontryagin-
@@ -284,26 +262,7 @@ import RET.Foundations.GroundedRoutes.Correspondences.HorizonEntropyOneQuarter
 -- only; INTENTIONAL NULL CONTROL CASE per Plan b methodology-pilot).
 import RET.Foundations.GroundedRoutes.Correspondences.RiemannModeTable
 
--- ============================================================================
--- Coordination entry-points (WSH coordinator-grade aggregation closures)
--- ============================================================================
--- Per drafts/2026-05-18_lean-as-progress-signal/PHASE_7_WSH_SPEC.md +
--- DESIGN.md v0.2 §D3 cross-cutting WSH entry-point paragraph. Each
--- umbrella module is import-only (namespace body empty) and authored
--- inheritance binding: these umbrellas do NOT advance substrate floors.
--- Build-clean + every-import-ratified together yield the aggregation's
--- progress signal, surfaced via `GET /api/v1/wsh_aggregations`.
-
--- Phase 5.B Λ Wave 1 W1a coordinator-grade aggregation closure
--- (WSH §S, 2026-05-18; coord 27243 + WS17/WS6/WS5 three-leg DISCHARGED).
--- Phase 5.C Gate 7 N_gen=3 three-view NPP correspondence tracking
--- (WSG-num Bott-period-8 + WS3 stable-homotopy + WS9 v2 Lubin-Tate
--- + WS5 ambient-leg cohort; per RET.Foundations.GroundedRoutes.
--- Correspondences.NgenThreefold + WSG S53).
--- Phase 5.C QUAD-DBSA Yang-Mills mass-gap quadrangulation tracking
--- (D/B/S/A four-leg substrate-paste; WS3 + WS9 v2 + WSG-num + WS5
--- ambient + WSY consumer; per A-CORR-QUAD-DBSA-YM-MASSGAP-WSH.S14).
-import RET.Coordination.WSH_Phase5C_QUAD_DBSA_YM_MassGap_Closure
+-- The three WSH coordination umbrellas (import-only) are quarantined (lean/Quarantine).
 
 -- ============================================================================
 -- Structural-shape foundational quartet (2026-05-21)
@@ -326,11 +285,7 @@ import RET.Foundations.GroundedRoutes.PartV.TwentyFourFourInstanceUnification
 import RET.Foundations.GroundedRoutes.Correspondences.ThreeCrossCutterReadingCPrime
 -- Module 3: Trinary-of-Macros 3+1 ensemble at codim-k stratum count
 -- (discrete 1D + bridge 2D + spectral 1D) per WS6 Part WW + WS4 BB4.
--- Module 4: Principle XV sub-axis tagging discipline (five sub-axes +
--- worked-example disambiguations: spin vs spin-statistics; Sylow-3
--- gauge vs matter). Methodological infrastructure for downstream
--- cell-labelling modules.
-import RET.Methodology.SubAxisTagging
+-- Module 4 (Methodology.SubAxisTagging) is quarantined (lean/Quarantine, 2026-12-16).
 
 -- ============================================================================
 -- Wave-2 composers (2026-05-21; consume quartet + existing substrate)
@@ -371,11 +326,7 @@ import RET.Methodology.SubAxisTagging
 -- L3-observable companion to L1 first-class energy; dual-pair coupling
 -- to macro-time per A-FOURIER.
 import RET.Macro.EnergyAtL3
--- Module 10: Abstract horizon-entropy structural-triple (K, σ, μ)
--- witness at dS horizon. Composes against TwentyFourFourInstance-
--- Unification (Module 1) via Δ(τ) = η²⁴ link. Decoupled from
--- numerical Λ OOM extraction (Q-SS17.9 floor preserved).
-import RET.Phase5B.HorizonEntropyStructural
+-- Module 10 (Phase5B.HorizonEntropyStructural) is quarantined (lean/Quarantine, 2026-12-16).
 
 -- ============================================================================
 -- Wave-5 big-picture quintet (2026-05-21)
@@ -383,10 +334,8 @@ import RET.Phase5B.HorizonEntropyStructural
 -- Per maintainer authorization: address the five big-picture missing
 -- pieces (A-E) identified in the cross-concept catalog reflection.
 --
--- B (Methodology infrastructure): typed predicates for Principles XI-XX.
--- E (Principle XVI meta-theorem): typed ConvergenceWitness infrastructure.
--- attribution + audit-code skeleton.
-import RET.Methodology.SubstrateAttribution
+-- B (Methodology.Principles), E (Methodology.ConvergenceWitness) and
+-- Methodology.SubstrateAttribution are quarantined (lean/Quarantine).
 -- A (RET headline capstone): NothingForcesZTwo composing L10/L11/L12/L13/L18
 -- into the single named theorem.
 import RET.Philosophy.NothingForcesZTwo
@@ -404,12 +353,10 @@ import RET.Kernel
 
 -- Counterpart 1a: GravityAtXBS — Reading C-prime gravity row.
 import RET.Foundations.GroundedRoutes.Correspondences.GravityAtXBS
--- Counterpart 1b: LambdaAtXDS — Reading C-prime Λ row.
-import RET.Foundations.GroundedRoutes.Correspondences.LambdaAtXDS
+-- Counterpart 1b (LambdaAtXDS) is quarantined (lean/Quarantine, 2026-12-16).
 -- Counterpart 2a: SU2GaugeFromNu — SU(2) gauge-from-ν companion.
 -- Counterpart 2b: SU3FromSylow3 — SU(3) gauge-from-Sylow-3 companion.
--- Counterpart 3a: Macro.TimeAtL3 — L3 macro-time companion.
-import RET.Macro.TimeAtL3
+-- Counterpart 3a (Macro.TimeAtL3) is quarantined (lean/Quarantine, 2026-12-16).
 -- Counterpart 3b: Macro.MassAtL3 — L3 macro-mass companion.
 import RET.Macro.MassAtL3
 -- Counterpart 4 (Sq1WuFormulaPinMinus) is quarantined (lean/Quarantine, 2026-12-12).
@@ -418,13 +365,11 @@ import RET.Macro.MassAtL3
 -- Counterpart 5b: 240 four-instance unification (σ-stratum companion
 -- to the 24-instance Module 1 of the foundational quartet).
 import RET.Foundations.GroundedRoutes.PartV.TwoFortyFourInstanceUnification
--- Counterpart 6: CellTagMatrix — populated 7-stem × 5-sub-axis matrix.
-import RET.Methodology.CellTagMatrix
+-- Counterpart 6 (Methodology.CellTagMatrix) is quarantined (lean/Quarantine, 2026-12-16).
 -- Counterpart 7: Pi3SU2Instanton — concrete ℤ-graded instanton-receptacle
 -- promoting the Unit field in StrongWeakNuSylow.Sylow2WeakStratum.
 import RET.Foundations.GroundedRoutes.Correspondences.Pi3SU2Instanton
--- Counterpart 8: Phase5B.ModularFlowKMSStructural — type-III₁ KMS factor
--- structural witness; σ-leg companion of HorizonEntropyStructural.
+-- Counterpart 8 (Phase5B.ModularFlowKMSStructural) is quarantined (lean/Quarantine).
 
 -- ============================================================================
 -- Wave-9 follow-up bundle (2026-05-21)
@@ -799,7 +744,6 @@ import RET.Convergence.BMRealPVExtensions
 -- Mellin hinge: Bernoulli even-index = phase-circle conjugation = Move-5 ℤ/2.
 import RET.Convergence.BernoulliFlowU2LogPhase
 -- H1: integration-sourced deck 2-group (trivial ⟺ β = id).
-import RET.Convergence.HigherDeckTwoGroup
 -- D-NEXT.a: broadband generative face is non-idempotent (carrier iterates).
 import RET.Convergence.F0BroadbandNonIdempotent
 -- Generative contraction (informationFlow): strict-contraction semigroup,
@@ -1185,7 +1129,6 @@ import RET.Convergence.SelfClosureForcesRealFrequency
 -- engine, formalized later) IS that source — its generative action is the InfiniteHeightNonDualizable stratum
 -- (generative_action_is_broadband). phaseCoupling_extends_to_nonDualizable_via_cascade wires them. HONEST: a
 -- clarification-and-relocation move (like the e-invariant reframe) — relocates the RH residual to M2/M5, NOT closes RH.
-import RET.Convergence.PhaseCouplingNonDualizableSourcedByCascade
 -- SCALE-BRIDGE closure as a WIRING of shipped pieces: the abstract contraction G instantiated by the real
 -- 2logφ trace-scaling (uniqueness unconditional), magnitude map = trace-scaling (spectral face of 𝒟), and
 -- the two-frontier consistency 4π√n = λ₀·s_hor = log N — value (Cardy level n / horizon depth) stays open.

@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.DeriveFintype
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.META.PivotTripleTemplate
 import RET.META.ADirlockDiscipline
 import RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
@@ -49,7 +49,7 @@ import RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 
 namespace RET.Foundations.GroundedRoutes.Correspondences.RiemannModeTable
 
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 open RET.META.PivotTripleTemplate
 open RET.Foundations.GroundedRoutes.Spectral.Num.U1StructFoundational
 

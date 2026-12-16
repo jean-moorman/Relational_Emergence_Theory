@@ -80,7 +80,7 @@ theorem foundational_integer_drives_ambient_xds_content :
 /-! ## R-α verification
 
 1. `LambdaAsDSHorizonCardinality.lean` (composition-grade dependency).
-2. `LambdaAtXDS.lean` + `HorizonEntropyOneQuarter.lean`: attribution-grade.
+2. `LambdaAtXDS.lean` (quarantined) + `HorizonEntropyOneQuarter.lean`: attribution-grade.
 6. 0-sorry / 0-axiom via Unit attestations + structural witnesses.
 -/
 

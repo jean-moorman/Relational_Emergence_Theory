@@ -7,9 +7,9 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## What this module supplies
 
-`Couplings/CA0/IRCCoupling` proves that the IRC's ambient carrier, Nothing's arrow, has the identity as
+`Convergence/IntrinsicRecursiveCoupling` proves that the IRC's ambient carrier, Nothing's arrow, has the identity as
 its only endomorphism, so every endomorphism of that carrier assigned to an IRC is the identity
-(`IRCCoupling.every_endomorphism_assigned_to_an_irc_is_the_ambients`). The loci themselves are distinct:
+(`IntrinsicRecursiveCoupling.every_endomorphism_assigned_to_an_irc_is_the_ambients`). The loci themselves are distinct:
 `viewsOf` gives `∅, {D}, {B}, {S}`, and `CanonicalCouplingOrder.irc_loci_are_differentiated` uses that
 difference to force the collapse at position II. This module supplies four actions on `ℂ`, each from
 shipped structure, with proper fixed-point sets; they are not endomorphisms of the IRC's carrier.

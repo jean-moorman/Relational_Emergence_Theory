@@ -199,7 +199,7 @@ theorem all_strata_populated :
 2. `SMFermionSpectrumAtXDSNu.lean` (24 fermion species at ν):
    composition-grade.
 3. `PlanckScaleMassAtXDSSigma.lean` (M_P at σ): composition-grade.
-4. `LambdaAtXDS.lean` + `LambdaAsDSHorizonCardinality.lean` (Λ at
+4. `LambdaAtXDS.lean` (quarantined) + `LambdaAsDSHorizonCardinality.lean` (Λ at
    ambient): composition-grade.
 5. `LightAsMacroMicroWitness.lean` + `CExchangeRate.lean` (c at ambient):
    composition-grade.

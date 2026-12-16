@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.DeriveFintype
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.META.ADirlockDiscipline
 
 -- # A-WSY.TIER1F-WEAK-CORNER-SCOPING (Tier 1f track-level shipping)
@@ -41,7 +41,7 @@ import RET.META.ADirlockDiscipline
 
 namespace RET.Foundations.GroundedRoutes.Correspondences.Tier1fWeakCornerScoping
 
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 
 -- ============================================================================
 -- §2 — Architectural locus record (σ_weak, μ_weak, IRC step)
@@ -222,7 +222,7 @@ def honest_scope_flag_substrate_accessibility_at_wsy_authority : Unit := ()
 --     WS9 v2 + WS6 + WS17 + WS5 + WSH.
 --
 -- (ii) Imported theorems.
---   * IRCCoupling.ircB_steps_to_ircS.
+--   * IntrinsicRecursiveCoupling.ircB_steps_to_ircS.
 --   * A-WSY.1 §3 F1-F5 mass-gap forcing chain (parallel methodological
 --     precedent at Tier 1e strong-corner).
 --   * Pontryagin character classification (per WSY §202.2(b) refinement:

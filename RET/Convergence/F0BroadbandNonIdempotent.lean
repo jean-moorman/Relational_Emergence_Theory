@@ -129,18 +129,12 @@ theorem F0_nontrivial : F0 ≠ id := by
   rw [F0_one] at hone
   norm_num at hone
 
-/-! ## THE CONTRAST: the σ-trivial / gluing face IS idempotent
+/-! ## THE CONTRAST: a constant map IS idempotent
 
-The σ-trivial limit of I_T reduces to the cardinality `|K|` on the dualizable /
-band-limited side (`IntegrationCoupling.sigma_trivial_limit_tractable`). The
-structural signature of that collapse-to-a-fixed-cardinality is a **constant
-projection**: it sends everything to one fixed value and is therefore idempotent
-(applying it twice changes nothing). This is the idempotent gluing face the
-broadband generator F₀ is being contrasted against. -/
+`sigmaTrivialFace k` sends everything to the one value `k`, so applying it twice changes nothing.
+The broadband generator F₀ is contrasted against it. -/
 
-/-- The σ-trivial / gluing face, modeled as the cardinality collapse: a constant
-map onto a fixed value `k` (the `|K|` to which the σ-trivial limit reduces). The
-structural shape of "closed at one application". -/
+/-- The constant map onto a fixed value `k`: closed at one application. -/
 def sigmaTrivialFace (k : ℂ) : ℂ → ℂ := fun _ => k
 
 /-- **The σ-trivial / gluing face IS idempotent:** `g ∘ g = g`. Collapsing to the
@@ -179,13 +173,8 @@ theorem broadband_iterates_gluing_does_not (k : ℂ) :
    (c₁, c₂). The composite is vein-D2 §4 SPECIFIED-NOT-RUN. No c₁/c₂ computed;
    no e² mentioned as derived. No force-fit.
 
-3. **The idempotent contrast**: `sigmaTrivialFace` models the σ-trivial limit's
-   collapse to the fixed cardinality `|K|`
-   (`IntegrationCoupling.sigma_trivial_limit_tractable`,
-   `sigma_trivial_limit ↦ |K|`) as a constant projection; its idempotence is
-   `rfl`. The structural reading (σ-trivial ↔ cardinality collapse ↔ idempotent
-   projection) is the shipped substrate's own
-   (`IntegrationCoupling` §"σ-trivial limit reduces to cardinality |K|").
+3. **The idempotent contrast**: `sigmaTrivialFace k` is the constant map onto `k`;
+   its idempotence is `rfl`.
 
 4. **Convergence-not-dependence (Principle XVI/XXIII)**: no operator algebra;
    the eigenvalue relation `σ_t(z) = e^{ith}·z` carries the entire content

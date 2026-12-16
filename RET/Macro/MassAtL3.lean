@@ -26,7 +26,7 @@ discrete source with the L3 observable-level binding.
 ## Cross-references
 
 * `RET.Macro.EnergyAtL3` — wave-4 Module 9; sibling for Energy.
-* `RET.Macro.TimeAtL3` — wave-7 Module 3a; sibling for Time.
+* `RET.Macro.TimeAtL3` (quarantined) — wave-7 Module 3a; sibling for Time.
 * `RET.Macro.SpaceComposition` — Module 3 of the foundational
   quartet; sibling for Space; discrete-spectral partner of Mass at L3.
 * `RET.Levels` — L1 / L2 / L3 typed encoding.

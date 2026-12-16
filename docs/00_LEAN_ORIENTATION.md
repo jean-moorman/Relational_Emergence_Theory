@@ -172,7 +172,7 @@ doubling depth `k` are `2^k − 1` (`1, 3, 7`).
 
 ## 3. The seven couplings (CA-0)
 
-`RET/Convergence/`, `RET/Foundations/GroundedRoutes/CA0*/`, `RET/Couplings/`
+`RET/Convergence/` (including `IntrinsicRecursiveCoupling`), `RET/Foundations/GroundedRoutes/CA0*/`
 
 | module | what it says |
 |---|---|

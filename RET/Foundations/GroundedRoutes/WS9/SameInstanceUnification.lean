@@ -30,7 +30,7 @@ not cyclic (`not_cyclic_24`), so it is not anchored at a cyclic group of order 2
 2. **Heterotic E_8 × E_8**: 240+240 roots per factor (Polchinski Vol.2
    §11.2; Green-Schwarz 1984).
 3. **Octonion / Cayley σ-class 240**: Adams 1960 Hopf-invariant-one;
-   already implicit via L29 + L60 σ-stage.
+   already implicit via L29.
 4. **E_4 Eisenstein coefficient 240 = −8/B_4**: Serre Ch.VII §4.2.
 
 The cardinality unification is "structural identification" rather than
@@ -72,14 +72,14 @@ axioms**.
 * `RET.Foundations.GroundedRoutes.P6.CardinalityCascade` (L28).
 * `RET.Foundations.GroundedRoutes.P6.CoxeterE8` (L29).
 * `RET.Convergence.TheHurwitzUnitsFormAGroupOfTheForcedQuaternions` (the Hurwitz unit group).
-* `RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded` (L60).
+* `RET.Convergence.HopfCardinalityFromBernoulli` (`hopfCard`, the Bernoulli denominators).
 * `RET.Convergence.StemsAreTheReturnDegree` (the orientation spectrum).
 -/
 
 import RET.Foundations.GroundedRoutes.P6.CardinalityCascade
 import RET.Foundations.GroundedRoutes.P6.CoxeterE8
 import RET.Convergence.TheHurwitzUnitsFormAGroupOfTheForcedQuaternions
-import RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded
+import RET.Convergence.HopfCardinalityFromBernoulli
 import RET.Convergence.StemsAreTheReturnDegree
 import Mathlib.Data.Fintype.Card
 
@@ -220,7 +220,7 @@ equal 240.
 Instances:
 1. |Φ(E_8)| (via L29)
 2. Heterotic E_8 × E_8 per-factor
-3. Cayley σ-class via π_7^s ⊇ ℤ/240 (L29 + L60)
+3. Cayley σ-class via π_7^s ⊇ ℤ/240 (L29)
 4. E_4 Eisenstein q-coefficient -/
 theorem same_240_four_of_four :
     RET.Foundations.GroundedRoutes.P6.CoxeterE8.E8_root_count = 240
@@ -252,23 +252,21 @@ theorem pairwise_eq_240 :
   · rw [heterotic_E8_per_factor_eq,
         RET.Foundations.GroundedRoutes.P6.CoxeterE8.E8_root_count_eq_240]
 
-/-! ## Cross-cascade arithmetic via L28 + L60 -/
+/-! ## Cross-cascade arithmetic via L28, and the Bernoulli denominators -/
 
 /-- **Cross-cascade 24 → 240 via L28**: 240 = 24 × 10 (Hurwitz σ-multiplicity
 factor). -/
 theorem cross_cascade_24_to_240 : (240 : ℕ) = 24 * 10 :=
   RET.Foundations.GroundedRoutes.P6.CardinalityCascade.cascade_24_to_240
 
-/-- **L60 Toda bracket stage cardinalities anchor**: 2 / 24 / 240 are
-the η-stage / ν-stage / σ-stage cardinalities. -/
-theorem L60_cascade_anchor :
-    RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.stageCardinality
-      .etaStage = 2
-    ∧ RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.stageCardinality
-        .nuStage = 24
-    ∧ RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.stageCardinality
-        .sigmaStage = 240 :=
-  RET.Foundations.GroundedRoutes.Bridge.TodaBracketGrounded.cascade
+/-- **The cascade anchor**: `hopfCard` at code-depths `1, 2, 3` is `2`, `24`, `240` — the parity
+spectrum's size at `1`, `den(B₂/4)` and `den(B₄/8)` at `2` and `3`
+(`HopfCardinalityFromBernoulli.hopf_cards_generated`). -/
+theorem hopf_card_cascade_anchor :
+    RET.Convergence.HopfCardinalityFromBernoulli.hopfCard 1 = 2
+    ∧ RET.Convergence.HopfCardinalityFromBernoulli.hopfCard 2 = 24
+    ∧ RET.Convergence.HopfCardinalityFromBernoulli.hopfCard 3 = 240 :=
+  RET.Convergence.HopfCardinalityFromBernoulli.hopf_cards_generated
 
 /-! ## The orientation spectrum -/
 
@@ -280,7 +278,7 @@ theorem the_orientation_spectrum_is_z_two :
 /-! ## L79 capstone -/
 
 /-- **L79 same-24/same-240 unification capstone**: 3-of-4 for same-24
-+ 4-of-4 for same-240, with cross-cascade 240 = 24 × 10 + L60 Toda anchor
++ 4-of-4 for same-240, with cross-cascade 240 = 24 × 10 + the Bernoulli-denominator anchor
 + L70 stable-stem cross-reference.
 
 CNM: closure-candidate per WS9 v2 O9.7/O9.8. Fermion-24 deliberately
@@ -326,8 +324,8 @@ The L79 SameInstanceUnification module supplies:
 
 5. **Cross-cascade 240 = 24 × 10** via L28.
 
-6. **L60 Toda bracket + L70 stable-stem anchors** as supporting cross-
-   references.
+6. **The Bernoulli-denominator anchor (`hopf_card_cascade_anchor`) + L70 stable-stem
+   anchor** as supporting cross-references.
 
 7. **L79 capstone** packaging the joint convergence.
 

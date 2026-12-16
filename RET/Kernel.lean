@@ -33,11 +33,6 @@ the *structure of the kernel*.
 ## Cross-references
 
 * `00_RESEARCH_GUIDE.md` — the canonical kernel document.
-* `RET.Methodology.Principles` — typed predicates for Principles
-  XI–XX (companion to this kernel).
-* `RET.Methodology.SubstrateAttribution` — typed workstream slate.
-* `RET.Methodology.ConvergenceWitness` — typed Principle XVI
-  operationalization.
 * `RET.Philosophy.NothingForcesZTwo` — the kernel's headline capstone
   theorem as a Lean object.
 

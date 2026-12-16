@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.DeriveFintype
-import RET.Couplings.CA0.IRCCoupling
+import RET.Convergence.IntrinsicRecursiveCoupling
 import RET.Foundations.GroundedRoutes.Correspondences.AmbientCascadeFromSource
 import RET.META.ADirlockDiscipline
 
@@ -43,12 +43,12 @@ import RET.META.ADirlockDiscipline
 --     AMBIENT TRIPLE ITSELF at macro.
 --
 -- Composes Q-AMBIENT-PIVOT Hypothesis C (ambient = substrate-recursion-
--- integration triple; form-distinct from leg pivots) with IRCCoupling.ircA
--- (at the ambient cell, `IRCCoupling.ircA_is_the_ambient`).
+-- integration triple; form-distinct from leg pivots) with IntrinsicRecursiveCoupling.ircA
+-- (at the ambient cell, `IntrinsicRecursiveCoupling.ircA_is_the_ambient`).
 
 namespace RET.Foundations.GroundedRoutes.Correspondences.GAmbientTripleSubstrate
 
-open RET.Couplings.CA0.IRCCoupling
+open RET.Convergence.IntrinsicRecursiveCoupling
 open RET.Foundations.GroundedRoutes.Correspondences.AmbientCascadeFromSource
   (SubstantiveAmbientCascade)
 
@@ -111,7 +111,7 @@ structure ForceCouplingFace where
 
 /-- The unified claim: gravity IS the ambient triple substrate.
     Composes Q-AMBIENT-PIVOT Hypothesis C ambient-cascade triple
-    (substrate, recursion, integration) with IRCCoupling.ircA (at the ambient cell). -/
+    (substrate, recursion, integration) with IntrinsicRecursiveCoupling.ircA (at the ambient cell). -/
 structure GravityAsAmbientTriple where
   /-- Ambient cascade-source triple: the substantive witness, whose recursion
       component is IRC(A) by proof and whose integration legs number three by
@@ -163,7 +163,7 @@ theorem gravity_is_ambient_triple
     therefore cosmology IS gravity's natural domain. -/
 def cosmology_as_gravity_domain : Unit := ()
 
-/-- IRC(A) is at the ambient cell (`IRCCoupling.ircA_is_the_ambient`). -/
+/-- IRC(A) is at the ambient cell (`IntrinsicRecursiveCoupling.ircA_is_the_ambient`). -/
 theorem ircA_is_at_the_ambient_cell : ircA.locus = RET.Convergence.TheTrinaryIsTheMinimalBinaryAtTheTwoEnds.ambientCell := rfl
 
 -- ============================================================================
@@ -218,7 +218,7 @@ def gap_G3_q_partial_2_disposition : Unit := ()
 --   * Force-coupling face: WS5 §TT κ-as-ambient-discrete-intrinsic-coupling
 --     + WS6 GGG.4 c⁴ exponent.
 --   * Q-AMBIENT-PIVOT Hypothesis C: ambient form-distinct from pivot triples.
---   * IRCCoupling.ircA_is_the_ambient: IRC(A) is at the ambient cell.
+--   * IntrinsicRecursiveCoupling.ircA_is_the_ambient: IRC(A) is at the ambient cell.
 --
 -- (iv) Absence of menu.
 --   Ambient-triple-as-gravity-substrate forced by Q-AMBIENT-PIVOT
@@ -254,10 +254,10 @@ def gap_G3_q_partial_2_disposition : Unit := ()
 --     currently realized; numerical κ extraction conditional on Tier 1a
 --     Λ closure-candidate + Q-PARTIAL.2 disposition.
 --   Adj 10 per-view dual-route citation:
---     * Discrete-leg dual-route: IRCCoupling.ircD + WS5 §T I_D integration.
---     * Bridge-leg dual-route: IRCCoupling.ircB + WS6 GGG.3 Einstein.
---     * Spectral-leg dual-route: IRCCoupling.ircS + WS17 §168-189 Λ_Planck.
---     * Ambient-cascade-source: IRCCoupling.ircA + WS5 §T GCC + IRC(A).
+--     * Discrete-leg dual-route: IntrinsicRecursiveCoupling.ircD + WS5 §T I_D integration.
+--     * Bridge-leg dual-route: IntrinsicRecursiveCoupling.ircB + WS6 GGG.3 Einstein.
+--     * Spectral-leg dual-route: IntrinsicRecursiveCoupling.ircS + WS17 §168-189 Λ_Planck.
+--     * Ambient-cascade-source: IntrinsicRecursiveCoupling.ircA + WS5 §T GCC + IRC(A).
 --
 -- ============================================================================
 -- §10 — Anti-drift bindings
@@ -299,7 +299,7 @@ def gap_G3_q_partial_2_disposition : Unit := ()
 --   - IMAGE: `GeometricFace` + `ForceCouplingFace` + `GravityAsAmbientTriple`
 --     + `CorollaryC1NonQuantizable` + `CorollaryC2LambdaAsAmbientSelfCoupling`
 --     + `CorollaryC3GravitonAsAmbientFluctuation` scaffold structures.
---   - BOUNDARY: Lean discharges compositional witness via IRCCoupling.ircA
+--   - BOUNDARY: Lean discharges compositional witness via IntrinsicRecursiveCoupling.ircA
 --     (at the ambient cell); upstream-WS substrate discharges substantive
 --     Q-AMBIENT-PIVOT Hypothesis C ratification + WS_DARK M3 unification
 --     derivation.
