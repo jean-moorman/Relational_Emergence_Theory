@@ -1,0 +1,242 @@
+% Citation database for the RET whitepaper.
+% Format: BibTeX. To be consumed by LaTeX build (pandoc or direct) once
+% document structure stabilizes.
+%
+% Categories:
+%   - Standard literature: classical mathematical references.
+%   - HoTT / type theory: Awodey-Voevodsky and successors.
+%   - Stable homotopy: classical computations + modern frameworks.
+%   - Quantum gravity / NCG: relevant to Part V (candidate-horizon).
+%   - Cosmology / particle data: Part VI empirical bridge.
+%
+% Cross-references in the main body use the BibTeX key (e.g., [@LurieHTT]).
+
+% ===== Standard infinity-categorical literature =====
+
+@book{LurieHTT,
+  author    = {Jacob Lurie},
+  title     = {Higher Topos Theory},
+  publisher = {Princeton University Press},
+  series    = {Annals of Mathematics Studies 170},
+  year      = {2009},
+  note      = {The canonical reference for (\infty,1)-topoi. Cited for RET-0 (i)–(iii).}
+}
+
+@unpublished{LurieHA,
+  author = {Jacob Lurie},
+  title  = {Higher Algebra},
+  year   = {2017},
+  note   = {Available at https://www.math.ias.edu/~lurie/. Cited for stable (\infty,1)-categories, the sphere spectrum, and stabilization. Used by WS3 T1 and by WS5 CA-0.}
+}
+
+@unpublished{LurieDAGVIII,
+  author = {Jacob Lurie},
+  title  = {Derived Algebraic Geometry VIII: Quasi-Coherent Sheaves and Tannaka Duality Theorems},
+  year   = {2011},
+  note   = {Cited by WS2 macro-projection-functor formalization (Sessions 16–17) and by WS16 Smooth_2 work.}
+}
+
+@book{Cisinski,
+  author    = {Denis-Charles Cisinski},
+  title     = {Higher Categories and Homotopical Algebra},
+  publisher = {Cambridge University Press},
+  series    = {Cambridge Studies in Advanced Mathematics 180},
+  year      = {2019}
+}
+
+@book{RiehlVerity,
+  author    = {Emily Riehl and Dominic Verity},
+  title     = {Elements of {\infty}-Category Theory},
+  publisher = {Cambridge University Press},
+  year      = {2022}
+}
+
+% ===== Univalent foundations / type theory =====
+
+@book{HoTTBook,
+  author    = {{Univalent Foundations Program}},
+  title     = {Homotopy Type Theory: Univalent Foundations of Mathematics},
+  publisher = {Institute for Advanced Study},
+  year      = {2013},
+  note      = {The HoTT Book. Cited for univalence, the philosophical-foundational convergence with WS1.}
+}
+
+@article{KapulkinLumsdaine,
+  author  = {Chris Kapulkin and Peter LeFanu Lumsdaine},
+  title   = {The Simplicial Model of Univalent Foundations (after Voevodsky)},
+  journal = {Journal of the European Mathematical Society},
+  year    = {2021}
+}
+
+@article{Shulman,
+  author  = {Michael Shulman},
+  title   = {All ({\infty},1)-toposes have strict univalent universes},
+  journal = {arXiv preprint},
+  year    = {2019},
+  note    = {arXiv:1904.07004}
+}
+
+% ===== Stable homotopy =====
+
+@article{Quillen,
+  author  = {Daniel Quillen},
+  title   = {On the Group Completion of a Simplicial Monoid},
+  journal = {MIT Mathematics, preprint},
+  year    = {1971}
+}
+
+@article{BarrattPriddyQuillen,
+  author  = {Michael Barratt and Stewart Priddy},
+  title   = {On the Homology of Non-Connected Monoids and Their Associated Groups},
+  journal = {Commentarii Mathematici Helvetici},
+  year    = {1972}
+}
+
+@book{Hatcher,
+  author    = {Allen Hatcher},
+  title     = {Algebraic Topology},
+  publisher = {Cambridge University Press},
+  year      = {2002},
+  note      = {Cited for stable homotopy computations referenced by WS3.}
+}
+
+@book{Ravenel,
+  author    = {Douglas C. Ravenel},
+  title     = {Complex Cobordism and the Stable Homotopy Groups of Spheres},
+  publisher = {AMS Chelsea Publishing},
+  edition   = {2nd},
+  year      = {2003},
+  note      = {Standard reference for stable-homotopy computations; cited by WS3 T1.}
+}
+
+@article{Adams,
+  author  = {J.\ F.\ Adams},
+  title   = {On the Groups J(X)~IV},
+  journal = {Topology},
+  year    = {1966},
+  note    = {The J-homomorphism. Cited by WS3 + WS9 v2 for the Bernoulli-denominator structure (A029).}
+}
+
+% ===== Mathlib4 (for Lean references) =====
+
+@misc{Mathlib4,
+  title  = {Mathlib4: The Lean 4 Mathematical Library},
+  author = {{The mathlib Community}},
+  year   = {2026},
+  note   = {Master commit 25a4a334cf5211f694a9d798ed78d2c696f3661f as of 2026-04-27 (the commit pinned by RET's Lean project at WS12 launch). https://github.com/leanprover-community/mathlib4.}
+}
+
+% ===== Standard physics references for Part V (candidate-horizon) =====
+
+@book{ConnesBook,
+  author    = {Alain Connes},
+  title     = {Noncommutative Geometry},
+  publisher = {Academic Press},
+  year      = {1994}
+}
+
+@article{ConnesMarcolli,
+  author  = {Alain Connes and Matilde Marcolli},
+  title   = {A Walk in the Noncommutative Garden},
+  journal = {arXiv preprint},
+  year    = {2006},
+  note    = {arXiv:math/0601054}
+}
+
+@article{ChamseddineConnes,
+  author  = {Ali H.\ Chamseddine and Alain Connes},
+  title   = {The Spectral Action Principle},
+  journal = {Communications in Mathematical Physics},
+  year    = {1997}
+}
+
+% ===== Empirical datasets (for Part VI; pending WS14 launch) =====
+
+% Cosmological supernovae (CobayaSampler sn_data archive)
+
+@misc{Pantheon,
+  author = {Dan Scolnic and others},
+  title  = {The Complete Light-curve Sample of Spectroscopically Confirmed Type Ia Supernovae from Pan-STARRS1 and Cosmological Constraints from the Combined Pantheon Sample},
+  year   = {2018}
+}
+
+@misc{PantheonPlus,
+  author = {Dillon Brout and others},
+  title  = {The Pantheon+ Analysis: Cosmological Constraints},
+  year   = {2022}
+}
+
+@misc{Union3,
+  author = {David Rubin and others},
+  title  = {Union3: A New Compilation of Type Ia Supernova Data},
+  year   = {2023}
+}
+
+@misc{DESSN5YR,
+  author = {{The DES Collaboration}},
+  title  = {DES 5-Year Supernova Cosmology Results},
+  year   = {2024}
+}
+
+% BAO / spectroscopic
+
+@misc{DESI_DR1,
+  author = {{The DESI Collaboration}},
+  title  = {DESI 2024: Cosmological Constraints from Year 1 Baryon Acoustic Oscillations},
+  year   = {2024}
+}
+
+@misc{DESI_DR2,
+  author = {{The DESI Collaboration}},
+  title  = {DESI 2025: Year 3 Cosmological Constraints},
+  year   = {2025},
+  note   = {Chains released October 2025; driving the dynamical-dark-energy discussion.}
+}
+
+% CMB
+
+@misc{Planck2018,
+  author = {{The Planck Collaboration}},
+  title  = {Planck 2018 Results VI: Cosmological Parameters},
+  year   = {2020}
+}
+
+@misc{PlanckPR4,
+  author = {{The Planck Collaboration}},
+  title  = {Planck PR4 (NPIPE): Reanalysis with NPIPE Maps},
+  year   = {2022}
+}
+
+@misc{ACTDR6,
+  author = {{The ACT Collaboration}},
+  title  = {Atacama Cosmology Telescope DR6 Cosmological Constraints},
+  year   = {2025}
+}
+
+% H_0 / distance ladder
+
+@misc{SHOES,
+  author = {Adam G.\ Riess and others},
+  title  = {A Comprehensive Measurement of the Local Value of the Hubble Constant},
+  year   = {2022}
+}
+
+% Particle physics compilations
+
+@misc{PDG2024,
+  author = {{Particle Data Group}},
+  title  = {Review of Particle Physics},
+  year   = {2024}
+}
+
+@misc{MuonG2_Final,
+  author = {{The Muon $g-2$ Collaboration}},
+  title  = {Final Result of the E821 + Fermilab Muon $g-2$ Measurement},
+  year   = {2025}
+}
+
+@misc{HEPData,
+  title = {HEPData: Repository for Publication-Related High-Energy Physics Data},
+  note  = {https://hepdata.net/},
+  year  = {2026}
+}

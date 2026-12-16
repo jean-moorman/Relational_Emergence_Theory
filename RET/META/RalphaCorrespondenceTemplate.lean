@@ -1,0 +1,430 @@
+-- # Correspondence-grade R-α Template — Phase 6.B Keystone Deliverable
+--
+-- Audit code:  CORRESPONDENCE-GRADE-RALPHA-TEMPLATE-CANDIDATE-2026-05-15
+-- Owner:       WS13 (primary); maintainer ratification at program-level
+--              methodological reference.
+-- Status floor: candidate-derivation jointly per Adj 11 §I substrate-leadership-
+--               joint absorption (WS13 Session 38 §293 outline → Session 41
+--               shippable transition).
+--
+-- Carrier note. Per Q-WS13.MD-WRITE-FOR-META.1: the canonical-substantive form of
+-- this template is intended as RET/META/RalphaCorrespondenceTemplate.md.
+-- Tool-surface (commit_lean_module) refuses non-.lean suffix; the template prose
+-- is shipped as a .lean module-doc carrier so that the keystone deliverable is
+-- committed to the Lean tree and audit-traceable. On maintainer Path-B disposition
+-- of Q-WS13.MD-WRITE-FOR-META.1, the prose mirrors verbatim to .md and this
+-- carrier becomes a thin redirect. Carrier choice is NOT menu-selection at content
+-- level (Principle XI clean): the seven-item template content is identical
+-- regardless of carrier.
+--
+-- ============================================================================
+-- §1 — Template scope and applicability
+-- ============================================================================
+--
+-- This template defines the structural form every "correspondence-grade R-α
+-- closure" in the RET program follows. A correspondence-grade R-α closure is a
+-- claim that:
+--
+--  (1) Asserts a structural correspondence between two (or more) framework-
+--      internal loci — e.g., a discrete-view cardinality claim and its
+--      bridge-view structural-pattern realization;
+--  (2) Imports established mathematics under R-α (per kernel Part VIII guardrail),
+--      with framework-derived inputs meeting the import's hypotheses;
+--      independently) and shadow-image discipline per A108 (a)/(b)-half
+--      cardinality-realization vs forcing-from-below;
+--  (4) Targets one of four correspondence types (taxonomy at §3 below):
+--      C1 cardinality forcing / C2 structural-pattern uniqueness /
+--      C3 coherence-uniqueness / C4 NPP via Principle XI.
+--
+-- Applicability scope (per Adj 10 §II honest-grading): correspondence-grade
+-- closures require dual-route or triangulated substrate; single-route
+-- substrate-shape closures are NOT eligible for correspondence-grade. The
+-- template's grade-discipline applies to those modules as they re-acquire
+-- dual-route status per Adj 10 §VI promotion path.
+--
+-- ============================================================================
+-- §2 — Seven-item template form
+-- ============================================================================
+-- Binding for every correspondence-grade closure. Every correspondence-grade
+-- R-α closure ships with an R-α verification subsection containing the seven
+-- items below, in order, each labelled (i) through (vii).
+--
+-- ------------------------------------------------------------
+-- (i) Correspondence identification
+-- ------------------------------------------------------------
+-- State:
+--   * Correspondence ID (audit-code form: A-CORR-shortname, or
+--     A-WN.SNN-shortname.v).
+--   * Type (one of C1 / C2 / C3 / C4 per §3 taxonomy).
+--   * Encodings (the structural loci being correspondended — e.g., "discrete-view
+--     cardinality 28 ↔ bridge-view C(8,2) HopfPair count ↔ stem-axis
+--     C(7,2)+7 decomposition"; each encoding cited to its substrate-owner WS).
+--   * Target precision grade (per Adj 11 §II): cardinality-equality grade,
+--     structural-isomorphism grade, coherence-isomorphism grade, or
+--     Principle-XI-uniqueness grade.
+--   * Current floor (per kernel Part IX status vocabulary).
+--
+-- ------------------------------------------------------------
+-- (ii) Imported theorems
+-- ------------------------------------------------------------
+-- List every imported established-mathematics result with:
+--   * Citation (author + year + section or theorem number).
+--   * Mathlib4 API hook if any (namespace + lemma name), or note the upstream
+--     Mathlib absence (the classical formalization is the convergent shadow per
+--     Principle XVI, not a RET dependency).
+--   * Independence audit for shared dependencies: if two imports rely on
+--     overlapping classical content (e.g., two cohomology computations both
+--     invoking Serre 1953), the audit names the overlap and confirms it does
+--     not collapse the correspondence to a single route. Failure of
+--     independence-audit downgrades the closure from correspondence-grade to
+--     single-route substrate-shape per Adj 10 §II.
+--
+-- ------------------------------------------------------------
+-- (iii) Framework-derived inputs
+-- ------------------------------------------------------------
+-- For each imported theorem in (ii), name the framework-internal content
+-- meeting its hypotheses, with §-citation into the relevant WSn_findings.md
+-- file. Per kernel Part VIII R-α guardrail: every input must be framework-
+-- derived; no parameter/menu/observer-supplied input admitted.
+--
+-- ------------------------------------------------------------
+-- (iv) Absence of menu (per type)
+-- ------------------------------------------------------------
+-- The witnessed-absence form depends on correspondence type:
+--
+--   C1 (cardinality forcing): name the cardinal c; demonstrate it is the unique
+--   cardinal forced by the framework-derived inputs (no element-choice, no
+--   ordering, no labelling). Example pattern: "the floor depths number 4
+--   because they are the subtype {n : ℕ // KeepsFloor n}, and `keepsFloor_iff`
+--   cuts it out as the depths up to 3; cardinality discharges by an
+--   equivalence with `Fin 4`."
+--
+--   C2 (structural-pattern uniqueness): name the structural pattern (monoid
+--   action, fixed-point set, equivalence class, etc.); demonstrate it is the
+--   unique pattern consistent with framework-derived inputs. Example pattern:
+--   "IRC(D) and IRC(S) as monoid actions of C_2-pres on view-objects: monoid is
+--   forced by WS5 §X3-X4 framework-Z/2 × presentation-Z/2; action-shape is
+--   forced by self-relation-equation pointwise."
+--
+--   C3 (coherence-uniqueness): name the higher-coherence datum (2-morphism,
+--   3-cell, natural transformation, etc.); demonstrate it is the unique
+--   coherence datum at the relevant level. Example pattern: "WSG-num §20 worked
+--   precedent: the Eisenstein-flavor cycle-membership 2-morphism is the unique
+--   coherence datum at the modular-form to stable-stem correspondence; no menu
+--   of alternative 2-cell completions."
+--
+--   C4 (NPP via Principle XI): demonstrate that the candidate-pluralism
+--   collapses under Principle XI (No-Privileged-Selection); the verdict is
+--   "derived" or "open derivation". Example pattern: "A-CORR-NPP-NGEN-THREEFOLD:
+--   of the three structural shapes for N_gen=3 (Z/24 = 3 x 8 reading;
+--   framework-Z/3 3-primary multiplicity; 3+1 spacetime threefold replication),
+--   exactly one is framework-forced under Principle XI; identification of which
+--   is the deliverable."
+--
+-- ------------------------------------------------------------
+-- (v) Failure-mode discipline (per type)
+-- ------------------------------------------------------------
+-- For each correspondence type, the template names the failure-mode that
+-- would falsify the closure:
+--
+--   C1 failure-mode: cardinality mismatch between any two encodings (the
+--   correspondence's load-bearing equality fails). Closure status on failure:
+--   substrate-revision required per A155.
+--
+--   C2 failure-mode: structural-pattern divergence (two encodings instantiate
+--   genuinely distinct patterns; uniqueness claim fails). Closure status on
+--   failure: open derivation per Principle XI; structural extension
+--   specification required.
+--
+--   C3 failure-mode: coherence-obstruction (the 2-morphism does not close
+--   coherently at the next level). Closure status on failure: deposit at
+--   RET/HonestFails/Correspondences/ per Adj 11 §V falsifier-statement
+--   discipline.
+--
+--   C4 failure-mode: Principle-XI violation surfaced (the "uniquely forced"
+--   structural shape turns out to be menu-selected). Closure status on failure:
+--   full retraction with provisional-retraction marker per kernel Part VIII
+--   Principle XI.
+--
+-- ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Name explicitly:
+--   * Each substrate-owner WS firing ratify_lean_module with
+--     inheritance of ratification from one substrate-owner's fire to
+--     another's).
+--   * The A108 (a)/(b)-half discipline scoping: (a)-half forcing-from-below at
+--     canonical-substrate territory; (b)-half cardinality-realization (or
+--     structural-pattern realization / coherence realization / NPP-uniqueness
+--     realization per type) at Lean-shipping floor.
+--   * Shadow-image scoping per WS1 coord 2026-05-06 GR-Image-Discipline where
+--     applicable: image-binding at (b)-half only; forcing-from-below preserved
+--     at upstream-WS substrate.
+--
+-- ------------------------------------------------------------
+-- (vii) Promotion-path annotation
+-- ------------------------------------------------------------
+-- State explicitly:
+--   * Current grade (current floor per kernel Part IX).
+--   * Next-grade conditions (what must close for promotion — e.g., "on full
+--     substrate-owner ratification chain (substrate-owners listed) + WS15
+--     correspondence-audit, promotes to RATIFIED jointly across substrate-
+--     owner-WS set").
+--   * Adj 11 §II precision-grade declaration (the precision grade the closure
+--     currently realizes, with explicit qualifier — e.g., cardinality-equality
+--     grade, NOT structural-isomorphism grade which remains open derivation).
+--   * Adj 10 per-view dual-route citation (each route's substrate-owner WS +
+--     module path; if single-route, status floor is substrate-shape at
+--     Lean-shipping floor, NOT closure-candidate at Lean-shipping floor).
+--
+-- ============================================================================
+-- §3 — Correspondence type taxonomy (C1 / C2 / C3 / C4)
+-- ============================================================================
+--
+-- ------------------------------------------------------------
+-- C1 — Cardinality forcing
+-- ------------------------------------------------------------
+-- Form. Two (or more) framework-internal loci compute to the same cardinal
+-- via independent routes; the equality is the load-bearing closure content.
+--
+-- Worked precedent (canonical example).
+--   A-CORR-CARD-WALKS-FIXEDPOINTS-TYPEPAIRS (discrete-view CNM-O at the
+--   walks/fixed-points/type-pairs three-way correspondence): three discrete-
+--   view enumeration routes all converge at the same cardinality, with
+--   decide-discharge per Fintype/Finset.card machinery.
+--
+-- Template R-α subsection variant for C1:
+--   (i)   Identification: A-CORR-name; Type C1; encodings enc1 to enc2 [to enc3];
+--         target precision grade = cardinality-equality grade;
+--         current floor = candidate-derivation under R-α at cardinality-
+--         equality grade; cross-WS = {owners}.
+--   (ii)  Imports: theorems with Mathlib4 hooks; independence-audit:
+--         confirmation or downgrade-flag.
+--   (iii) Framework-derived inputs: enc1-side §-citation; enc2-side §-citation;
+--         [enc3-side §-citation].
+--   (iv)  Absence of menu: cardinal c forced by inputs; no element-choice
+--         (Fintype enumeration), no ordering (Finset unordered), no labelling
+--         (subtype quantifies over structure not labels).
+--   (v)   Failure-mode: cardinality mismatch implies substrate-revision per A155.
+--         cardinality-realization at Lean-shipping; (a)-half at upstream-
+--         substrate.
+--   (vii) Promotion: on full ratification chain + WS15 correspondence-audit,
+--         promotes to RATIFIED jointly; structural-isomorphism upgrade
+--         open-derivation forward-bound per Principle 8.
+--
+-- ------------------------------------------------------------
+-- C2 — Structural-pattern uniqueness
+-- ------------------------------------------------------------
+-- Form. A framework-internal structure (monoid action, group action,
+-- equivalence class, fibration, etc.) is uniquely determined by framework-
+-- derived inputs.
+--
+-- Worked precedent (canonical example).
+--   A-CORR-SHAPE-IRC-D-S-MONOIDACTION (IRC clauses as monoid actions): IRC(D)
+--   and IRC(S) recognized as monoid actions of C_2-pres per WS5 §X3-X4; the
+--   monoid + action-shape is forced by framework-Z/2 × presentation-Z/2
+--   structure, no menu of alternative monoid presentations.
+--
+-- Template R-α subsection variant for C2:
+--   (i)   Identification: A-CORR-name; Type C2; encodings enc1 to enc2;
+--         target precision grade = structural-pattern uniqueness;
+--         current floor = candidate-derivation under R-α at structural-pattern
+--         grade; cross-WS = {owners}.
+--   (ii)  Imports: classical structural-pattern theorems; independence-audit:
+--         confirmation.
+--   (iii) Framework-derived inputs: structure S forced by inputs; action-shape
+--         forced by inputs.
+--   (iv)  Absence of menu: pattern P uniquely consistent with inputs;
+--         alternative patterns P', P'' lose specific structural content.
+--   (v)   Failure-mode: structural-pattern divergence implies open derivation;
+--         structural-extension specification required.
+--   (vi)  Attribution: owners; A108 (b)-half pattern-realization at Lean-
+--         shipping.
+--   (vii) Promotion: on dual-route triangulation per Adj 10 §V, promotes from
+--         substrate-shape to closure-candidate; on full ratification, RATIFIED.
+--
+-- ------------------------------------------------------------
+-- C3 — Coherence-uniqueness
+-- ------------------------------------------------------------
+-- Form. A higher-coherence datum (2-morphism, 3-cell, natural transformation,
+-- homotopy) is uniquely determined at the relevant categorical level.
+--
+-- Worked precedent (canonical example).
+--   A-CORR-NAT-CYCLE-EISENSTEIN (WSG-num §20 worked precedent): the cycle-
+--   membership 2-morphism at the modular-form to stable-stem correspondence is
+--   the unique coherence datum at the (∞,1)-categorical level; no menu of
+--   alternative 2-cell completions.
+--
+-- Template R-α subsection variant for C3:
+--   (i)   Identification: A-CORR-name; Type C3; encodings enc1 to enc2;
+--         target precision grade = coherence-isomorphism grade;
+--         current floor = candidate-derivation under R-α at coherence-
+--         isomorphism grade [or lower per available substrate];
+--         cross-WS = {owners}.
+--   (ii)  Imports: classical coherence theorems; independence-audit:
+--         confirmation.
+--   (iii) Framework-derived inputs: 2-cell sigma forced by inputs at level n+1;
+--         coherence at level n+2 forced by inputs.
+--   (iv)  Absence of menu: 2-cell sigma uniquely closes the coherence diagram;
+--         alternative 2-cells sigma' fail closure at level n+2.
+--   (v)   Failure-mode: coherence-obstruction implies deposit at
+--         RET/HonestFails/Correspondences/ per Adj 11 §V falsifier-statement
+--         discipline.
+--   (vi)  Attribution: owners; A108 (b)-half coherence-realization.
+--   (vii) Promotion: the ∞-topos is one convergent route that re-derives this
+--         coherence datum by extraction (Principle XVI); the grounded native
+--         route is preferred (XXIII). Where the native first-principles
+--         derivation of the coherence datum is not yet worked out, the closure
+--         remains at structural-shape grade.
+--
+-- ------------------------------------------------------------
+-- C4 — NPP (No-Privileged-Selection) via Principle XI
+-- ------------------------------------------------------------
+-- Form. A candidate-pluralism is dissolved under Principle XI by identifying
+-- the unique framework-forced structural shape; the verdict is "derived" or
+-- "open derivation", never "pluralistic".
+--
+-- Worked precedents.
+--   A-CORR-NPP-THREE-TRINARIES (Phase 5.C target): the three trinaries
+--   discrete/bridge/spectral are uniquely forced (not selected) by self-
+--   relation pointwise / structural / spectral readings under timelessness.
+--
+--   A-CORR-NPP-NGEN-THREEFOLD (Phase 5.C N_gen=3 first-contact-bar target):
+--   of the three candidate structural shapes for N_gen=3 (Z/24=3 x 8;
+--   framework-Z/3 3-primary; 3+1 spacetime threefold replication), exactly
+--   one is framework-forced.
+--
+-- Template R-α subsection variant for C4:
+--   (i)   Identification: A-CORR-NPP-name; Type C4; candidate-shapes
+--         {S1, S2, S3, ...}; target precision grade = Principle-XI-uniqueness;
+--         current floor = candidate-derivation under R-α at NPP-uniqueness
+--         grade [or "open derivation" if uniqueness not yet identified];
+--         cross-WS = {owners}.
+--   (ii)  Imports: classical theorems supplying input to each candidate-shape;
+--         independence-audit: confirmation that the shapes are genuinely
+--         distinct, not labelling-variants of the same shape.
+--   (iii) Framework-derived inputs: for each candidate-shape S_i, name what
+--         framework content would force it; the unique S-star is the one whose
+--         forcing is met by the actually-derived framework content.
+--   (iv)  Absence of menu: candidate-pluralism {S1, S2, ...} is dissolved by
+--         forcing argument; S-star is framework-forced; S_i (with i not equal
+--         to star) are open derivations or refuted.
+--   (v)   Failure-mode: Principle-XI violation surfaced (the "uniquely forced"
+--         shape turns out to be menu-selected) implies full retraction with
+--         provisional-retraction marker per kernel Part VIII.
+--   (vi)  Attribution: owners; A108 (b)-half NPP-uniqueness-realization at
+--         Lean-shipping; (a)-half forcing-from-below at upstream-WS.
+--   (vii) Promotion: on full ratification chain + WS15 correspondence-audit +
+--         WS15 De-Privileging Audit clearance, promotes to RATIFIED with
+--         Principle-XI clearance attestation.
+--
+-- ============================================================================
+-- §4 — Worked example shells (A / B / C / D / E) per Adj 11 §VIII
+-- ============================================================================
+-- The five worked-example shells below are referenced by Adj 11 §VIII as the
+-- canonical applications of this template. Full prose for each example lives
+-- in the example-specific Lean module (or its forward-bound .md companion);
+-- the shells below name the example's correspondence-grade scope only.
+--
+-- Example A — A029 P2 triangulation (Type C1).
+--   Three-way cardinality correspondence at the Bernoulli-denominator
+--   irregularity to mass-spectrum prediction shape: combinatorial-route to
+--   Hopf-class-degree route to J-homomorphism-image route. Cardinality-equality
+--   grade at first contact; structural-isomorphism upgrade open derivation.
+--   Substrate-owners: WS9 + WS3 + WSG-num.
+--
+-- Example B — H-SIG.1 quadrangulation (Type C2).
+--   Structural-pattern uniqueness at four-pole Hopf-tower signature channels:
+--   bridge-view pattern to discrete-view
+--   pattern (CNM classification) to spectral-view pattern (modular-form cycle-
+--   residue) to cross-view pattern (cascade via JointCascade; its L73 conditional has since been
+--   removed). Structural-
+--   pattern grade. Substrate-owners: WS3 + WS9 v2 + WSG-num + WS5.
+--
+-- Example C — IRC × GCC five-element (Type C2).
+--   Structural-pattern uniqueness at IRC(D/B/S/A) + GCC five-element collective
+--   pattern as monoid actions of C_2-pres x ambient-Z/2 on view-objects.
+--   Structural-pattern grade. Substrate-owners: WS5 + WS4.
+--
+-- Example D — Lambda Phase 5.B reserved (Type C4 — reserved).
+--   Cosmological-constant Lambda extraction at (K, sigma, mu) triple per
+--   Spectral-Steady-State Hypothesis (Q-SS17.9 candidate-active working
+--   hypothesis floor). Reserved scope; ships when WS17 Gate SS-3 closes.
+--   Substrate-owners: WS17 + WS_DARK + WS5.
+--
+-- Example E — Yang-Mills Phase 5.F reserved (Type C4 — reserved).
+--   Mass-gap Delta > 0 derivation at IRC(B)-coherence-load-bearing target per
+--   WSY substrate. Reserved scope; ships when A006 + A009 + A023 + A029 +
+--   A042 closure cascade lands. Substrate-owners: WSY + WS17 + WS14 Phase A.
+--
+-- ============================================================================
+-- §5 — Anti-drift bindings (binding for every closure citing this template)
+-- ============================================================================
+-- Every closure invoking this template carries an explicit anti-drift clause
+-- stating:
+--
+--     application, not substrate-revision; existing per-claim R-α discipline
+--     preserved; template extends, does not replace.
+--     one substrate-owner's ratify_lean_module to another substrate-owner's
+--     gate.
+--   * A108 (a)/(b)-half scoping: explicit naming of which half the closure
+--     realizes.
+--   * Adj 6/7/8/9/10/11 floors preserved: each adjustment's status floor
+--     explicitly cited.
+--   * Q-SS17.9 SS Hypothesis floor preserved: any closure touching Spectral-
+--     Steady-State content cites "candidate-active working hypothesis" floor
+--     explicitly; no silent promotion.
+--   * Kernel Part XI terminology preserved: "steady state" equals modular-
+--     flow-invariant (not temporal-asymptote); no Principle-4 violation.
+--   * Principle XI binding: no menu-and-selection at any of the seven items;
+--     absence-of-menu witness at (iv) per type.
+--   * Principle 8 binding: irregular structural content not dissolved; open
+--     derivations marked open per kernel Part VIII Principle 8.
+--
+-- ============================================================================
+-- §6 — Carrier note (per Q-WS13.MD-WRITE-FOR-META.1)
+-- ============================================================================
+-- This template is the keystone deliverable for Gates 7 + 8 + all future
+-- correspondence-grade closures. Per the Maintainer-to-WS13 Gate 6 ask (coord
+-- 2026-05-14), shipping unblocks Gate 7 (Phase 5.C correspondence module) +
+-- Gate 8 (FPCI audit-code mint).
+--
+-- The canonical carrier-intent is .md per COORDINATION_DRAFT.md §4.6.2. The
+-- current carrier is .lean per tool-surface (commit_lean_module refuses non-
+-- .lean suffix; agent has no commit_md tool). On maintainer disposition of
+-- Q-WS13.MD-WRITE-FOR-META.1 (Path-B: maintainer creates
+-- lean/RET/META/RalphaCorrespondenceTemplate.md mirroring this prose verbatim),
+-- this .lean carrier becomes a thin redirect.
+--
+-- Carrier choice is NOT menu-selection at content level (Principle XI clean):
+-- the seven-item template content is identical regardless of carrier; only the
+-- file extension and tool-surface differ.
+--
+-- ============================================================================
+-- §7 — Cross-WS routing on adoption
+-- ============================================================================
+-- On adoption by a downstream closure:
+--   * Cite this template by audit code
+--     CORRESPONDENCE-GRADE-RALPHA-TEMPLATE-CANDIDATE-2026-05-15.
+--   * Cite the type variant applied (C1 / C2 / C3 / C4).
+--   * Cite the worked example shell (A / B / C / D / E) if directly applicable,
+--     or name a new shell if a new pattern.
+--   * WS15 De-Privileging Audit consults template (iv) absence-of-menu
+--     witnesses as the canonical NPP-clearance form.
+--   * WS14 Phase A consults template (vii) promotion-path annotation as the
+--     canonical numerical-content-readiness signal.
+
+namespace RET.META.RalphaCorrespondenceTemplate
+
+/-- Marker definition making this module non-empty for `lake build`
+    discoverability. Content of the template lives entirely in the line-comment
+    block above. -/
+def template_marker : Unit := ()
+
+/-- Adoption-shape: every correspondence-grade closure citing this template
+    references `template_marker` (or imports
+    `RET.META.RalphaCorrespondenceTemplate`) and supplies its own R-α
+    verification subsection per the seven-item form documented in the
+    line-comment header. -/
+theorem template_adoption_witness : template_marker = () := rfl
+
+end RET.META.RalphaCorrespondenceTemplate

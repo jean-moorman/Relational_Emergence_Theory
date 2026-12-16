@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics from Nothing</title>
+<meta name="claude:search" content="An illustrated explainer of how Relational Emergence Theory derives foundational mathematics from a single starting point: 0 and 1, the integers, arithmetic, the continuum, the complex numbers, φ, π, e, the quaternions and octonions, and why the tower stops there. Each step gives the exact equations and the machine-checked theorem behind it. Reads like a long-form science essay with a route-map diagram and typeset formulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111827,#e8ecf6);--soft:light-dark(#4b5563,#a9b3c9);
+--band:light-dark(#0b1f4b,#0b1f4b);--bandink:#f4f6fb;--acc:light-dark(#c8104f,#ff4f8b);
+--panel:light-dark(#f3f5fa,#0f1b3d);--rule:light-dark(#d9dee9,#22305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.col{max-width:760px}
+h1,h2,h3,nav{font-family:"Red Hat Display",system-ui,sans-serif}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.12;margin:0 0 12px;font-weight:700}
+h3{font-size:19px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 14px}
+header{background:var(--band);color:var(--bandink)}
+header .lede{font-size:clamp(18px,2.2vw,21px);max-width:820px;color:#d7def0}
+header .lede b{color:#fff}
+.route{overflow-x:auto;margin-top:18px}
+.route svg{display:block;min-width:820px;width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:#fff;outline:none}
+section{border-bottom:1px solid var(--rule)}
+section .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:980px){section .grid{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)}}
+.eq{background:var(--panel);border-radius:10px;padding:14px 18px;margin:8px 0 16px;overflow-x:auto}
+.eq .katex-display{margin:6px 0}
+.lean{font-family:"Red Hat Display",system-ui,sans-serif;font-size:13.5px;color:var(--soft);border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:14px 0 4px}
+.lean code{font-size:12.5px;color:var(--ink)}
+.key{color:var(--acc);font-weight:600}
+.note{background:var(--panel);border-radius:12px;padding:18px 20px}
+.note h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display",system-ui,sans-serif;font-size:14px}
+.tbl{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 18px}
+.steps div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.steps b{display:block;font-family:"Red Hat Display",system-ui,sans-serif;font-size:22px}
+.steps span{font-size:14.5px;color:var(--soft)}
+.steps .x{outline:2px solid var(--acc)}
+footer{background:var(--band);color:#d7def0;font-size:15px}
+footer a{color:#fff}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Mathematics from Nothing</h1>
+<p class="lede">Relational Emergence Theory (RET) starts from one claim: <b>Nothing cannot be described by what it lacks</b>. From that alone it derives 0 and 1, counting, the integers, arithmetic and the primes, the continuum, the complex numbers, φ, π and e, the quaternions and the octonions, and it proves the tower must stop at the octonions. Every step below is a theorem checked by the Lean proof assistant.</p>
+<div class="route" aria-label="The route from Nothing to the octonions">
+<svg viewBox="0 0 1000 250" role="img" aria-labelledby="rt">
+<title id="rt">The derivation as a route: the arrow from empty to one, two legs, three positions, the integers, the half, the complex numbers, the quaternions, the octonions, and a closed station for the sedenions.</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#f4f6fb"/></marker></defs>
+<path d="M40 118 H905" stroke="#3b5aa6" stroke-width="10" stroke-linecap="round"/>
+<path d="M905 118 H965" stroke="#3b5aa6" stroke-width="10" stroke-dasharray="4 10" stroke-linecap="round"/>
+<g font-family="Red Hat Display,system-ui,sans-serif" text-anchor="middle" fill="#f4f6fb">
+<g id="s"></g>
+</g>
+</svg>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#read">Reading the claims</a><a href="#nothing">0 and 1</a><a href="#two">2</a><a href="#three">3 and 7</a><a href="#integers">Integers</a><a href="#arith">Arithmetic</a><a href="#continuum">Continuum and ½</a><a href="#complex">ℂ</a><a href="#phi">φ</a><a href="#pi">π, log, e</a><a href="#doubling">ℍ and 𝕆</a><a href="#cap">The cap</a><a href="#summary">Summary</a>
+</div></nav>
+
+<section id="read" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>Each number is forced by the one before it, and checked by a machine</h2>
+<p>Classical foundations start from axioms chosen to be convenient: sets, a successor function, a completeness property. RET instead starts from a single thesis about Nothing and asks what it <i>forces</i>. A step counts only if the next structure is the unique answer to a demand stated without it: the least object with some property, the only reading compatible with some symmetry, or the only place a missing element can live.</p>
+<p>Every claim on this page is a theorem in RET's Lean 4 library. None of them uses <code>sorry</code> (an unproved placeholder) or any axiom beyond Lean's standard three. The module that proves each step is named beside it.</p>
+</div>
+<div class="note">
+<h3>Two conventions</h3>
+<p><b>Carriers.</b> Lean's number types ℕ, ℤ, ℝ, ℂ come from its standard library, Mathlib. What RET derives is which objects in those carriers the self-relation forces, and why.</p>
+<p style="margin:0"><b>Shadows.</b> When a derived object turns out to equal a classical one (π, the logarithm, the Riemann zeta function), the classical object is called a <i>convergent shadow</i>. That equality is proved separately and is never used as an input.</p>
+</div>
+</div></div></section>
+
+<section id="nothing" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>0 and 1 are the two ends of the arrow that Nothing is</h2>
+<p>To say Nothing <i>lacks</i> something is to give it a property, and a thing with properties is not Nothing. So Nothing can only be characterized positively, as <span class="key">undifferentiated relation</span>: relation with no features to tell anything apart. An undifferentiated thing has exactly one way to relate to itself, the identity.</p>
+<p>In type theory this is the unique arrow from the empty type to the one-point type. Its two ends have sizes 0 and 1. The <b>source</b> (empty) is exactly what the privative description "lacks everything" picks out. The <b>sink</b> (one point) is what every positive description of Nothing turns out to be equivalent to. So 1 is not built out of 0: both are ends of one relation.</p>
+</div>
+<div>
+<div class="eq">
+$$\text{Nothing} \;=\; (\varnothing \longrightarrow \bullet)$$
+$$|\text{Source}| = 0,\qquad |\text{Sink}| = 1$$
+$$X \text{ undifferentiated},\; f : X\to X \;\Longrightarrow\; f = \mathrm{id}$$
+</div>
+<p class="lean">Checked in Lean: <code>Q1ImpossibilityOfAbsencePositive.the_two_conceptions_are_the_arrows_two_ends</code>, <code>Q3SelfRelation.Q3_self_relation_is_identity</code>, <code>PriorityFromInitiality</code>, <code>MinimalityIsTheArrowsTwoEnds.source_degree</code>, <code>sink_degree</code>.</p>
+</div>
+</div></div></section>
+
+<section id="two" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>2 is the arrow's two legs, and its group law is the return closing</h2>
+<p>A map <i>out of</i> a type exists into every other type exactly when the type is empty. A map <i>into</i> a type exists from every other type exactly when it has a point. So of the arrow's four (end, direction) pairs, exactly two are automatic: <b>out of the source</b> and <b>into the sink</b>. These are the <span class="key">forward leg</span> and the <span class="key">return leg</span>, and together they compose to Nothing's arrow.</p>
+<p>Ends of size 0 and 1 cannot tell the legs apart. The smallest carrier that can has two elements, so the size is computed rather than chosen. Its group law is also forced: an element that squares to itself is the identity, so the other element must square to the identity. That is the return closing. The two elements are the <b>reinforcing</b> mode (+1, the identity) and the <b>non-reinforcing</b> mode (−1, the half-turn).</p>
+</div>
+<div>
+<div class="eq">
+$$|\text{Sink}| + 1 = 2$$
+$$G \text{ least separating the legs} \;\Longrightarrow\; G \cong \mathbb{Z}/2$$
+$$\tau \neq 1 \;\Longrightarrow\; \tau^2 = 1,\qquad \mathbb{Z}/2 = \{+1,\,-1\}$$
+</div>
+<p class="lean">Checked in Lean: <code>TheTwoLegsAreTheMinimalBinary.automatic_iff</code>, <code>NothingForcesZTwo.nothing_forces_z2</code>, <code>TheMinimalGroupLawIsTheReturn.the_minimal_group_law_is_the_return</code>, <code>MinimalBinaryIsTheOrientationCharacter</code>.</p>
+</div>
+</div></div></section>
+
+<section id="three" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>3 is the binary taken at both ends, minus the identity</h2>
+<p>A relating has two ends, and each end is either at Nothing or inside something. That gives four cells. One cell is Nothing's own arrow, whose action is the identity, so it is not a position. The other three are the positions: a <b>pure source</b>, a <b>mediator</b> and a <b>pure sink</b>. Taking the binary one level deeper gives seven positions by the same law.</p>
+<p>A second, different 3 is also forced. A pair of scales {λ, 1/λ} is genuinely two (not one scale counted twice) exactly when its sum, the <span class="key">trace</span>, exceeds 2, the trace of the collapsed pair {1, 1}. The least whole-number trace past that boundary is 3. The library proves these two threes are different objects.</p>
+</div>
+<div>
+<div class="eq">
+$$\text{cells} = \{0,1\}\times\{0,1\},\qquad 2^2 - 1 = 3,\qquad 2^3 - 1 = 7$$
+$$\lambda \neq \lambda^{-1} \iff \lambda + \lambda^{-1} > 2,\qquad t\in\mathbb{Z},\ t>2 \Rightarrow t \geq 3$$
+</div>
+<p class="lean">Checked in Lean: <code>TheTrinaryIsTheMinimalBinaryAtTheTwoEnds.positions_card</code>, <code>OneReinforcingComponentAtTwoStrata.septet_by_the_same_law</code>, <code>RadialBinaryCollapseIsTheTraceBoundary</code>.</p>
+</div>
+</div></div></section>
+
+<section id="integers" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>The integers are what the loop of legs counts</h2>
+<p>Travelling the legs back and forth makes a loop. Count +1 for each forward step and −1 for each return. A forward step followed by its return displaces nothing, so the count is unchanged by the loop's own closure. It reaches every integer: the integers are exactly the loop's possible counts, and zero is the count of whatever closes.</p>
+<p>Counting itself is a <span class="key">carry</span>. Each completed passage hands exactly one unit to the next: the end of one rung is the start of the next, like an odometer rolling over. The carry is forced, because the passage cannot stop, cannot take its next start from outside itself, and cannot destroy what it carries.</p>
+</div>
+<div>
+<div class="eq">
+$$\deg(\text{forward}) = +1,\quad \deg(\text{return}) = -1$$
+$$\deg(\text{forward}\circ\text{return}) = 0,\qquad \deg : \text{loop} \twoheadrightarrow \mathbb{Z}$$
+</div>
+<p class="lean">Checked in Lean: <code>GPNStrongIntegerBase.degree_respects</code>, <code>degree_surjective</code>, <code>StemsAreTheReturnDegree.degreeSpectrumEquivInt</code>, <code>TheCarryAndTheGluingAreForced.the_carry_is_forced</code>.</p>
+</div>
+</div></div></section>
+
+<section id="arith" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>Adding is composing, multiplying is reading, and the primes are the loop's indecomposable self-relations</h2>
+<p>Composing two steps adds their positions. A <span class="key">reading</span> turns a position into a scale, and because it must respect composition, it turns sums into products. So multiplication is not a separate axiom: it is what reading does to adding.</p>
+<p>The loop can also relate to itself. A self-map that sends whole turns to whole turns must be multiplication by a whole number, and such self-maps compose by multiplying. A self-map is <b>indecomposable</b> when it is not a composite of two smaller ones, and these are exactly the primes. Their product, measured on the loop, is the Riemann zeta function (a convergent shadow).</p>
+</div>
+<div>
+<div class="eq">
+$$R(a+b) = R(a)\,R(b)$$
+$$f \text{ additive, lattice-preserving} \;\Longrightarrow\; f(n) = a\,n$$
+$$\text{indecomposable}(n) \iff n \text{ prime}$$
+$$\prod_{p\ \text{indecomposable}} \bigl(1 - e^{-s\,\ell(p)}\bigr)^{-1} = \zeta(s)\quad(\operatorname{Re}s>1)$$
+</div>
+<p class="lean">Checked in Lean: <code>BridgeCompositionIsProduct.read_sum</code>, <code>TheLoopsSelfRelationsAreThePrimes</code>, <code>SelfCoverPrimeIndecomposable.indecomposable_iff_prime</code>.</p>
+</div>
+</div></div></section>
+
+<section id="continuum" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>Swapping the arrow's ends fixes exactly ½, and the continuum is what the halvings determine together</h2>
+<p>Place the arrow's ends at depths 0 and 1. A swap of the two ends that favours no depth is forced to be σ ↦ 1 − σ, with no continuity assumed, and its only fixed point is ½. RET calls that point the <span class="key">weld</span>.</p>
+<p>Halving again and again gives finer and finer depths. No finite number of halvings pins down every depth, but the whole tower of halvings does. That limit-only character is the continuum's defining content.</p>
+</div>
+<div>
+<div class="eq">
+$$e(\sigma) = 1 - \sigma,\qquad e(\sigma) = \sigma \iff \sigma = \tfrac12$$
+$$\forall n:\ \lfloor x\,2^n\rfloor = \lfloor y\,2^n\rfloor \;\Longrightarrow\; x = y$$
+</div>
+<p class="lean">Checked in Lean: <code>TheEndsExchangeIsForcedOnTheDyadicRuler.the_weld_is_forced</code>, <code>TheEndsExchangeIsForcedOnTheRuler</code>, <code>TheRadialRegisterIsTheLimitOfTheHalvings</code>.</p>
+</div>
+</div></div></section>
+
+<section id="complex" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>i is the mediator no line can host, and ℂ is the smallest place that hosts it</h2>
+<p>A pair {a, b} has a natural swap, x ↦ ab/x, and its fixed point, the <span class="key">mediator</span>, satisfies x² = ab. The return's two scales φ and ψ multiply to −1. No ordered number line contains an element squaring to −1, so the line cannot host the mediator of its own pair. A pair whose swap fixes nothing cannot be reconciled where it lives, so the mediator must exist one direction over.</p>
+<p>That mediator is i, the quarter-turn, and its square is the half-turn. The complex numbers are proved to be <i>initial</i>: any algebra containing an element whose square is −1 receives exactly one structure-preserving map from ℂ.</p>
+</div>
+<div>
+<div class="eq">
+$$\varphi\psi = -1,\qquad \nexists\,x\in F \text{ ordered}:\ x^2 = -1$$
+$$i^2 = \varphi\psi,\qquad e^{i\pi/2} = i,\qquad i^2 = e^{i\pi}$$
+$$m^2 = -1 \text{ in } A \;\Longrightarrow\; \exists!\, f:\mathbb{C}\to A,\ f(i) = m$$
+</div>
+<p class="lean">Checked in Lean: <code>MutualForcingNoSelfMediation</code>, <code>RegisterArithmeticIsDerivedNotRead.no_mediator_in_any_ordered_field</code>, <code>TheArenaIsTheRadialRegisterWithItsMediator.the_arena_is_initial</code>.</p>
+</div>
+</div></div></section>
+
+<section id="phi" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>φ is the self-relation equation with the unit added</h2>
+<p>The self-relation equation x(x) = x, read on scales, is x·x = x. Adding the degree of one end of Nothing's arrow gives two readings. At the source (degree 0), the solutions are the arrow's ends, 0 and 1: the static <b>collapse</b>. At the sink (degree 1), the new unit is <span class="key">the lift</span>, and the solutions are φ and ψ: <b>generation</b>.</p>
+<p>On the two-dimensional arena the same equation forces the invariants. Any matrix satisfying M² = M + c·1, other than a multiple of the identity, has trace 1 and determinant −c. At the source that is a projection; at the sink the determinant is −1, the half-turn. The Fibonacci matrix is the unique transfer of "next = current + previous", and any content that grows by the same ratio at every depth grows by φ.</p>
+</div>
+<div>
+<div class="eq">
+$$x\cdot x = x + 0 \iff x\in\{0,1\}$$
+$$x\cdot x = x + 1 \iff x\in\{\varphi,\psi\},\quad \varphi = \tfrac{1+\sqrt5}{2}$$
+$$M^2 = M + c\cdot 1 \;\Longrightarrow\; \operatorname{tr}M = 1,\ \det M = -c$$
+$$M_\varphi = \begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad C_{n+2} = C_{n+1} + C_n$$
+</div>
+<p class="lean">Checked in Lean: <code>TheGoldenEquationIsTheSelfRelationWithItsLift</code> (also <code>regularity_is_the_lift</code>: the jitterbug's "all edges equal" is the same equation).</p>
+</div>
+</div></div></section>
+
+<section id="pi" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>π and log φ are the two rates of one halving; the logarithm is depth, and e is the scale of depth one</h2>
+<p>Halving a depth acts on a pair's trace by one map, a ↦ √(2 + a), whose only fixed point is 2. Two seeds are forced. The <b>turning tower</b> starts at −2, the trace of the half-turn; the <b>rung tower</b> starts at 3, the trace of the full return. One rises to 2 and the other falls to 2. Their rates of approach are π and 2 log φ, and their ratio is the turn per depth, the <span class="key">pitch</span>. The turning tower is literally the sequence of inscribed polygons with 2, 4, 8, … sides.</p>
+<p>A logarithm measures how many halvings a scale needs to reach the start: Log z is the limit of 2ᵏ(z^{1/2ᵏ} − 1). It reads the half-turn −1 as iπ and the full return φ² as 2 log φ. The number e is the one scale of depth exactly one: the start's least step, doubled without end. Finite stages pin the digits.</p>
+</div>
+<div>
+<div class="eq">
+$$h(a) = \sqrt{2+a},\qquad h(2) = 2$$
+$$4^k\,(2 - t_k) \to \pi^2\ \ (t_0=-2),\qquad 4^k\,(r_k - 2) \to (2\log\varphi)^2\ \ (r_0=3)$$
+$$\frac{2}{\pi} = \frac{\sqrt2}{2}\cdot\frac{\sqrt{2+\sqrt2}}{2}\cdot\frac{\sqrt{2+\sqrt{2+\sqrt2}}}{2}\cdots$$
+$$\operatorname{Log}(-1) = i\pi,\qquad \operatorname{Log}(\varphi^2) = 2\log\varphi,\qquad e = \sup_k\,(1+2^{-k})^{2^k}$$
+$$3.1415925 < \pi < 3.1415927,\qquad 2.71828 < e < 2.71829$$
+</div>
+<p class="lean">Checked in Lean: <code>TheHalvingTowersReadTheHalfTurnAndTheRung</code>, <code>TheHalvingTowersAreProductsAndPinTheDigits</code>, <code>EIsTheScaleOfUnitDepth</code>.</p>
+</div>
+</div></div></section>
+
+<section id="doubling" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>Each further number system is the previous one plus a new unit, and the multiplication is forced</h2>
+<p>Take the previous level and add one new unit ℓ. Demand only that the old numbers multiply as before, that the new half is a faithful copy of the old (a·ℓ is the copy of a), that the new unit composed with its reversal is the unit (the lift), and that "going somewhere and coming back" (x times its reversal x̄) is always an ordinary number that multiplies correctly.</p>
+<p>These demands leave exactly one multiplication, at the quaternions and again at the octonions. The twist is then a consequence, not an input. The reversal negates the new unit, so ℓ² = −1. Crossing the new unit reverses what crosses. Any two elements associate. A second set of demands built on that pairwise associativity forces the same product, and the two sets are proved equivalent. The quaternions also yield the continuous Hopf map from the 3-sphere onto the 2-sphere, whose fibres are the unit circle of ℂ.</p>
+</div>
+<div>
+<div class="eq">
+$$(a,b)(c,d) = (ac - \bar d\,b,\ da + b\,\bar c)$$
+$$\ell\,\bar\ell = 1,\quad \bar\ell = -\ell \;\Longrightarrow\; \ell^2 = -1$$
+$$\ell\,a = \bar a\,\ell,\qquad x\bar x = |x|^2,\qquad |xy| = |x|\,|y|$$
+$$h(q) = q\,i\,\bar q:\ S^3 \twoheadrightarrow S^2,\qquad h(q) = h(q') \iff q' = q\,c,\ |c| = 1,\ c\in\mathbb{C}$$
+</div>
+<p class="lean">Checked in Lean: <code>TheDoublingProductIsForced</code>, <code>TheDoublingProductIsForcedByItsNormReading</code>, <code>TheRealProductIsForcedWithoutAssumingItsScaling</code>, <code>TheTurnOfTheForcedQuaternionsIsTheHopfMap</code>.</p>
+</div>
+</div></div></section>
+
+<section id="cap" class="band"><div class="wrap"><div class="grid">
+<div>
+<h2>The tower stops at the octonions, because the next level would require them to associate</h2>
+<p>Each doubling gives something up. In the octonions, any two elements still associate, but three need not: the product of three units depends on how they are grouped. That failure of associativity among three units, the <span class="key">depth-3 break</span>, is what one more doubling cannot carry.</p>
+<p>For any multiplication on the sixteen-dimensional level meeting the demands above, the failure of pairwise associativity at the break's own three units equals the octonions' associator. Keeping pairwise associativity would therefore force the octonions to associate, which they do not. So no multiplication at the next level meets the demands, on either route.</p>
+</div>
+<div>
+<div class="eq">
+$$[a,b,c] = (ab)c - a(bc),\qquad [e_1,e_2,e_L] \neq 0$$
+$$(y x)x - y(xx) = -\bigl(0,\,[e_1,e_2,e_L]\bigr)\quad\text{at } x=(e_1,e_2),\ y=(e_L,0)$$
+$$\Longrightarrow\ \text{no product on } \mathbb{O}\oplus\mathbb{O} \text{ meets the demands}$$
+</div>
+<div class="steps">
+<div><b>ℂ</b><span>still commutative and associative</span></div>
+<div><b>ℍ</b><span>loses ab = ba</span></div>
+<div><b>𝕆</b><span>loses (ab)c = a(bc)</span></div>
+<div class="x"><b>next</b><span>would lose even pairs: impossible</span></div>
+</div>
+<p class="lean">Checked in Lean: <code>TheDoublingCannotKeepTheFloorPastTheBreak.the_floor_cannot_be_kept_past_the_break</code>, <code>no_norm_reading_past_the_break</code>, <code>CayleyDicksonZeroDivisorCap</code>.</p>
+</div>
+</div></div></section>
+
+<section id="summary" class="band"><div class="wrap">
+<h2>One act, read at each level</h2>
+<p class="col">Read top to bottom, the table is a single derivation. Each row is forced by the rows above it, and each names the theorem that proves it.</p>
+<div class="tbl">
+<table class="stack">
+<thead><tr><th>Object</th><th>What RET says it is</th><th>Key equation</th><th>Lean module</th></tr></thead>
+<tbody id="sum"></tbody>
+</table>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap col">
+<p style="margin:0">Compiled from the Relational Emergence Theory Lean library, December 2026. Every theorem named here is checked by Lean 4 with Mathlib, uses no <code>sorry</code>, and depends only on the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const st=[["∅→•","Nothing"],["2","two legs"],["3","positions"],["ℤ","the loop"],["½","the weld"],["ℂ","mediator i"],["ℍ","forced"],["𝕆","forced"],["✕","the cap"]];
+const g=document.getElementById('s');
+g.innerHTML=st.map((s,k)=>{const x=60+k*108;const last=k===st.length-1;
+const fill=last?'#0b1f4b':'#f4f6fb',stroke=last?'#ff4f8b':'#3b5aa6',col=last?'#ff4f8b':'#0b1f4b';
+return `<circle cx="${x}" cy="118" r="34" fill="${fill}" stroke="${stroke}" stroke-width="6"/>`+
+`<text x="${x}" y="${k===0?126:131}" font-size="${k===0?20:34}" font-weight="700" fill="${col}">${s[0]}</text>`+
+`<text x="${x}" y="${k%2?60:190}" font-size="17" fill="#d7def0">${s[1]}</text>`}).join('');
+const rows=[
+["0 and 1","the two ends of Nothing's arrow","|Source| = 0, |Sink| = 1","Q1ImpossibilityOfAbsencePositive"],
+["2","the two legs; the least carrier separating them","τ² = 1","NothingForcesZTwo"],
+["3, 7","non-identity positions at two and three levels","2² − 1, 2³ − 1","OneReinforcingComponentAtTwoStrata"],
+["ℤ","the loop's step count","deg(fwd ∘ ret) = 0","GPNStrongIntegerBase"],
+["×, primes","the loop relating to itself; its indecomposables","f(n) = a·n","TheLoopsSelfRelationsAreThePrimes"],
+["½","the fixed point of swapping the ends","1 − σ = σ","TheEndsExchangeIsForcedOnTheRuler"],
+["ℂ, i","the mediator no line can host","i² = φψ = −1","TheArenaIsTheRadialRegisterWithItsMediator"],
+["φ","the self-relation with the lift","x·x = x + 1","TheGoldenEquationIsTheSelfRelationWithItsLift"],
+["π","the half-turn's depth","4ᵏ(2 − tₖ) → π²","TheHalvingTowersReadTheHalfTurnAndTheRung"],
+["e","the scale of depth one","depth(e) = 1","EIsTheScaleOfUnitDepth"],
+["ℍ, 𝕆","the forced doubling","ℓℓ̄ = 1 ⇒ ℓ² = −1","TheDoublingProductIsForced"],
+["the cap","no further doubling","[e₁, e₂, e_L] ≠ 0","TheDoublingCannotKeepTheFloorPastTheBreak"]];
+document.getElementById('sum').innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><code>${r[3]}</code></td></tr>`).join('');
+const go=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})};
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

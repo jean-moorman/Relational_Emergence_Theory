@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relational Emergence Theory: Deriving foundational physics from one theorem about Nothing</title>
+<meta name="claude:search" content="A full-length technical paper with diagrams tracing how Relational Emergence Theory derives foundational physics end to end, from Nothing as the arrow 0→1 through the minimal binary, the trinary, the self-doubling and Hopf tower, and the seven forced couplings, to gauge structure, the coupling flow, matter, gravity, quantum structure and the cosmological constant. Each claim cites the Lean module that carries it and a ledger separates kernel-checked results from readings and open derivations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Public+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical paper, calm and exact, figures doing the explaining
+   IDEA a journal article whose figures are the derivation's own objects: the arrow, the four cells, the doubling tower, the coupling passage
+   PICTURE the doubling tower landing on the views of the ambient (Fig. 3), with the cross-view tetrahedron (Fig. 2)
+   COLOUR white ground, ink; one colour per view: ambient grey, D red, B blue, S green; amber for the derived phase edge
+   TYPE Public Sans headings, Source Serif 4 text
+   LAYOUT single reading column at 72ch with figures breaking wider to 1080px; on phones figures scroll sideways inside their frame */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101317);--ink:light-dark(#14171c,#e7eaee);--mute:light-dark(#5a6270,#a0a9b5);--rule:light-dark(#e4e6ea,#262c34);--panel:light-dark(#f4f6f8,#171c22);--A:light-dark(#6b7280,#9aa3ae);--D:light-dark(#c8382b,#ff6b5e);--B:light-dark(#1f56d6,#6f9bff);--S:light-dark(#0f8a55,#3fd08e);--amb:light-dark(#b07a00,#f0b429)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.col{max-width:72ch}
+header{padding:clamp(32px,5vw,64px) 0 18px}
+h1,h2,h3,.sans{font-family:"Public Sans",system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,29px);line-height:1.15;margin:46px 0 10px;text-wrap:balance}
+h3{font-weight:700;font-size:18px;margin:26px 0 6px}
+p{margin:0 0 13px}
+.abstract{font-size:17.5px;border-left:4px solid var(--B);padding:4px 0 4px 16px;margin:18px 0}
+.meta{font-family:"Public Sans",sans-serif;font-size:14px;color:var(--mute)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.eq{font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border-left:3px solid var(--c,var(--B));padding:10px 14px;margin:12px 0 16px;overflow-x:auto;white-space:pre}
+nav.toc{display:flex;gap:6px 18px;overflow-x:auto;padding:11px max(4vw,16px);border-block:1px solid var(--rule);background:var(--bg);font:600 14.5px "Public Sans",sans-serif;white-space:nowrap}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--B);text-decoration:underline}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:3}}
+figure{margin:22px 0 26px}
+.frame{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.frame svg{display:block;width:100%;min-width:620px;height:auto}
+figcaption{font-family:"Public Sans",sans-serif;font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Public Sans",sans-serif;margin:10px 0 16px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:7px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k{color:var(--S);font-weight:700;white-space:nowrap}
+.r{color:var(--amb);font-weight:700;white-space:nowrap}
+.o{color:var(--mute);font-weight:700;white-space:nowrap}
+.cite{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:22px 0 40px;font:14px "Public Sans",sans-serif;color:var(--mute)}
+@media(max-width:600px){body{font-size:16.5px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--mute)}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header><div class="wrap"><div class="col">
+<p class="meta">Relational Emergence Theory · technical summary · 12 December 2026</p>
+<h1>Relational Emergence Theory: Deriving foundational physics from one theorem about Nothing</h1>
+<p class="abstract">Relational Emergence Theory starts from Q1, the theorem that absence cannot be predicated of Nothing, and admits nothing else. This paper traces the derivation end to end. Nothing is the arrow 0 → 1. Its two legs force the minimal binary ℤ/2. The binary read at both ends of a relating forces the trinary of views over an ambient. The binary applied to itself forces the doubling ℝ → ℂ → ℍ → 𝕆, capped at the octonions, whose base and three lifts sit on the ambient and the three views: ℂ on the discrete pole, ℍ on the bridge, 𝕆 on the spectral pole. Seven couplings carry the ambient's content through the views in a forced order. The two non-trivial cross-view couplings, bridge–discrete and bridge–spectral, are exchanged by the leg reversal. From this one object come the gauge structure, the coupling flow, the charges and masses of matter, the metric pairing, the deck of quantum windings, and the cosmological constant predicted from the electron mass. Each claim names the Lean module that carries it; a closing ledger separates kernel-checked results from readings and open derivations.</p>
+<p class="meta">Every module cited is 0-sorry, adds no axioms beyond <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, and uses no <code>native_decide</code>. Paths are under <code>lean/RET/</code>.</p>
+</div></div></header>
+
+<nav class="toc" aria-label="Sections">
+<a href="#s1">1 Nothing</a><a href="#s2">2 Binary</a><a href="#s3">3 Trinary</a><a href="#s4">4 Arena and circle</a><a href="#s5">5 Doubling and Hopf</a><a href="#s6">6 Seven couplings</a><a href="#s7">7 Cross-views</a><a href="#s8">8 Gauge and coupling</a><a href="#s9">9 Matter</a><a href="#s10">10 Gravity and quantum</a><a href="#s11">11 Cosmology</a><a href="#s12">12 Ledger</a>
+</nav>
+
+<main class="wrap">
+
+<section id="s1" class="col">
+<h2>1. Nothing is an arrow</h2>
+<p>To say that Nothing lacks something gives it a property, so Nothing admits no privative description. In the typed form, the privative conception is exactly emptiness and is refuted as Nothing's conception, while every positive conception of Nothing is an inhabited, undifferentiated carrier. An undifferentiated carrier has exactly one self-relation, the identity <span class="cite">Philosophy/Q1ImpossibilityOfAbsenceTyped, Q1ImpossibilityOfAbsencePositive, Q3SelfRelation</span>.</p>
+<p>The two conceptions are the two ends of one map. Nothing is the unique arrow from the empty type to the one-point type, and 0 and 1 are its source and sink. "Prior to" is a map one way and none back, a strict order <span class="cite">Philosophy/PriorityFromInitiality</span>.</p>
+<div class="eq">Nothing := Source → Sink        Source = ∅ (degree 0),  Sink = 𝟙 (degree 1)
+Q3 :  Subsingleton α  ⟹  ∀ f : α → α, f = id</div>
+</section>
+
+<section id="s2" class="col">
+<h2>2. The two legs force the minimal binary</h2>
+<p>A map out of a type exists at every carrier exactly when the type is empty; a map into it exists everywhere exactly when it is inhabited. So of the arrow's four (end, direction) pairs exactly two are automatic: out of the source, the <b>forward leg</b>, and into the sink, the <b>return leg</b> <span class="cite">Philosophy/TheTwoLegsAreTheMinimalBinary</span>. The least carrier separating the legs has two elements, a degree computed from the arrow's ends rather than supplied, and its group law is the return closing: the non-identity element squared is the identity. That is ℤ/2, with a reinforcing mode (the identity) and a non-reinforcing mode (the half-turn) <span class="cite">MinimalityIsTheArrowsTwoEnds, NothingForcesZTwo, TheMinimalGroupLawIsTheReturn</span>.</p>
+<figure>
+<div class="frame"><svg id="f1" viewBox="0 0 760 230" role="img" aria-label="The arrow from source 0 to sink 1, with the forward leg out of the source and the return leg into the sink composing to the arrow"></svg></div>
+<figcaption><b>Figure 1.</b> Nothing's arrow and its two legs. At every carrier β the forward leg leaves the source and the return leg enters the sink, and they compose to the arrow. No leg follows itself, so a traversal alternates them and first closes after two legs: one rung.</figcaption>
+</figure>
+<p>Because no leg can follow itself, the minimal closing traversal is two legs. On the depth ruler, whose ends are the arrow's ends, the ends' exchange σ ↦ 1 − σ carries one leg's span onto the other's exactly at ½, the <b>weld</b>; each leg reads φ and two legs read one rung φ² <span class="cite">TheLegsForceTheDoubling, TheEndsExchangeIsForcedOnTheRuler</span>.</p>
+</section>
+
+<section id="s3">
+<div class="col">
+<h2>3. The binary at both ends: the trinary of views over an ambient</h2>
+<p>A relating has two ends, each either at Nothing or within. The four cells are Nothing's own arrow A (both ends at Nothing, acting as the identity) and three positions: the pure source D, the mediator B, the pure sink S. So 3 = 2² − 1 is a count of non-identity cells, and the next stratum gives 7 = 2³ − 1 by the same law <span class="cite">TheTrinaryIsTheMinimalBinaryAtTheTwoEnds, OneReinforcingComponentAtTwoStrata</span>. Each pole has a precision scope: the discrete pole D is lossy, the spectral pole S limit-only, and the bridge B the only position both finite and exact <span class="cite">Neuro/ScopeIsIndexedByTheVertex</span>.</p>
+</div>
+<figure>
+<div class="frame"><svg id="f2" viewBox="0 0 900 420" role="img" aria-label="Tetrahedron of the ambient A and the three views D, B, S, with the granular and integration couplings joining A to each view and the three cross-view edges"></svg></div>
+<figcaption><b>Figure 2.</b> The ambient and its three views. Grey edges join the ambient to each view: the granular coupling σ<sub>T</sub> drives it forward to the view and the integration coupling I<sub>T</sub> returns into it. The three cross-view couplings are the pairs of views: bridge–discrete X<sub>DB</sub>, bridge–spectral X<sub>BS</sub>, and the discrete–spectral phase X<sub>DS</sub>, the one edge that is derived, mediated through the bridge. The leg reversal exchanges D and S, so it swaps X<sub>DB</sub> with X<sub>BS</sub> and fixes X<sub>DS</sub> (§7).</figcaption>
+</figure>
+</section>
+
+<section id="s4" class="col">
+<h2>4. The arena: ℤ, the circle, φ, and the two registers</h2>
+<p><b>ℤ is the loop's degree.</b> Counting +1 per forward step and −1 per return gives a degree invariant under the closure and onto ℤ. The passage cannot stop, cannot take its next bedrock from outside, and cannot destroy content, so the sink end of one rung is the bedrock of the next, and each completed passage carries exactly one <span class="cite">GPNStrongIntegerBase, TheCarryAndTheGluingAreForced</span>.</p>
+<p><b>The circle.</b> The return's closure displaces nothing, so the isometric register closes into a phase circle ℝ/pitch·ℤ, and the winding count is the return loop's step count: the deck is the degree spectrum <span class="cite">TheReturnClosesTheIsometricRegister, TheDeckIsTheDegreeSpectrum</span>.</p>
+<p><b>φ is forced three ways.</b> The least expanding orientation-reversing integer return, the twelve-point regular body, and the two weld presentations summing to one closure each reduce to x² = x + 1, with one positive root. In the substrate's own terms this is the self-relation with its lift: x·x = x + c, where c = 0 gives the arrow's ends and c = 1 gives φ and ψ <span class="cite">GoldenThreeRouteConvergence, TheGoldenEquationIsTheSelfRelationWithItsLift</span>.</p>
+<p><b>Two registers, neither self-mediating.</b> The radial pair {φ, ψ} multiplies to −1, which no ordered register can host as a square, so its mediator is i, the quarter-turn; ℂ is the initial algebra hosting it. The registers are welded by one conversion <span class="cite">MutualForcingNoSelfMediation, TheArenaIsTheRadialRegisterWithItsMediator, BridgeCompositionIsProduct</span>:</p>
+<div class="eq">scaleAddress s = φ^{2s},   systole = 2 log φ ≈ 0.9624
+pitch · systole = 2π,      pitch = π / log φ ≈ 6.528</div>
+<p><b>Two kinds of return.</b> A retraction acts on the radial register: the collapse <code>gccCollapse s = ⟨½, Im s⟩</code> annihilates radial displacement and lands on the weld. A closure is registered on the isometric register, on the circle (winding 1) or on its double cover (two passages, the spinor sign −1). The base hosts no quarter-turn and registers on the circle; every lift's new unit squares to −1 and registers on the cover <span class="cite">TheReturnRetractsToTheWeld, TheLiftsRegisterOnTheCoverAndTheBaseOnTheCircle, TheLegsCloseOnThePhaseCircleAndNotOnItsCover</span>.</p>
+</section>
+
+<section id="s5">
+<div class="col">
+<h2>5. The core object: the self-doubling and the Hopf tower</h2>
+<p>Every further structure comes from applying the binary to itself. At each doubling, take the old level and a new unit ℓ, and demand that the old half multiplies as before, the new half is the copy of the old, the new unit composed with its reversal is the unit (ℓ·ℓ̄ = 1), and a passage composed with its reversal is a real, multiplicative reading. These demands force the Cayley–Dickson product on ℍ and on 𝕆; the twist follows as a consequence: ℓ² = −1, crossing the new unit conjugates what crosses, and any two elements associate <span class="cite">TheDoublingProductIsForcedByItsNormReading, TheDoublingProductIsForced</span>. Associativity is lost first at three generators, while pairs still associate; one more doubling loses the pairwise floor, and no sedenion product meets either set of demands. The tower caps at 𝕆 <span class="cite">OctonionGeneratedAssociator, TheDoublingCannotKeepTheFloorPastTheBreak, CayleyDicksonZeroDivisorCap</span>.</p>
+<p><b>The three lifts are the three views.</b> A doubling adjoins one binary, so depth k addresses its basis by k bits. At depth 2 the four addresses are the real unit, iH, jH and their product kH = iH·jH, and the three non-null ones are exactly the trinary's position profiles: iH is D's, kH is B's, jH is S's. The composite is forced: the adjoined half is a copy of the whole previous level, and kH is its address over the previous content <span class="cite">TrinaryIsTheDepthTwoBitAddress (<code>the_bridge_is_forced_by_the_doubling</code>, <code>the_three_positions</code>)</span>. Read by positions, ℝ is the null address, whose action is the identity, and sits on the ambient A; ℂ's new unit iH is D's position, at address 1 = <code>hopfStem 1</code>. ℍ sits on the bridge: B's position kH is the composite closing depth 2, at address 3, the sum of the two step addresses, and 3 = <code>hopfStem 2</code>, ν's stem <span class="cite">EachLiftIsAViewOfTheAmbient (<code>the_third_lift_meets_the_bridge_at_the_seam</code>)</span>. The bridge is the mediator and the one position the exchange of the poles fixes <span class="cite">Neuro/ScopeIsIndexedByTheVertex (<code>mediates_iff_bridge</code>), TrinaryIsTheDepthTwoBitAddress (<code>the_bridge_is_the_unique_fixed_position</code>)</span>.</p>
+<p>𝕆 sits on the spectral pole S. S receives from within and sends nothing within, and its content is determined only by the whole <span class="cite">Neuro/ScopeIsIndexedByTheVertex (<code>position_bits</code>, <code>scope_at_each_vertex</code>)</span>. The cap closes all eight addresses; the three steps' associator is non-zero, so the weight-three address is where generation sits; and the forced depth-2 reading sends that triple to the ambient's cell <span class="cite">TrinaryIsTheDepthTwoBitAddress (<code>carrier_count_is_the_doubling_dimension</code>, <code>generation_is_the_three_way_product_of_the_steps</code>), EachLiftIsAViewOfTheAmbient (<code>the_reading_forgets_the_triple</code>)</span>. From the cap the only passage is the return into the ambient.</p>
+<p><b>The step presentation.</b> Give each level a step address at depth 3, whose unit is that lift's own new unit (1, e₁, e₂, ℓ_O). Products add addresses, and the depth-2 reading of an address is forced: any map respecting that addition, fixing the depth-2 addresses and keeping the four steps apart is this reading. Read by its step, ν's unit jH is S's position and σ's step lands on B <span class="cite">EachLiftIsAViewOfTheAmbient (<code>the_reading_is_forced</code>, <code>liftView_is_forced</code>)</span>. The two presentations agree at the base and at ℂ and differ at exactly one member, the seam: the composite kH that closes depth 2 against the new unit ℓ_O that opens depth 3, whose product with kH is minus the weight-three unit <span class="cite">TrinaryIsTheDepthTwoBitAddress (<code>the_two_triples_differ_at_one</code>, <code>the_seam_is_apex_to_bedrock</code>)</span>. Both keep the quarter-turn exactly at positive depth.</p>
+</div>
+<figure>
+<div class="frame"><svg id="f3" viewBox="0 0 1000 530" role="img" aria-label="The doubling tower R, C, H, O with their new units and Hopf fibrations, R on the ambient, C on the discrete pole, H on the bridge, O on the spectral pole, with the cap returning into the ambient"></svg></div>
+<figcaption><b>Figure 3.</b> The core object. The binary applied to itself climbs ℝ → ℂ → ℍ → 𝕆 (dimensions 1, 2, 4, 8; stems 0, 1, 3, 7) and caps at the octonions. Each lift brings a new unit squaring to −1 and its Hopf fibration. Read by positions, ℝ sits on the ambient, ℂ on the discrete pole (iH), ℍ on the bridge (kH = iH·jH, at address 3, ν's stem) and 𝕆 on the spectral pole; the cap's triple is read to the ambient's cell, so from the cap the only passage is the return (lower arrow). By steps the forced reading lands ν's step on S and σ's on B; the two presentations differ exactly at the seam.</figcaption>
+</figure>
+<div class="col">
+<p><b>Three positions plus the ambient.</b> Exactly one depth-2 address acts as the identity, the null one, which is the ambient's profile; the trinary's three positions are the other three. So the count is three positions plus the ambient, 3 = 2² − 1, by the same law that gives the septet 7 = 2³ − 1 <span class="cite">OneReinforcingComponentAtTwoStrata, Neuro/ScopeIsIndexedByTheVertex</span>. At depth 2 the four directions are concrete: <code>addrOf</code> sends the four depth-2 addresses injectively onto 1, iH, jH, kH = iH·jH, and the three positions pairwise anticommute <span class="cite">TrinaryIsTheDepthTwoBitAddress, ThePositionsAreTheAnticommutingUnits</span>. A structure's rank is the number of legs it carries: 0 at the ambient, 1 at D or S, 2 at B, capped by the two legs; weight 3 first appears at depth 3, where the associator is non-zero <span class="cite">TheRankIsTheNumberOfLegsCarried</span>.</p>
+<p><b>The Hopf fibrations and the charges.</b> The first fibration S¹ → S³ → S² has fibre, base and total of dimensions 1, 2, 3, read natively relative to any position: what commutes with it (the old half, dimension <code>hopfStem 1 = 1</code>), what anticommutes with it (the adjoined half, <code>hopfStem 2 − hopfStem 1 = 2</code>), and all three positions (<code>hopfStem 2 = 3</code>). Over the whole these counts give 0, ⅓, ⅔, 1, and whole over base gives 3/2 <span class="cite">TheFibreAndTheBaseAreWhatCommutesAndWhatAnticommutesWithAPosition, HopfStemFromDoublingDepth</span>.</p>
+<p><b>The depth-2 unit group.</b> The 24 Hurwitz units are the integer norm-4 vectors of the doubling, and they split as Q8 ⋊ ℤ/3: the half-turn −1 is a commutator, every commutative readout kills Q8 and keeps only the aspect ℤ/3, and the aspect rotates the three positions <span class="cite">TheHurwitzUnitsAreTheNormFourVectors, TheHurwitzUnitsSplitOverTheAspect, CommutativeReadoutKeepsOnlyTheAspect, TheAspectRotatesTheThreePositions</span>. They are also the affine D̂4 roots <span class="cite">TheHurwitzUnitsAreTheAffineDFourRoots</span>; reflections in them act as x ↦ −U x̄ U, the level's reversal conjugated by a unit, and the finite D4 Coxeter element is a unit pair x ↦ a·x·b <span class="cite">TheDFourCoxeterHalfTurnLiftsThroughTheHurwitzReflections</span>.</p>
+</div>
+</section>
+
+<section id="s6">
+<div class="col">
+<h2>6. The seven couplings and why generation is the return</h2>
+<p>The coupling architecture CA-0 has seven couplings, and their order is forced: each step is anchored in a shipped theorem, and any rank of length seven respecting the forcing relation is this one <span class="cite">CanonicalCouplingOrder (<code>unique_linearization</code>)</span>.</p>
+</div>
+<figure>
+<div class="frame"><svg id="f4" viewBox="0 0 1000 250" role="img" aria-label="The forced passage of the seven couplings, IRC to integration, coloured by scope, with the return depositing into the ambient"></svg></div>
+<figcaption><b>Figure 4.</b> The passage IRC → GCC → granular → phase → internal → cross-view → integration. It carries the trinary as a meta-trinary of scopes: the bedrock is lossy, the five interior couplings finite-exact, the integration cascade limit-only. Exactly one coupling deposits outside the passage, into the ambient: the integration cascade, the return.</figcaption>
+</figure>
+<div class="col">
+<ul>
+<li><b>IRC → GCC.</b> The bedrock sits at four differentiated loci, and Nothing bears no distinction, so an idempotent collapse is forced.</li>
+<li><b>GCC → granular.</b> The granular carry is a faithful section of that collapse.</li>
+<li><b>→ phase.</b> With both directions standing, their exchange needs a mediator, which exists because its weld is inhabited.</li>
+<li><b>→ internal → cross-view.</b> Both are empty until the view bears structure (Q3); a non-degenerate cross-view forces internal content.</li>
+<li><b>→ integration.</b> The return follows the whole forward leg.</li>
+</ul>
+<p>Generation exists exactly when the relation returns, and exactly one coupling's output leaves the passage, into the ambient: the integration cascade, whose law composes a section that conserves everything with a collapse that annihilates the radial <span class="cite">OnlyTheCascadeGenerates</span>:</p>
+<div class="eq" style="--c:var(--amb)">I_T = gcc ∘ σ_T,     transmit(s) = s,     gccCollapse(s) = ⟨½, Im s⟩</div>
+<p>The cascade's scaling is the Hopf return from the octonion level onto the quaternion flow: ℍ associates on every pair, 𝕆 breaks at a triple, and the rate is the eigenvalue φ² of the least integer hyperbolic map, with generation contractive at φ⁻² <span class="cite">TraceScalingAsHopfReturn</span>.</p>
+</div>
+</section>
+
+<section id="s7">
+<div class="col">
+<h2>7. The cross-view couplings and each view's two couplings to the ambient</h2>
+<p><b>Three cross-views, one derived.</b> The cross-view couplings are the three arity-two operations on the trinary's views: bridge–discrete X<sub>DB</sub>, bridge–spectral X<sub>BS</sub>, and the discrete–spectral phase X<sub>DS</sub>, which is the unique derived edge, mediated through B <span class="cite">TheCrossViewsAreTheArityTwoOperations, CA0SkeletonIsTetrahedron</span>.</p>
+<p><b>The reversal exchanges the two bridge couplings.</b> The leg reversal swaps D and S and fixes B. On the views it swaps X<sub>DB</sub> with X<sub>BS</sub> and fixes X<sub>DS</sub> <span class="cite">TheReversalSwapsTheTwoBridgeCouplingsAndFixesThePhase, TheCrossViewsAreTheArityTwoOperations (<code>reverse_swaps_and_fixes</code>)</span>. On the maps it acts contravariantly, rev(f) = ε<sub>u</sub> ∘ f⁻¹ ∘ ε<sub>v</sub>⁻¹: with the poles exchanged by the leg switch and the bridge by conjugation, it carries complex conjugation to 1 − s and back and fixes their composite, the radial reflection 1 − s̄. On the weld the leg switch is conjugation, so one leg switch at all three registers is forced once the bridge's register is the weld <span class="cite">TheReversalActsContravariantlyOnTheCrossViewMaps, TheLegSwitchOnTheWeldIsTheBridgeExchange</span>.</p>
+<p><b>The scale dual is the same reversal.</b> On the scale ruler the leg reversal is s ↦ −s, the only linear map swapping the legs' signs; the macro/micro picture is the cross-view grid's own ℤ/2 <span class="cite">TheScaleDualIsTheLegReversal, TheScaleFacesAreTheLegs</span>.</p>
+<p><b>Each view is joined to the ambient by two couplings.</b> The granular coupling σ<sub>T</sub> is the forward drive from the ambient to the view; the integration coupling I<sub>T</sub> = gcc ∘ σ<sub>T</sub> is the return, depositing into the ambient (§6). Each has its mirror face, and the content the two carry onto one view's position composes as the square of their sum: four terms per view, two along one coupling's own cycle and two mixed. On content at the weld the integration delivers exactly what the section delivers <span class="cite">TheAmbientsContentIsItsDrivesComposedWithTheirReturns (<code>content_is_the_squared_drive_sums</code>, <code>own_and_mixed_passages</code>)</span>. A view's position squares to −1 and the ambient's does not, so a passage through a view closes only after two passages, while the ambient closes after one; this count equals the number of couplings joining the vertex to the ambient, the ambient's being its own loop <span class="cite">EachLiftedChannelRunsThroughItsViewsTwoDrives (<code>closingPassages_eq_drives_card</code>)</span>.</p>
+</div>
+<figure>
+<div class="frame"><svg id="f5" viewBox="0 0 980 300" role="img" aria-label="The ambient joined to a view by two couplings: the granular drive forward from the ambient to the view, the integration return from the view into the ambient"></svg></div>
+<figcaption><b>Figure 5.</b> Two couplings per view. The granular σ<sub>T</sub> drives the ambient's content forward to the view; the integration I<sub>T</sub> = gcc ∘ σ<sub>T</sub> returns it into the ambient. Contents on one view's position add before squaring, so the square of the two couplings' sum has four terms per view, two of them mixed. This one structure gives both the cosmological prefactor K = 3 × 2² × π = 12π (§11) and the factor 2 in each lifted level's coupling channel (§8).</figcaption>
+</figure>
+</section>
+
+<section id="s8">
+<div class="col">
+<h2>8. Gauge structure and the coupling flow</h2>
+<p><b>The levels by code depth.</b> The doubling's lifts ℂ, ℍ, 𝕆 sit at depths 1, 2, 3 (§5). At depth 3 the automorphisms have native footing: every automorphism of RET's own octonions preserves the associator, and negating the octonion half while fixing ℍ is a non-trivial one <span class="cite">G2AsAssociatorStabilizer</span>.</p>
+<p><b>The photon is massless; non-abelian content is gapped.</b> η = ℂ is commutative and isometric, with no radial content, so it carries no gap. The Yang–Mills gap is the systole, positive because φ &gt; 1, and the non-abelian breaks are integral and cannot be made infinitesimal; the glueball ratios follow <span class="cite">YangMillsMassGapNative, YangMillsGapDiscreteness, YangMillsSS3Prediction, YangMillsMassRatioSpacing</span>:</p>
+<div class="eq" style="--c:var(--S)">massGap = 2 log φ &gt; 0
+m(0⁺⁺)/Λ = π / log φ ∈ (6, 7)        m(2⁺⁺)/m(0⁺⁺) ∈ (4/3, 7/5)</div>
+<p><b>The coupling flow, derived.</b> Each level's channel is a spectral radius of the level's lattice carried along the arena. The native lattices: η read through the aspect is the Eisenstein lattice, with over-extension A2⁺⁺ and radius ρ<sub>η</sub>, ρ<sub>η</sub> + ρ<sub>η</sub>⁻¹ = (1+√21)/2; ν is D4 from the Hurwitz units, ρ<sub>ν</sub> + ρ<sub>ν</sub>⁻¹ = (1+√13)/2; σ uses the E10 Coxeter element with Lehmer's number λ<sub>L</sub> <span class="cite">TheAspectsSliceIsTheEisensteinLattice, TheHurwitzUnitsAreTheAffineDFourRoots, TheOverExtensionPolynomialsAreTheirDiagramsCoxeterPolynomials</span>. The adjoined hyperbolic plane is the arena itself: its form is the isometric part of z², with the two registers as its isotropic lines, and each over-extension is the 2×2 Hermitian construction over the level, with the arena on the diagonal <span class="cite">TheBaseOverExtensionIsTheSymmetricSquareOfTheArena</span>. Each over-extended Coxeter element at base, η and ν is the shadow X ↦ M·X·M* of a 2×2 return, and its radius is the return's modulus squared <span class="cite">TheHigherCoxeterReturnsAreShadowsOfTwoByTwoReturns</span>. Placing each lifted level's channel on its view's two couplings gives the factor 1 − R<sup>−2s</sup>, and the base, being the ambient, carries its own return once <span class="cite">EachLiftedChannelRunsThroughItsViewsTwoDrives (<code>placedFlow_eq_couplingFlow</code>)</span>:</p>
+<div class="eq">couplingFlow s = (1 − φ^{−2s}) · (1 − ρ_η^{−2s}) · (1 − ρ_ν^{−2s}) · (1 − λ_L^{−2s})
+couplingFlow 1 ∈ (0.0931, 0.0938)       at the weld (1 + rungDepth)/2:  ∈ (0.0863, 0.0904)</div>
+</div>
+<figure>
+<div class="frame"><svg id="f6" viewBox="0 0 900 340" role="img" aria-label="The coupling flow as a function of its scale, with the measured e squared as a horizontal line between the weld value and the unit-scale value"></svg></div>
+<figcaption><b>Figure 6.</b> The derived coupling flow against its scale s. The measured e² = 4πα = 0.091701 lies strictly between the flow at the weld of the two presentations (0.0892) and at unit scale (0.0933). The structure of the coupling is derived; the scale at which it is read is the open derivation.</figcaption>
+</figure>
+</section>
+
+<section id="s9" class="col">
+<h2>9. Matter</h2>
+<p><b>Charges.</b> The counts 0, 1, 2, 3 of null, commuting, anticommuting and all positions, over 3, give the charge magnitudes 0, ⅓, ⅔, 1, and the colour lift is 3/2 = whole/base (§5) <span class="cite">TheFibreAndTheBaseAreWhatCommutesAndWhatAnticommutesWithAPosition, HopfChargeColorMode, HopfVibrationAssignmentClosure</span>.</p>
+<p><b>Generations.</b> The aspect ℤ/3 of the depth-2 units, the cosets of Q8 and the product-preserving rotations of the three positions are one ℤ/3, carried onto each other equivariantly; the 3-part of 24 is the trinary's count <span class="cite">ThePositionsTheAspectsAndTheCosetsAreOneThree</span>.</p>
+<p><b>Masses.</b> √m is content carried on the positions, squaring to minus the mass, and any three-position reading has the form √m<sub>a</sub> ∝ 1 + √k cos(δ + 2πa/3), with Q = (2 + k)/6 for every δ <span class="cite">TheThreePositionReadingIsASingletAndARotatingPair, KoideZ3Rotation, QuarkThreeModeKoide</span>. The phase δ = 2/9 is the minimal binary over the trinary composed with itself, taken at the least ternary rung that tells the binary apart from a backward step <span class="cite">TheClosedPhaseIsTheBinaryOverTheTrinarySquared</span>. Crossing a depth through the mediator i gives an equal angle, so the phase is measured in radians, and that crossed phase is the reversal-odd ingredient that makes three masses distinct <span class="cite">ACrossedRationalDepthKeepsNoTwoPositionsAlike</span>. The axis and the plane are the only shift-invariant sectors, and k = 2 is the balance between them <span class="cite">TheSelfPairingSplitsIntoTwoShiftInvariantSummands</span>. With k = 2 and δ = 2/9: m<sub>μ</sub>/m<sub>e</sub> = 206.770 and m<sub>τ</sub>/m<sub>e</sub> = 3477.47.</p>
+<p><b>Weak mixing.</b> At the symmetric point sin²θ<sub>W</sub> = Tr T₃²/Tr Q² = 3/8, from the native charges and the Sylow skeleton <span class="cite">WeakMixingSymmetricLimit, HopfVibrationAssignmentClosure</span>.</p>
+<p><b>The scalar.</b> The Higgs is the radial mode welded to the angular modes by cross-mediation: the radial register cannot host its own mediator, and the angular modes are what host it <span class="cite">MutualForcingNoSelfMediation</span>.</p>
+</section>
+
+<section id="s10" class="col">
+<h2>10. Gravity and quantum structure</h2>
+<p><b>The metric.</b> At depth 2 the symmetric part of the product is a positive pairing on the three positions and the antisymmetric part is the bridge, iH·jH − jH·iH = 2kH. On the four directions the pairing read from the square is indefinite, diag(−1, 1, 1, 1), and unit conjugation preserves it <span class="cite">TheSymmetricPartIsThePairingAndTheAntisymmetricPartIsTheBridge, TheTraceReversalIsTheInvolutionOfTheTraceSplit</span>. The plane transverse to a position carries exactly two trace-free pairings, the leg count, which its quarter-turn negates <span class="cite">TheTransversePlaneCarriesTwoTraceFreePairings, GravitonPolarizationsFromDirections</span>. Trace reversal is the unique involution fixing the trace-free part and negating the metric, with coefficient ½ exactly at four directions.</p>
+<p><b>Why gravity does not quantize.</b> The ambient's cell is the one address whose action is the identity; every other address moves something. So it has no non-trivial deck: there is no winding for a quantum of the ambient's own content <span class="cite">TrinaryIsTheDepthTwoBitAddress (<code>leftAct_nonReinforcing_empty_iff</code>), TheTrinaryIsTheMinimalBinaryAtTheTwoEnds</span>.</p>
+<p><b>The invariant conversion.</b> The pitch is the least isometric period, one forward step; the null condition of the square is a² = b² + c² + d², with relative coefficient forced to 1, and the closure is null in counts <span class="cite">ThePitchIsTheLeastIsometricPeriod, TheClosureIsTheNullDiagonalInCounts</span>.</p>
+<p><b>Quantum structure is the discrete–spectral cross-view.</b> The winding count and the return loop's step count are one thing: one forward step is one deck generator, every deck point is a winding, and windings separate degrees <span class="cite">TheDeckIsTheDegreeSpectrum</span>. Generation is discrete from a one-cell seed: the least closing displacement is one pitch, the unit reading is the deck, and the half step reads −1, the spinor sign <span class="cite">GenerationIsDiscreteFromAOneCellSeed, PhaseCircleDoubleCoverSqrt</span>.</p>
+</section>
+
+<section id="s11" class="col">
+<h2>11. The cosmological constant and the one calibration</h2>
+<p>Λ is one ambient content spread over the horizon's cells, Λ = K/N. Each doubling multiplies N by φ², and the bare ambient is one cell, so Λ runs down the golden cascade <span class="cite">LambdaDepthRunning, TheBareAmbientIsOneCell</span>. The prefactor comes from the views' two couplings: K = 3 views × (2 couplings)² × π = 12π <span class="cite">TheAmbientsContentIsItsDrivesComposedWithTheirReturns</span>.</p>
+<p>A dimensionless Nothing cannot fix a unit, so one dimensionful number comes from the world. It is read from the electron mass, the most precisely measured dimensionful quantity; re-anchoring between observables is a basepoint shift on one ruler <span class="cite">CalibrationPegInvariance</span>. With the depth eliminated, Λ is a prediction <span class="cite">TheElectronReadDepth</span>:</p>
+<div class="eq">d_now ∈ (294.47, 294.50)        Λℓ_P² = 12π · (m_e / (amp_e² · M_P))^{2π} ∈ (3.05, 3.12) × 10⁻¹²²</div>
+<p>Planck 2018 gives 2.85–2.89 × 10⁻¹²², so the prediction is 7–8% high, inside the spread of measured Λ across H₀ determinations.</p>
+<h3>The three Clay cells</h3>
+<p>The same move closes three problems natively: content with no external referent is forced to close. Self-relating content sits at the fixed point ½ of the source–sink reflection <span class="cite">RETRiemannClosureNative, NativeRHFromSelfRelation</span>; the Yang–Mills gap is the systole (§8); the fluid winding closes in ℤ, the advection is the self-application whose fixed point is regularity, and the depth cascade is finite <span class="cite">NavierStokesClosureNative</span>.</p>
+</section>
+
+<section id="s12">
+<div class="col">
+<h2>12. Ledger, scorecard and open derivations</h2>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Quantity</th><th>RET</th><th>Value</th><th>Measured</th></tr></thead>
+<tbody id="score"></tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Result</th><th>Status</th></tr></thead>
+<tbody id="led"></tbody></table></div>
+<div class="col">
+<h3>The open derivations</h3>
+<p>Nothing outside self-relation can supply these values, so each remaining gap marks a derivation still to be done.</p>
+<ol>
+<li><b>The coupling's evaluation scale.</b> The flow's structure is derived; e² lies between its value at the weld and at unit scale. What register the flow's parameter lives on, native depth or rung count, and what kind of reading a coupling is, decide where it is read.</li>
+<li><b>Where a channel's closure is registered.</b> The count of two passages rests on closure registered on the cover; the shadow forgets the sign, and determinant closure on the full lattice has the opposite parity.</li>
+<li><b>The octonion level's 2×2 shadow.</b> E10 as 2×2 Hermitian matrices over the integral octonions, with a non-associative shadow, is not built; the octavian closure is measured but not formalized.</li>
+<li><b>The generated triple.</b> The forced depth-2 reading sends the weight-3 address, where generation sits, to the ambient's cell, which may be exactly the integration cascade's deposit into the ambient.</li>
+<li><b>Smaller named premises.</b> The ternary count carried at the tower-free depth (δ); the balance of invariant sectors (k); the ambient's content delivered already closed (K); Ω as the view-share ratio (dark energy); the broken-phase weak mixing; a native curvature object; the side on which the doubling's copy sits (handedness).</li>
+</ol>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+<p>Sources: <code>00_RESEARCH_GUIDE.md</code>, <code>00_LEAN_ORIENTATION.md</code>, <code>foundational_math.md</code>, <code>CANONICAL_GEOMETRY.md</code>, <code>empirical-physics.md</code>, and the Lean modules cited inline. Numerical values not marked as Lean brackets were computed from the cited definitions.</p>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||15}" font-weight="${o.w||500}"${o.f?` style="fill:${o.f}"`:''}>${t}</text>`;
+const arrowDefs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs>`;
+const L=(x1,y1,x2,y2,c='var(--ink)',w=2,o='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w}" ${o}/>`;
+const C=(x,y,r,c,f='var(--bg)')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${f};stroke:${c};stroke-width:3"/>`;
+
+/* Fig 1 — the arrow and its legs */
+document.getElementById('f1').innerHTML=arrowDefs+
+C(110,150,30,'var(--A)')+T(110,156,'0',{s:22,w:800})+T(110,205,'source ∅',{s:14,f:'var(--mute)'})+
+C(650,150,30,'var(--A)')+T(650,156,'1',{s:22,w:800})+T(650,205,'sink 𝟙',{s:14,f:'var(--mute)'})+
+`<path d="M142,150 L616,150" style="stroke:var(--ink);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>`+T(380,172,'Nothing = the arrow 0 → 1',{s:15,w:700})+
+C(380,58,24,'var(--B)')+T(380,64,'β',{s:18,w:700})+T(380,24,'any carrier',{s:13,f:'var(--mute)'})+
+`<path d="M136,132 Q230,60 352,58" style="stroke:var(--D);stroke-width:3;fill:none" marker-end="url(#ah)"/>`+T(215,78,'forward leg',{s:15,w:700,f:'var(--D)'})+
+`<path d="M408,58 Q530,60 624,132" style="stroke:var(--S);stroke-width:3;fill:none" marker-end="url(#ah)"/>`+T(548,78,'return leg',{s:15,w:700,f:'var(--S)'})+
+`<rect x="690" y="40" width="58" height="56" rx="8" style="fill:var(--panel);stroke:var(--rule)"/>`+T(719,64,'ℤ/2',{s:17,w:800})+T(719,84,'{1, −1}',{s:12,f:'var(--mute)'});
+
+/* Fig 2 — tetrahedron of ambient and views */
+{const P={A:[450,70],D:[170,330],B:[450,380],S:[730,330]};let o=arrowDefs;
+for(const v of ['D','B','S'])o+=L(P.A[0],P.A[1],P[v][0],P[v][1],'var(--A)',2,'stroke-dasharray="2 5"');
+o+=L(P.D[0],P.D[1],P.B[0],P.B[1],'var(--D)',5)+L(P.B[0],P.B[1],P.S[0],P.S[1],'var(--S)',5)+L(P.D[0],P.D[1],P.S[0],P.S[1],'var(--amb)',3,'stroke-dasharray="8 6"');
+o+=T(268,378,'X',{s:16,w:800,f:'var(--D)'})+T(280,384,'DB',{s:11,w:700,f:'var(--D)',a:'start'})+T(612,378,'X',{s:16,w:800,f:'var(--S)'})+T(624,384,'BS',{s:11,w:700,f:'var(--S)',a:'start'})+
+T(450,318,'X',{s:16,w:800,f:'var(--amb)'})+T(462,324,'DS',{s:11,w:700,f:'var(--amb)',a:'start'})+T(450,300,'the phase (derived, through B)',{s:12,f:'var(--mute)'});
+o+=T(296,190,'σ_T forward · I_T return',{s:12,a:'end',f:'var(--mute)'});
+const lab={A:['A','ambient · Nothing’s arrow','var(--A)'],D:['D','discrete · forward leg · lossy','var(--D)'],B:['B','bridge · mediator · finite-exact','var(--B)'],S:['S','spectral · return leg · limit-only','var(--S)']};
+for(const v in P){const[x,y]=P[v];o+=C(x,y,26,lab[v][2])+T(x,y+7,lab[v][0],{s:20,w:800});o+=T(x,v==='A'?y-40:y+52,lab[v][1],{s:13,f:'var(--mute)'});}
+o+=`<path d="M210,250 Q450,200 690,250" style="stroke:var(--mute);stroke-width:1.6;fill:none" marker-start="url(#ahm)" marker-end="url(#ahm)"/>`+T(450,232,'leg reversal: D ↔ S, B fixed',{s:13,w:700,f:'var(--mute)'});
+document.getElementById('f2').innerHTML=o;}
+
+/* Fig 3 — the doubling tower landing on the views */
+{let o=arrowDefs;const cols=[['ℝ','base','1','—','depth 0 · stem 0','A','var(--A)','no quarter-turn'],['ℂ','η','i','S¹ → S³ → S²','depth 1 · stem 1','D','var(--D)','i² = −1'],['ℍ','ν','j = ℓ_H','S³ → S⁷ → S⁴','depth 2 · stem 3','B','var(--B)','ℓ_H² = −1'],['𝕆','σ','ℓ_O','S⁷ → S¹⁵ → S⁸','depth 3 · stem 7','S','var(--S)','ℓ_O² = −1']];
+const xs=[125,375,625,875],dims=[1,2,4,8];
+cols.forEach((c,i)=>{const x=xs[i];const h=26+dims[i]*13;o+=`<rect x="${x-62}" y="${150-h}" width="124" height="${h}" rx="6" style="fill:var(--panel);stroke:var(--rule)"/>`;
+o+=T(x,150-h+30,c[0],{s:30,w:800})+T(x,150-h-12,`dim ${dims[i]}`,{s:12,f:'var(--mute)'});
+o+=T(x,178,c[1]+' · new unit '+c[2],{s:14,w:700})+T(x,198,c[7],{s:13,f:'var(--mute)'})+T(x,218,c[3],{s:13})+T(x,238,c[4],{s:12,f:'var(--mute)'});
+o+=`<path d="M${x},252 L${x},352" style="stroke:${c[6]};stroke-width:3;fill:none" marker-end="url(#ah)"/>`;
+o+=C(x,384,28,c[6])+T(x,391,c[5],{s:20,w:800});
+o+=T(x,436,['ambient · null address','discrete · iH','bridge · kH = iH·jH','spectral · the whole'][i],{s:13,f:'var(--mute)'});
+if(i<3)o+=`<path d="M${x+66},96 L${xs[i+1]-70},96" style="stroke:var(--mute);stroke-width:1.6;fill:none" marker-end="url(#ahm)"/>`+T((x+xs[i+1])/2,86,'double',{s:12,f:'var(--mute)'});});
+o+=`<path d="M${xs[3]},448 C${xs[3]},510 ${xs[0]},510 ${xs[0]},452" style="stroke:var(--S);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>`+T(500,512,'the cap’s triple is read to the ambient’s cell: only the return',{s:13,w:700,f:'var(--S)'});
+o+=T(500,20,'the binary applied to itself, capped at 𝕆',{s:14,w:700,f:'var(--mute)'});
+document.getElementById('f3').innerHTML=o;}
+
+/* Fig 4 — the forced passage */
+{let o=arrowDefs;const cs=[['IRC','bedrock','var(--D)'],['GCC','collapse','var(--B)'],['granular','section','var(--B)'],['phase','mediator','var(--B)'],['internal','self-relation','var(--B)'],['cross-view','X_DB, X_BS, X_DS','var(--B)'],['integration','the return','var(--S)']];
+const w=124,g=14,x0=18;cs.forEach((c,i)=>{const x=x0+i*(w+g);o+=`<rect x="${x}" y="70" width="${w}" height="62" rx="8" style="fill:var(--bg);stroke:${c[2]};stroke-width:3"/>`+T(x+w/2,98,c[0],{s:15,w:800})+T(x+w/2,118,c[1],{s:11.5,f:'var(--mute)'})+T(x+w/2,58,['I','II','III','IV','V','VI','VII'][i],{s:12,w:700,f:'var(--mute)'});
+if(i<6)o+=`<path d="M${x+w+1},101 L${x+w+g-1},101" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#ah)"/>`;});
+const xe=x0+6*(w+g)+w/2;o+=`<path d="M${xe},134 Q${xe},212 500,212 Q${x0+w/2},212 ${x0+w/2},140" style="stroke:var(--S);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>`+T(500,236,'the return deposits into the ambient; generation is the return (I_T = gcc ∘ σ_T)',{s:13,w:700,f:'var(--S)'});
+o+=T(x0+w/2,160,'lossy',{s:12,f:'var(--D)'})+T(x0+3.5*(w+g),160,'finite-exact window',{s:12,f:'var(--B)'})+T(xe,160,'limit-only',{s:12,f:'var(--S)'});
+document.getElementById('f4').innerHTML=o;}
+
+/* Fig 5 — two drives per view */
+{let o=arrowDefs;o+=C(150,150,34,'var(--A)')+T(150,157,'A',{s:22,w:800})+T(150,212,'ambient',{s:13,f:'var(--mute)'});
+o+=C(560,150,34,'var(--B)')+T(560,157,'T',{s:22,w:800})+T(560,212,'a view (D, B or S)',{s:13,f:'var(--mute)'});
+o+=`<path d="M184,132 Q360,40 528,128" style="stroke:var(--D);stroke-width:3;fill:none" marker-end="url(#ah)"/>`+T(356,62,'σ_T granular · forward drive',{s:14,w:700,f:'var(--D)'});
+o+=`<path d="M528,172 Q360,260 184,168" style="stroke:var(--S);stroke-width:3;fill:none" marker-end="url(#ah)"/>`+T(356,256,'I_T = gcc ∘ σ_T integration · return',{s:14,w:700,f:'var(--S)'});
+o+=T(356,155,'each with its mirror face',{s:12,f:'var(--mute)'});
+o+=`<rect x="650" y="70" width="310" height="160" rx="10" style="fill:var(--panel);stroke:var(--rule)"/>`+T(805,104,'(σ_T + I_T)² on the view: 4 terms',{s:15,w:700})+T(805,134,'view position² = −1 → closes after 2',{s:13})+T(805,160,'ambient position² = +1 → closes after 1',{s:13})+T(805,192,'K = 3 × 2² × π = 12π',{s:15,w:800,f:'var(--B)'})+T(805,216,'channel factor 1 − R^(−2s) on each view',{s:13,f:'var(--mute)'});
+document.getElementById('f5').innerHTML=o;}
+
+/* Fig 6 — the coupling flow */
+{const phi=(1+Math.sqrt(5))/2,rs=[phi,2.369205407,1.722083806,1.176280818];
+const g=s=>rs.reduce((p,r)=>p*(1-Math.pow(r,-2*s)),1);
+const r=2*Math.log(phi),weld=(1+r)/2,e2=0.091701;
+const x0=70,x1=860,y0=290,y1=30,sA=0.95,sB=1.02,gA=g(sA),gB=g(sB);
+const X=s=>x0+(s-sA)/(sB-sA)*(x1-x0),Y=v=>y0-(v-gA)/(gB-gA)*(y0-y1);
+let pts=[];for(let i=0;i<=140;i++){const s=sA+(sB-sA)*i/140;pts.push(`${X(s).toFixed(1)},${Y(g(s)).toFixed(1)}`);}
+let o=L(x0,y0,x1,y0,'var(--rule)',1.5)+L(x0,y0,x0,y1,'var(--rule)',1.5);
+for(const s of [0.95,0.97,0.99,1.01])o+=T(X(s),y0+22,s.toFixed(2),{s:12,f:'var(--mute)'});
+for(const v of [0.085,0.09,0.095,0.1])if(v>gA&&v<gB)o+=T(x0-8,Y(v)+4,v.toFixed(3),{s:12,a:'end',f:'var(--mute)'})+L(x0,Y(v),x1,Y(v),'var(--rule)',0.8);
+o+=T((x0+x1)/2,y0+44,'scale s',{s:13,f:'var(--mute)'});
+o+=L(x0,Y(e2),x1,Y(e2),'var(--amb)',2,'stroke-dasharray="6 5"')+T(x1-6,Y(e2)-8,'measured e² = 0.091701',{s:13,w:700,a:'end',f:'var(--amb)'});
+o+=`<polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--B);stroke-width:3"/>`;
+for(const[s,lab,dy] of [[weld,'weld: 0.0892',22],[1,'unit scale: 0.0933',-14]]){o+=`<circle cx="${X(s)}" cy="${Y(g(s))}" r="6" style="fill:var(--B)"/>`+T(X(s)+10,Y(g(s))+dy,lab,{s:13,w:700,a:'start'});}
+o+=T(x0+10,y1+12,'couplingFlow(s)',{s:13,w:700,a:'start',f:'var(--B)'});
+document.getElementById('f6').innerHTML=o;}
+
+/* tables */
+const score=[
+["e² = 4πα","coupling flow; read between the weld and unit scale","0.0892 – 0.0933","0.091701"],
+["m_μ / m_e","Koide, k = 2, δ = 2/9","206.770","206.768"],
+["m_τ / m_e","Koide, k = 2, δ = 2/9","3477.47","3477.2"],
+["charges","counts 0, 1, 2, 3 over 3","0, ⅓, ⅔, 1","0, ⅓, ⅔, 1"],
+["sin²θ_W (symmetric)","Tr T₃² / Tr Q²","3/8","—"],
+["m(0⁺⁺)/Λ","π / log φ","∈ (6, 7)","6.5 – 6.7"],
+["m(2⁺⁺)/m(0⁺⁺)","ℓ₄ / ℓ₃","∈ (4/3, 7/5)","1.38 – 1.46"],
+["graviton polarizations","trace-free transverse pairings","2","2"],
+["Λℓ_P²","12π (m_e/(amp_e² M_P))^{2π}","∈ (3.05, 3.12)×10⁻¹²²","2.85 – 2.89×10⁻¹²²"]];
+document.getElementById('score').innerHTML=score.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
+const K='<span class="k">kernel-checked</span>',R='<span class="r">reading</span>',O='<span class="o">open</span>';
+const led=[
+["Q1 → the arrow → two legs → ℤ/2; four cells; weld ½",K],
+["ℤ as degree; the circle; φ three ways; the two registers; pitch · systole = 2π",K],
+["The forced doubling and its cap at 𝕆",K],
+["Levels on the views: the depth-2 positions are the trinary’s; ℍ’s stem is the bridge’s address kH = iH·jH; the cap’s triple reads to the ambient’s cell; the forced step reading",K],
+["Seven couplings in forced order; generation is the return",K],
+["Cross-views as arity-2 operations; reversal swaps X_DB ↔ X_BS, fixes X_DS; contravariant on maps",K],
+["Two couplings per view (granular forward, integration return); K = 12π",K+" (premise: the ambient’s content delivered already closed)"],
+["Native radii (Eisenstein η, Hurwitz D4 ν); ⊕U = the arena; Coxeter elements as shadows",K],
+["Channels through the views’ two drives give the coupling flow",K],
+["The flow’s evaluation scale",O],
+["E10 as an octonionic 2×2 shadow",O],
+["δ = 2/9; crossing to radians; three distinct masses; k = 2 as sector balance",K+" (premises: Briggs depth of a count; invariant-sector balance)"],
+["Charge counts and the colour lift",K],
+["One ℤ/3: the aspect of the 24 units, the cosets of Q8, the product-preserving rotations of the three positions; the odd part of 24 is 3",K],
+["ℂ, ℍ, 𝕆 at depths 1, 2, 3; octonion automorphisms preserve the associator, and a non-trivial one exists",K],
+["sin²θ_W = 3/8 at the symmetric point",K],
+["Broken-phase weak mixing (log φ)²",O],
+["Indefinite pairing; trace reversal; two transverse polarizations; rank ≤ 2",K],
+["A curvature object for the field equation",O],
+["Deck = degree spectrum; discrete generation; least closing displacement one pitch",K],
+["Electron-read depth and the Λ bracket",K],
+["Λ runs down the golden cascade: each doubling multiplies the cell count by φ²",K],
+["Riemann closure (native): RETRiemannClosureNative, NativeRHFromSelfRelation",K]];
+document.getElementById('led').innerHTML=led.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

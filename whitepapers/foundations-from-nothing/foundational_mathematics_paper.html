@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations from Nothing</title>
+<meta name="claude:search" content="A full-length illustrated paper on how Relational Emergence Theory derives foundational mathematics from a single starting point, from 0 and 1 through the integers, the forced carry that builds the number line, arithmetic and the primes, the complex numbers, the golden ratio, the transcendental numbers π, log φ and e, the quaternions and octonions, the Hopf fibration, and the cap at the octonions. It shows convergences across algebra, number theory, linear algebra, analysis, geometry and topology, with figures, typeset equations and the machine-checked theorem behind each step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111827,#e8ecf6);--soft:light-dark(#4b5563,#a9b3c9);
+--band:#0b1f4b;--bandink:#f4f6fb;--acc:light-dark(#c8104f,#ff4f8b);--blue:light-dark(#2f4fa0,#7d9bf0);
+--panel:light-dark(#f3f5fa,#0f1b3d);--rule:light-dark(#d9dee9,#22305a);--fig:light-dark(#ffffff,#0b1636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.text{max-width:780px}
+h1,h2,h3,nav,figcaption,.lean,th{font-family:"Red Hat Display",system-ui,sans-serif}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 14px}
+h3{font-size:20px;margin:26px 0 8px}
+p{margin:0 0 14px}
+header{background:var(--band);color:var(--bandink)}
+header .lede{font-size:clamp(18px,2.1vw,21px);max-width:860px;color:#d7def0}
+header .meta{font-size:14px;color:#aab6d6;font-family:"Red Hat Display",system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:#fff;outline:none}
+section{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px;align-items:start}
+@media(min-width:1000px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr)}}
+.eq{background:var(--panel);border-radius:10px;padding:12px 18px;margin:8px 0 16px;overflow-x:auto}
+.eq .katex-display{margin:6px 0}
+figure{margin:10px 0 18px;background:var(--fig);border:1px solid var(--rule);border-radius:12px;padding:14px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.lean{font-size:13.5px;color:var(--soft);border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0 4px}
+.lean code{font-size:12.5px;color:var(--ink)}
+.key{color:var(--acc);font-weight:600}
+.box{background:var(--panel);border-radius:12px;padding:18px 20px;margin:10px 0}
+.box h3{margin-top:0}
+.grade{display:inline-block;font-family:"Red Hat Display",system-ui,sans-serif;font-size:12.5px;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.g-v{background:light-dark(#dcfce7,#12371f);color:light-dark(#14532d,#9be4b4)}
+.g-s{background:light-dark(#e0e7ff,#1c2a5c);color:light-dark(#1e3a8a,#b9c8ff)}
+.g-i{background:light-dark(#fde7ef,#4a1428);color:light-dark(#9d174d,#ffb3cd)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px}
+.tbl{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:14px}
+ol.refs{font-size:14.5px;padding-left:22px}
+ol.refs li{margin-bottom:4px}
+footer{background:var(--band);color:#d7def0;font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+svg text{font-family:"Red Hat Display",system-ui,sans-serif}
+.sv-ink{fill:var(--ink)}.sv-soft{fill:var(--soft)}.sv-acc{fill:var(--acc)}.sv-blue{fill:var(--blue)}
+.st-ink{stroke:var(--ink)}.st-soft{stroke:var(--soft)}.st-acc{stroke:var(--acc)}.st-blue{stroke:var(--blue)}.st-rule{stroke:var(--rule)}
+.f-panel{fill:var(--panel)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>Foundations from Nothing</h1>
+<p class="lede">How Relational Emergence Theory derives foundational mathematics from a single thesis: from 0 and 1, through the forced carry that counts the integers and builds the line, to arithmetic, ℂ, φ, the transcendental numbers π, log φ and e, the quaternions and octonions, the Hopf fibration, and the proof that the tower stops at the octonions. Each step is a theorem in RET's Lean 4 library; each major object is reached by independent routes from different fields.</p>
+<p class="meta">A technical summary of the RET Lean substrate · December 2026</p>
+<figure style="background:#0f2459;border-color:#23387a">
+<div class="scroll"><svg viewBox="0 0 1180 300" role="img" aria-labelledby="f1t" style="min-width:860px">
+<title id="f1t">Figure 1: the derivation as a dependency graph from the arrow of Nothing to the octonions and the cap.</title>
+<g id="dep"></g>
+</svg></div>
+<figcaption style="color:#c3cde6">Figure 1. The derivation. Each node is forced by the nodes feeding it; the dashed node is the level no product can reach.</figcaption>
+</figure>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#s1">1 Reading</a><a href="#s2">2 Nothing</a><a href="#s3">3 Two</a><a href="#s4">4 Three</a><a href="#s5">5 ℤ and the line</a><a href="#s6">6 Arithmetic</a><a href="#s7">7 The weld</a><a href="#s8">8 ℂ</a><a href="#s9">9 φ</a><a href="#s10">10 Transcendentals</a><a href="#s11">11 ℍ, 𝕆, Hopf</a><a href="#s12">12 The cap</a><a href="#s13">13 Convergences</a><a href="#s14">14 Status</a><a href="#refs">Modules</a>
+</div></nav>
+
+<section id="s1" class="band"><div class="wrap two">
+<div class="text">
+<h2>1. What "derived" means here, and three grades of claim</h2>
+<p>Classical foundations begin with axioms chosen for convenience: sets, a successor, completeness. RET begins with one thesis, <span class="key">the impossibility of absence</span>: to say Nothing lacks something is to give it a property, so Nothing must be characterized positively. Everything else must be <i>forced</i>. A structure counts as derived only when it is the unique answer to a demand stated without it: the least object with a property, the only reading compatible with a symmetry, or the only place a missing element can live.</p>
+<p>Every derivation cited below is a theorem in RET's Lean library. It is checked by the Lean 4 kernel with Mathlib, uses no <code>sorry</code>, and depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Claims in this paper carry one of three grades.</p>
+</div>
+<div class="box">
+<h3>Grades</h3>
+<p><span class="grade g-v">derived</span>a native construction or forcing theorem, proved in Lean.</p>
+<p><span class="grade g-s">shadow</span>a derived object proved equal to a classical one (π, ζ, <code>Real.log</code>). The classical object is never an input.</p>
+<p style="margin:0"><span class="grade g-i">identified</span>a correspondence recorded in prose (for example stable homotopy stems), not proved in Lean.</p>
+</div>
+</div></section>
+
+<section id="s2" class="band"><div class="wrap two">
+<div class="text">
+<h2>2. Nothing is an arrow, and 0 and 1 are its ends</h2>
+<p>From the impossibility of absence, the only coherent positive reading of Nothing is <span class="key">undifferentiated relation</span>: relation with no features that tell anything apart. A carrier with no distinguishing structure is a subsingleton, and on a subsingleton every self-map is the identity. So undifferentiated relation has exactly one way to relate to itself.</p>
+<p>The type-theoretic form is the unique arrow from the empty type to the one-point type. Its ends have sizes 0 and 1. The privative conception of Nothing ("it lacks everything") is exactly emptiness, satisfied by the source. Every positive conception, inhabited and undifferentiated, is equivalent to the sink. "Prior to" is a map one way and none back.</p>
+<div class="eq">
+$$\text{Nothing} = (\text{Source}\to\text{Sink}) = (\varnothing\to\bullet),\qquad |\text{Source}| = 0,\ \ |\text{Sink}| = 1$$
+$$\text{Privation}(\alpha)\iff(\alpha\to\bot),\qquad \text{PositiveNothing}(\alpha)\iff \alpha\neq\varnothing\ \wedge\ \text{Subsingleton}(\alpha)$$
+$$\text{Subsingleton}(X),\ f:X\to X\ \Longrightarrow\ f=\mathrm{id}$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>Q1ImpossibilityOfAbsence.GPNStrong_of_Predication</code>, <code>Q2Undifferentiated.Q2_no_DS_implies_Undifferentiated</code>, <code>Q3SelfRelation.Q3_self_relation_is_identity</code>, <code>PriorityFromInitiality.priority_from_initiality</code>, <code>Q1ImpossibilityOfAbsencePositive.the_two_conceptions_are_the_arrows_two_ends</code></p>
+</div>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="f2t"><title id="f2t">Figure 2: the arrow from the empty source to the one-point sink, with the forward leg out of the source and the return leg into the sink.</title>
+<circle cx="80" cy="150" r="46" fill="none" class="st-ink" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="80" y="160" text-anchor="middle" font-size="30" class="sv-ink">∅</text>
+<text x="80" y="226" text-anchor="middle" font-size="15" class="sv-soft">source · 0</text>
+<circle cx="340" cy="150" r="46" class="f-panel st-ink" stroke-width="3"/>
+<circle cx="340" cy="150" r="9" class="sv-ink"/>
+<text x="340" y="226" text-anchor="middle" font-size="15" class="sv-soft">sink · 1</text>
+<path d="M130 150 H284" class="st-acc" stroke-width="5"/><path d="M284 140 L300 150 L284 160z" class="sv-acc"/>
+<text x="210" y="138" text-anchor="middle" font-size="16" class="sv-acc">Nothing</text>
+<path d="M118 112 C170 50 250 50 302 112" fill="none" class="st-blue" stroke-width="3"/>
+<text x="210" y="56" text-anchor="middle" font-size="15" class="sv-blue">forward leg: out of the source</text>
+<path d="M118 188 C170 250 250 250 302 188" fill="none" class="st-blue" stroke-width="3"/>
+<text x="210" y="268" text-anchor="middle" font-size="15" class="sv-blue">return leg: into the sink</text>
+</svg>
+<figcaption>Figure 2. Nothing as the arrow ∅ → •. Its two automatic (end, direction) pairs are the legs (§3).</figcaption>
+</figure>
+</div></section>
+
+<section id="s3" class="band"><div class="wrap two">
+<div class="text">
+<h2>3. Two: the legs, and the group law as the return closing</h2>
+<p>Maps out of a type exist into every type exactly when it is empty; maps into it exist from every type exactly when it is inhabited. Of the arrow's four (end, direction) pairs, exactly two are automatic: out of the source and into the sink. These are the <span class="key">forward leg</span> and the <span class="key">return leg</span>. They compose to Nothing's arrow at every carrier.</p>
+<p>The degrees that cannot separate the legs are exactly the arrow's two ends, so the least separating degree is the sink's plus the least step: 2. The group law is constructed rather than classified: in any group an idempotent is the identity, so the non-identity element of a two-element group squares to the identity. No leg follows itself, so a traversal of the legs closes exactly at even length. The two modes are reinforcing (+1, the identity) and non-reinforcing (−1, the half-turn).</p>
+<div class="eq">
+$$\text{Automatic}(e,d)\iff (e,d)\in\{(\text{source},\text{out}),\,(\text{sink},\text{into})\}$$
+$$|\text{Sink}|+1 = 2,\qquad \text{MinimalSeparating}(G)\iff |G| = 2,\qquad G\cong\mathbb{Z}/2$$
+$$\mathrm{legSwap}^{k}(l) = l \iff k \text{ even},\qquad \mathrm{orient}(k) = (-1)^k$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheTwoLegsAreTheMinimalBinary.automatic_iff</code>, <code>MinimalityIsTheArrowsTwoEnds.minimalSeparating_iff_card_two</code>, <code>NothingForcesZTwo.nothing_forces_z2</code>, <code>TheMinimalGroupLawIsTheReturn.the_minimal_group_law_is_the_return</code>, <code>TheLegsForceTheDoubling.traversal_closes_iff_even</code>, <code>OrientationBinaryAndSystoleDoubling.orient_eq_neg_one_pow</code></p>
+<p class="lean"><span class="grade g-v">convergent routes to 2</span>least separating carrier; carrier hosting only the legs; even traversal; the units of ℤ under Move 5 (<code>move5_forces_the_orientation_group</code>); the sign of a transposition (<code>TheReorderSignIsTheOrientationCharacter</code>).</p>
+</div>
+<div class="box">
+<h3>Why this is not a choice of ℤ/2</h3>
+<p>The proof that a minimal separating group is ℤ/2 never invokes a classification of groups of prime order. It takes minimality as input and <i>returns</i> the cardinality. The fourth cell of the group table, τ·τ = 1, is the return closing.</p>
+<p style="margin:0">The same two-element structure reappears later as the orientation character, the half-turn e<sup>iπ</sup> = −1, the determinant of the return matrix, and the deck of the circle's double cover. Those are not separate postulates: each is proved to carry the same binary.</p>
+</div>
+</div></section>
+
+<section id="s4" class="band"><div class="wrap two">
+<div class="text">
+<h2>4. Three and seven: the binary at both ends, minus the identity</h2>
+<p>A relating has two ends, each at Nothing or within, giving four cells, <i>{0,1} × {0,1}</i>. One cell is Nothing's own arrow, whose action is the identity, the <span class="key">reinforcing component</span>. The positions are the other three: a pure source (discrete, lossy), a mediator (bridge, finite-exact) and a pure sink (spectral, limit-only). Reversing all arrows swaps the two poles and fixes only the bridge. One stratum up, the non-empty subsets of the trinary give seven by the same law.</p>
+<p>A second, distinct 3 is also forced. A scale pair {λ, λ⁻¹} is genuinely two exactly when its trace exceeds the trace of the collapsed pair {1, 1}. The least integer past that boundary is 3, the trace of the full return. The library proves the cardinality scheme 2<sup>k</sup> − 1 and the boundary scheme 2 + (k − 1) diverge, so the two threes are different objects.</p>
+<div class="eq">
+$$\#\{c\in\{0,1\}^2 : c\neq\text{ambient}\} = 2^2-1 = 3,\qquad \#\{S\subseteq\text{trinary}: S\neq\varnothing\} = 2^3-1 = 7$$
+$$\lambda\neq\lambda^{-1}\iff \lambda+\lambda^{-1}>2,\qquad t\in\mathbb{Z},\ t>2\ \Rightarrow\ t\ge 3,\qquad \varphi^2+\varphi^{-2} = 3$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheTrinaryIsTheMinimalBinaryAtTheTwoEnds.positions_card</code>, <code>ScopeIsIndexedByTheVertex</code>, <code>DualScopeIsTheRegisterExchange</code>, <code>OneReinforcingComponentAtTwoStrata.septet_by_the_same_law</code>, <code>TrinaryIsTheDepthTwoBitAddress.the_position_cascade</code>, <code>RadialBinaryCollapseIsTheTraceBoundary</code></p>
+</div>
+<figure>
+<svg viewBox="0 0 420 330" role="img" aria-labelledby="f3t"><title id="f3t">Figure 3: the four cells of a relating as a two by two grid; the ambient cell is the identity, the other three are source, mediator and sink.</title>
+<text x="230" y="30" text-anchor="middle" font-size="15" class="sv-soft">sends within?</text>
+<text x="160" y="58" text-anchor="middle" font-size="14" class="sv-soft">no</text><text x="300" y="58" text-anchor="middle" font-size="14" class="sv-soft">yes</text>
+<text x="34" y="190" text-anchor="middle" font-size="15" class="sv-soft" transform="rotate(-90 34 190)">receives within?</text>
+<text x="70" y="135" text-anchor="middle" font-size="14" class="sv-soft">no</text><text x="70" y="265" text-anchor="middle" font-size="14" class="sv-soft">yes</text>
+<rect x="95" y="70" width="130" height="120" rx="10" class="f-panel st-acc" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="160" y="126" text-anchor="middle" font-size="17" class="sv-acc">ambient</text><text x="160" y="150" text-anchor="middle" font-size="13" class="sv-soft">acts as identity</text>
+<rect x="235" y="70" width="130" height="120" rx="10" class="f-panel st-ink" stroke-width="2"/>
+<text x="300" y="126" text-anchor="middle" font-size="17" class="sv-ink">source D</text><text x="300" y="150" text-anchor="middle" font-size="13" class="sv-soft">lossy</text>
+<rect x="95" y="200" width="130" height="120" rx="10" class="f-panel st-ink" stroke-width="2"/>
+<text x="160" y="256" text-anchor="middle" font-size="17" class="sv-ink">sink S</text><text x="160" y="280" text-anchor="middle" font-size="13" class="sv-soft">limit-only</text>
+<rect x="235" y="200" width="130" height="120" rx="10" class="f-panel st-blue" stroke-width="3"/>
+<text x="300" y="256" text-anchor="middle" font-size="17" class="sv-blue">mediator B</text><text x="300" y="280" text-anchor="middle" font-size="13" class="sv-soft">finite-exact</text>
+</svg>
+<figcaption>Figure 3. Four cells, three positions. The three precision scopes (lossy, finite-exact, limit-only) recur throughout: they become the polygon, the self-dual polytope and the continuum (§10, §13).</figcaption>
+</figure>
+</div></section>
+
+<section id="s5" class="band"><div class="wrap">
+<h2>5. The integers, the forced carry, and the line: the meta-tower</h2>
+<div class="two">
+<div class="text">
+<h3>5.1 ℤ is the loop's degree</h3>
+<p>Traversing the legs generates a loop. A cascade term is built from the bedrock by forward and return steps, and the return relation identifies a forward step after its return with no step. The degree counts +1 for each forward step and −1 for each return. It is invariant under the closure and reaches every integer, so ℤ is the loop's degree spectrum. Zero is the degree of whatever closes: reversal fixes exactly the degree-zero cells.</p>
+<div class="eq">
+$$\deg(\mathrm{fwd}\,x) = \deg x + 1,\quad \deg(\mathrm{ret}\,x) = \deg x - 1,\quad a\sim b\Rightarrow \deg a = \deg b,\quad \deg\twoheadrightarrow\mathbb{Z}$$
+</div>
+<h3>5.2 Counting is a forced carry</h3>
+<p>Iterating the passage from the bedrock gives the depth after <i>k</i> legs as <i>k</i>·½. Its carried part is the number of returns taken, and its residue is ½ or 0: the weld or the bedrock. The carry is forced. Any advance through the doubling's stages that never stops, never produces anything from outside the stages, never sends two contents to one stage, and moves the rung count by one at depth 0 sends a rung's sink end to the next rung's bedrock. Two finite readings fail to separate exactly when their counts differ by at most one.</p>
+<div class="eq">
+$$\mathrm{depth}(k) = \tfrac{k}{2},\qquad \lfloor\mathrm{depth}(k)\rfloor = \#\text{returns}(k),\qquad \mathrm{depth}(2n{+}1) = n+\tfrac12$$
+$$\mathrm{adv}(\text{sinkEnd}_k(n)) = \text{bedrock}_k(n+1)$$
+</div>
+<h3>5.3 The closed tower is the line</h3>
+<p>The doubling tower's limit, binary streams ordered by first difference, is linear and complete. Its jumps, pairs with nothing between, are exactly the <span class="key">carry pairs</span>: the sink end of a cell's lower half against the bedrock of its upper half. Identifying what no finite reading separates closes those jumps. Pairs (rung count, stream) are indistinct exactly when they are carry partners in one rung, or a rung's sink end and the next rung's bedrock. The result is the line: linear, dense, without ends, separable, and complete. The rung counts are the return loop's degrees.</p>
+<div class="eq">
+$$\text{Line} = (\mathbb{Z}\times\{0,1\}^{\mathbb{N}})/\!\sim,\qquad (n,\text{sink}) \sim (n{+}1,\text{bedrock})$$
+$$\text{linear, dense, no ends, countable dense subset, every bounded nonempty set has a supremum}$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>GPNStrongIntegerBase.degree_respects</code>, <code>degree_surjective</code>, <code>StemsAreTheReturnDegree.degreeSpectrumEquivInt</code>, <code>ThePassageCountIsTheReturnCount.the_passage_count_is_the_return_count_capstone</code>, <code>TheCarryAndTheGluingAreForced.the_carry_is_forced</code>, <code>TheCarryClosesTheDoublingTower.the_carry_closes_the_doubling_tower</code>, <code>TheClosedTowerIsTheLine.the_closed_tower_is_the_line</code></p>
+</div>
+<figure>
+<div class="scroll"><svg viewBox="0 0 460 520" role="img" aria-labelledby="f4t" style="min-width:380px"><title id="f4t">Figure 4: the meta-tower. Each rung is a doubling tower of cells; the sink end of rung n is glued to the bedrock of rung n plus one; the rung counts are the integers; closing the carry pairs gives the line.</title>
+<g id="tower"></g>
+</svg></div>
+<figcaption>Figure 4. The meta-tower. Within a rung the doubling splits cells into halves (binary streams). Across rungs the carry glues each sink end to the next bedrock (red joints), so the rung count is ℤ. Identifying carry pairs closes every jump, and the closed tower is the line.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section id="s6" class="band"><div class="wrap two">
+<div class="text">
+<h2>6. Arithmetic: adding is composing, multiplying is reading, primes are indecomposable self-covers</h2>
+<p>The bridge composes positions additively. A <span class="key">reading</span> carries the bridge's identity to the unit and its composition to a product, so the reading of a finite composite is the finite product of readings. Multiplication enters as what reading does to addition, not as an axiom.</p>
+<p>The loop relating to itself gives multiplication a second, independent route. An additive self-map of the circle's cover that preserves the lattice of whole turns is multiplication by an integer, and these self-maps compose by multiplying. A self-cover <code>frob n : θ ↦ nθ</code> is <span class="key">indecomposable</span> when it is not a composite of two non-trivial self-covers. These are exactly the primes. The seed of both families is one doubling: <code>frob 2</code>'s deck sign is the half-return's orientation. Measured by the ruler that measures the systole, the product over the indecomposables is the Riemann zeta function.</p>
+<div class="eq">
+$$R(s+t) = R(s)\,R(t)\ \Longrightarrow\ R\Bigl(\sum_k d_k\Bigr) = \prod_k R(d_k)$$
+$$f:\mathbb{R}\to\mathbb{R} \text{ additive, } f(\mathbb{Z})\subseteq\mathbb{Z}\ \Longrightarrow\ f(n) = a\,n$$
+$$\mathrm{frob}\,n = \mathrm{frob}\,a\circ\mathrm{frob}\,b\Rightarrow a=1\vee b=1\iff n\ \text{prime}$$
+$$\prod_{p\ \text{indecomposable}}\bigl(1-e^{-s\,\ell(p)}\bigr)^{-1} = \zeta(s),\qquad \operatorname{Re}s>1$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>BridgeCompositionIsProduct.read_sum</code>, <code>TheLoopsSelfRelationsAreThePrimes.the_loops_self_relation_is_multiplication</code>, <code>SelfCoverPrimeIndecomposable.indecomposable_iff_prime</code>, <code>the_two_twos_are_one_doubling</code> · <span class="grade g-s">shadow</span><code>zeta_is_the_product_over_the_indecomposable_self_covers</code></p>
+</div>
+<div class="box">
+<h3>Convergence: number theory meets topology</h3>
+<p>The primes appear here as a topological notion: compositional indecomposability of the circle's self-covers. They are not a divisibility notion on ℕ. The Euler product then appears as the circle's dynamical zeta over its primitive orbits.</p>
+<p style="margin:0">On the analytic side, the loop's forced winding reading summed over the deck is the theta function. Its exchange law under swapping the ruler's ends is Poisson duality. The spectral pole's unique covariant reading of that sum is the completed zeta (§10.4).</p>
+</div>
+</div></section>
+
+<section id="s7" class="band"><div class="wrap two">
+<div class="text">
+<h2>7. The weld: swapping the arrow's ends fixes exactly ½</h2>
+<p>Put the arrow's ends at depths 0 and 1. An exchange of the two ends that privileges no depth is forced to be σ ↦ 1 − σ, and its one fixed depth is ½. On the dyadic ruler this needs no continuity at all. On the whole ruler, continuity is derived from the passage's direction rather than assumed. Each hypothesis is load-bearing: swapping the ends alone does not force the exchange, and neither does fixing one end alone. The weld first appears at the first halving and at no integer.</p>
+<p>On a single rung the ambient cell is the whole interval [0, 1], the legs are its halves, and the bridge is the weld {½}. The collapse that identifies prior with posterior lands exactly on the weld: its image has real part ½.</p>
+<div class="eq">
+$$e(\sigma) = 1-\sigma,\qquad e(\sigma)=\sigma\iff\sigma=\tfrac12,\qquad \operatorname{Re}\,\mathrm{gcc}(s) = \tfrac12$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheEndsExchangeIsForcedOnTheDyadicRuler.the_weld_is_forced</code>, <code>ends_swap_alone_does_not_force</code>, <code>one_end_alone_does_not_force</code>, <code>TheEndsExchangeIsForcedOnTheRuler.the_exchange_is_forced</code>, <code>TheReturnRetractsToTheWeld</code>, <code>TheThreeLivesWithinTheRung</code></p>
+</div>
+<figure>
+<svg viewBox="0 0 420 170" role="img" aria-labelledby="f5t"><title id="f5t">Figure 5: the depth ruler from 0 to 1 with the exchange folding it about one half; the forward leg covers the lower half and the return leg the upper half.</title>
+<path d="M40 100 H380" class="st-ink" stroke-width="3"/>
+<circle cx="40" cy="100" r="7" class="sv-ink"/><circle cx="380" cy="100" r="7" class="sv-ink"/>
+<circle cx="210" cy="100" r="10" class="sv-acc"/>
+<text x="40" y="135" text-anchor="middle" font-size="16" class="sv-ink">0</text><text x="380" y="135" text-anchor="middle" font-size="16" class="sv-ink">1</text>
+<text x="210" y="135" text-anchor="middle" font-size="18" class="sv-acc">½</text>
+<path d="M60 86 C120 30 300 30 360 86" fill="none" class="st-blue" stroke-width="2.5"/>
+<path d="M352 80 L362 90 L348 92z" class="sv-blue"/><path d="M68 80 L58 90 L72 92z" class="sv-blue"/>
+<text x="210" y="40" text-anchor="middle" font-size="15" class="sv-blue">σ ↦ 1 − σ</text>
+<text x="125" y="160" text-anchor="middle" font-size="13" class="sv-soft">forward leg</text><text x="295" y="160" text-anchor="middle" font-size="13" class="sv-soft">return leg</text>
+</svg>
+<figcaption>Figure 5. The ends' exchange folds the ruler onto itself; its only fixed point is the weld ½.</figcaption>
+</figure>
+</div></section>
+
+<section id="s8" class="band"><div class="wrap two">
+<div class="text">
+<h2>8. Two registers, and ℂ as the smallest place hosting their mediator</h2>
+<p>Self-relation has two registers. The <span class="key">radial</span> register is measured, a magnitude that scales by φ² per rung. The <span class="key">isometric</span> register is counted, a phase that preserves magnitude. A multiplicative pair {a, b} has its own exchange x ↦ ab/x, and the exchange's fixed point, the <span class="key">mediator</span>, satisfies x² = ab. An exchange that fixes nothing admits no reconciling face at all. Neither register can host the mediator of its own pair:</p>
+<ul>
+<li>The radial pair {φ, ψ} has product −1, and no ordered field has an element squaring to −1. Its mediator is i, the quarter-turn, whose square is the half-turn. Mediating the radial binary forces the phase circle.</li>
+<li>The isometric pair {1, φ} has product φ, which no ratio of counts squares to. Its mediator is √φ, the quarter-systole, off the presentation lattice.</li>
+</ul>
+<p>ℂ is <i>initial</i> among real algebras hosting the radial mediator. The isometric register is not adopted: it is the return's own quotient ℝ ⧸ pitch·ℤ, since one forward step displaces by exactly the pitch and the closure displaces by nothing. The reading of the whole closure coordinate is forced to be the spiral exp(systole·z), with no continuity premise. Its kernel is the deck, generated by the pitch.</p>
+<div class="eq">
+$$\varphi\psi=-1,\quad \nexists x\in F_{\text{ordered}}: x^2=-1,\quad i^2 = \varphi\psi,\quad e^{i\pi/2}=i$$
+$$m^2=-1\text{ in }A\ \Longrightarrow\ \exists!\,f:\mathbb{C}\to_{\mathbb{R}} A,\ f(i)=m$$
+$$\text{isometric register} = \mathbb{R}/\mathrm{pitch}\,\mathbb{Z},\qquad R(z)=e^{\mathrm{systole}\cdot z},\qquad \mathrm{pitch}\cdot\mathrm{systole}=2\pi$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>MutualForcingNoSelfMediation</code>, <code>RegisterArithmeticIsDerivedNotRead</code>, <code>TheArenaIsTheRadialRegisterWithItsMediator.the_arena_is_initial</code>, <code>TheReturnClosesTheIsometricRegister</code>, <code>TheSpiralReadingIsForced.the_spiral_reading_is_forced_capstone</code>, <code>TheRadialRegisterIsTheLimitOfTheHalvings</code></p>
+</div>
+<figure>
+<svg viewBox="0 0 420 400" role="img" aria-labelledby="f6t"><title id="f6t">Figure 6: the spiral reading of the closure coordinate: the radial register scales outward by phi squared per turn while the isometric register turns, with the mediator i at the quarter turn.</title>
+<g transform="translate(210 205)">
+<path id="spi" fill="none" class="st-blue" stroke-width="3"/>
+<circle r="150" fill="none" class="st-rule" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M-180 0 H180 M0 -180 V180" class="st-rule" stroke-width="1"/>
+<circle cx="150" cy="0" r="6" class="sv-ink"/><text x="158" y="-8" font-size="15" class="sv-ink">1</text>
+<circle cx="0" cy="-150" r="7" class="sv-acc"/><text x="10" y="-158" font-size="16" class="sv-acc">i  (quarter-turn)</text>
+<circle cx="-150" cy="0" r="6" class="sv-ink"/><text x="-196" y="-8" font-size="15" class="sv-ink">−1</text>
+<text x="-170" y="172" font-size="13" class="sv-soft">radial: ×φ² per turn · isometric: +2π per turn</text>
+</g>
+</svg>
+<figcaption>Figure 6. The two registers welded into one spiral. The line cannot host the mediator of {φ, ψ}; the mediator i lives one direction over, at the quarter-turn.</figcaption>
+</figure>
+</div></section>
+
+<section id="s9" class="band"><div class="wrap two">
+<div class="text">
+<h2>9. φ: the self-relation equation with the lift</h2>
+<p>The self-relation equation x(x) = x, read on scales, is x·x = x. Add the degree of one end of Nothing's arrow. At the source (degree 0) the solutions are the arrow's ends, 0 and 1: the <b>collapse</b>. At the sink (degree 1), where the added unit is <span class="key">the lift</span>, the solutions are φ and ψ. They sum to the sink's degree and multiply to its negative, and φ is the only positive solution: <b>generation</b>.</p>
+<p>On the two-register arena (2 × 2 integer matrices), Cayley–Hamilton reads M² = (tr M)·M − (det M)·1. A non-scalar M with M² = M + c·1 therefore has trace 1 and determinant −c: a projection at the source, and det −1, the half-turn, at the sink. The lift's +1 and the twist's −1 are one coefficient. The Fibonacci matrix is the unique integer transfer of C<sub>n+2</sub> = C<sub>n+1</sub> + C<sub>n</sub>. A positive content growing by the same ratio at every depth grows by φ.</p>
+<div class="eq">
+$$x\cdot x = x+|\text{Source}| \iff x\in\{0,1\},\qquad x\cdot x = x+|\text{Sink}| \iff x\in\{\varphi,\psi\}$$
+$$M^2 = M + c\cdot 1,\ M\ \text{non-scalar}\ \Longrightarrow\ \operatorname{tr}M = 1,\ \det M = -c$$
+$$M_\varphi=\begin{pmatrix}1&1\\1&0\end{pmatrix}:\ (a,b)\mapsto(a+b,\,a),\qquad \varphi\le\lambda\ \text{for every expanding integer multiplier}$$
+$$\text{disc} = t^2-4d,\quad (t,d)=(1,-1)\Rightarrow 5,\quad \sqrt5 = \varphi-\psi$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheGoldenEquationIsTheSelfRelationWithItsLift</code> (<code>at_the_sink_the_solutions_are_phi_and_psi</code>, <code>the_equation_forces_trace_and_determinant</code>, <code>the_transfer_is_unique</code>, <code>regularity_is_the_lift</code>), <code>GLTwoZMinimalGenerativeMultiplier</code>, <code>MinimalGenerativeDiscriminantIsFive</code>, <code>EulerFormulaReturnAndDiscriminant</code></p>
+</div>
+<div class="box">
+<h3>Four routes to one equation</h3>
+<p><b>Self-relation:</b> x·x = x plus the sink's degree.</p>
+<p><b>Linear algebra:</b> the least expanding multiplier of an integer 2 × 2 return is attained at (trace, det) = (1, −1), where the discriminant is minimal, 5.</p>
+<p><b>Geometry:</b> on the ambient's twelve points (built from the depth-3 doubling's steps on the two legs), "every relating pair as far apart as every opposite pair" is the same equation on a squared scale.</p>
+<p style="margin:0"><b>Recursion:</b> the transfer of "next = current + previous" is the Fibonacci matrix, whose self-similar ratio is φ.</p>
+</div>
+</div></section>
+
+<section id="s10" class="band"><div class="wrap">
+<h2>10. The transcendental numbers: π, log φ and e as limit-only depths</h2>
+<div class="two">
+<div class="text">
+<h3>10.1 The turn is forced before π appears</h3>
+<p>A winding reading of the isometric register satisfies five demands. It sends 0 to 1, turns sums into products, has modulus 1, identifies exactly the return's reach p·ℤ, and reads the forward half-winding on the mediator's side. No π appears in these demands. From them alone the half-step is the half-turn, χ(p/2) = −1. The halvings are forced, and any two winding readings are equal, with no continuity premise. The proof runs the half-angle tower sector<sub>n+1</sub> = √((1 + sector<sub>n</sub>)/2).</p>
+<h3>10.2 One halving map, two forced seeds</h3>
+<p>Halving a depth acts on a trace (a multiplier read with its mirror) by h(a) = √(2 + a). Its only fixed point at or above −2 is 2, the bedrock read with its mirror. Two seeds are forced. The <b>turning tower</b> starts at −2, the trace of the forced half-step. The <b>rung tower</b> starts at 3 = φ² + φ⁻², the trace of the full return. The turning tower rises to 2 from below (the elliptic side) and the rung tower falls to 2 from above (the hyperbolic side). Each depth is squeezed between rising and falling bounds: the turning chords are the inscribed polygons, and the outer bounds the circumscribed ones.</p>
+<div class="eq">
+$$h(a)=\sqrt{2+a},\qquad h(a)=a\iff a=2\ (a\ge-2),\qquad t_0=-2,\quad r_0=3$$
+$$\mathrm{turnDepth} = \sup_k 2^k\sqrt{2-t_k},\qquad \mathrm{rungDepth} = \inf_k 2^k\sqrt{r_k-2}$$
+$$4^k(2-t_k)\to\mathrm{turnDepth}^2,\qquad 4^k(r_k-2)\to\mathrm{rungDepth}^2,\qquad 2\sqrt{\tfrac{2-t_k}{r_k-2}}\to\mathrm{pitch}$$
+</div>
+<h3>10.3 Closed forms and digits</h3>
+<p>Each chord equals the next chord times half the trace two stages on, so every partial product is exact. That gives Viète's product for the half-turn's depth, its hyperbolic twin for the rung's, and the pitch as four times the stage-by-stage ratio of the towers. Rational interval chains through twelve stages pin the digits. Each step is a kernel <code>norm_num</code> check that a rational squared lies on the correct side of 2 plus the previous bound.</p>
+<div class="eq">
+$$\prod_{j\ge0}\frac{t_{j+2}}{2} = \frac{2}{\mathrm{turnDepth}} = \frac{\sqrt2}{2}\cdot\frac{\sqrt{2+\sqrt2}}{2}\cdots,\qquad \prod_{j\ge0}\frac{r_{j+2}}{2}=\frac{1}{\mathrm{rungDepth}},\qquad 4\prod_{j\ge0}\frac{r_{j+2}}{t_{j+2}} = \mathrm{pitch}$$
+$$3.1415925<\mathrm{turnDepth}<3.1415927,\qquad 0.9624236<\mathrm{rungDepth}<0.9624237$$
+</div>
+<h3>10.4 The logarithm and e</h3>
+<p>The depth address is primary: the square root halves depth, and the mediator of two scales sits at the midpoint depth. So the native logarithm is the <b>Briggs depth</b>: the limit of 2<sup>k</sup>(z<sup>1/2<sup>k</sup></sup> − 1) over forward-branch square roots. The forward-branch root is defined from the norm alone and is the unique square root in the closed first quadrant. For a positive scale, the outer and inner root stages squeeze the depth, depth adds over products, and depth is strictly increasing. The bedrock's least step doubled, (1 + 2<sup>−k</sup>)<sup>2<sup>k</sup></sup>, rises to e, the only scale of depth one.</p>
+<div class="eq">
+$$\operatorname{Log} z = \lim_k 2^k\bigl(\mathrm{fsqrt}^{[k]}z-1\bigr):\quad \operatorname{Log}(-1)=\mathrm{turnDepth}\cdot i,\quad \operatorname{Log}(\varphi^2)=\mathrm{rungDepth},\quad \operatorname{Log}(-\varphi)=\tfrac12\mathrm{rungDepth}+\mathrm{turnDepth}\cdot i$$
+$$\mathrm{depth}(xy)=\mathrm{depth}\,x+\mathrm{depth}\,y,\qquad e=\sup_k(1+2^{-k})^{2^k},\qquad \mathrm{depth}(e)=1,\qquad 2.71828&lt;e&lt;2.71829$$
+</div>
+<p>The shadows are proved separately: turnDepth = π, by Mathlib's polygon bounds, whose series is the turning tower shifted by one; rungDepth = 2 log φ; the native pitch is π/log φ; depth is <code>Real.log</code>; and e = exp 1. So Log(−1) = iπ and Log(−φ) = log φ + iπ, which is the half closure exp(log φ + iπ) = −φ.</p>
+<p class="lean"><span class="grade g-v">derived</span><code>TheSpiralReadingIsForced</code>, <code>TheHalvingTowersReadTheHalfTurnAndTheRung</code>, <code>TheHalvingTowersAreProductsAndPinTheDigits</code>, <code>EIsTheScaleOfUnitDepth</code> · <span class="grade g-s">shadow</span><code>turnDepth_eq_pi</code>, <code>rungDepth_eq_systole</code>, <code>nativePitch_eq_pitch</code>, <code>depth_eq_log</code>, <code>eNative_eq_exp_one</code></p>
+</div>
+<div>
+<figure>
+<svg viewBox="0 0 420 420" role="img" aria-labelledby="f7t"><title id="f7t">Figure 7: inscribed polygons with 2, 4, 8 and 16 sides inside a circle; their half-perimeters 2, 2.83, 3.06, 3.12 rise toward pi.</title>
+<g transform="translate(210 200)">
+<circle r="150" fill="none" class="st-ink" stroke-width="2.5"/>
+<g id="polys"></g>
+</g>
+<g id="polylab" font-size="14"></g>
+</svg>
+<figcaption>Figure 7. The turning tower is the inscribed 2<sup>k</sup>-gons. Their half-perimeters 2<sup>k</sup>√(2 − t<sub>k</sub>) rise to π; no finite polygon reaches it (limit-only scope).</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 420 260" role="img" aria-labelledby="f8t"><title id="f8t">Figure 8: the two towers of traces converging to 2, the turning tower from below starting at minus 2, the rung tower from above starting at 3.</title>
+<g id="towers"></g>
+</svg>
+<figcaption>Figure 8. One map, two seeds. The turning tower (−2, 0, √2, …) rises to 2 at rate π; the rung tower (3, √5, √(2+√5), …) falls to 2 at rate 2 log φ. Their ratio is the pitch.</figcaption>
+</figure>
+<div class="box">
+<h3>Convergence: functional analysis</h3>
+<p style="margin:0">π is reached by a second, independent route. The discrete↔spectral exchange on the cover reads through the circle's own character. A winding reading the exchange carries to itself has energy exactly π, so the winding <i>n</i> at scale <i>x</i> reads e<sup>−πn²x</sup>, with no continuity or register hypothesis. The deck sum is the theta function, whose exchange law is Poisson duality. The spectral pole's unique covariant reading of it is the completed zeta (<code>TheCircleForcesTheWindingReading</code>, <code>TheWindingEnergyIsTheBridgeSquared</code>, <code>TheSpectralPoleReadingIsUnique</code>; these use Mathlib's Fourier and Mellin machinery, so the ζ identifications are shadows).</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="s11" class="band"><div class="wrap">
+<h2>11. The doubling: ℍ and 𝕆 are forced, and the turn of ℍ is the Hopf map</h2>
+<div class="two">
+<div class="text">
+<p>Each further level is the previous level A plus a new unit ℓ, written as pairs (a, b) = a + bℓ. The demands are stated in RET's own terms:</p>
+<ul>
+<li>the product is additive and unital;</li>
+<li><b>the old half</b> multiplies as A;</li>
+<li><b>the new half is the copy</b>: a·ℓ = (0, a);</li>
+<li>and then either of two convergent routes:
+<ul>
+<li><b>norm route:</b> a passage composed with its reversal, x·x̄, lands at the ambient and is a <i>reading</i> (multiplicative), and the new unit composed with its reversal is the unit, ℓ·ℓ̄ = 1 (the lift);</li>
+<li><b>floor route:</b> the new unit squares to the half-turn, crossing it reverses what crosses, and any two elements associate (the pairwise floor).</li>
+</ul></li>
+</ul>
+<p>Either route forces exactly the Cayley–Dickson product, at ℍ = CD(ℂ) and at 𝕆 = CD(ℍ), and the two routes are proved equivalent. On the norm route the twist is a consequence. The reversal negates the new unit, so the lift gives ℓ² = −1; the reading forces the reversal-crossing and both floors. Each demand is load-bearing:</p>
+<ul>
+<li>the central product (ℓ commuting with everything) drops only the reversal;</li>
+<li>the split doubling (ℓ² = +1) drops only the lift;</li>
+<li>explicit integer tables meet every demand but the floor.</li>
+</ul>
+<p>Over the reals, additivity alone gives only rational scaling. The pairwise floor supplies the rest: a real scalar acts as a scalar on the new half by four linearized floor instances. So a merely additive product meeting the demands is real-bilinear and is the doubling product.</p>
+<div class="eq">
+$$(a,b)(c,d) = (ac-\bar d\,b,\ da+b\,\bar c),\qquad \overline{(a,b)} = (\bar a,-b)$$
+$$\ell\bar\ell = 1,\ \ \bar\ell=-\ell\ \Longrightarrow\ \ell^2=-1,\qquad \ell\,a=\bar a\,\ell,\qquad x\bar x = N(x)\cdot 1,\ \ N(xy)=N(x)N(y)$$
+</div>
+<h3>11.1 The Hopf map</h3>
+<p>On the forced real quaternions, the unit passages N(q) = 1 form S³, and the unit directions the reversal negates form S². The turn q ↦ q·x·q̄ (forward through q, back through its reversal) keeps directions as directions and composes like the passages. The turn of the radial mediator i sends S³ continuously onto S². Its fibres are exactly the cosets q·c with c on the unit circle of ℂ, the previous level. The shipped 48-element discrete fibration is its integral restriction.</p>
+<div class="eq">
+$$h(q) = q\,i\,\bar q = \bigl(q_0^2+q_1^2-q_2^2-q_3^2,\ 2q_0q_3+2q_1q_2,\ 2q_1q_3-2q_0q_2\bigr)$$
+$$h:S^3\twoheadrightarrow S^2,\qquad h(q)=h(q')\iff q'=q\,c,\ \ c\in\mathbb{C},\ |c|=1$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheDoublingProductIsForced</code>, <code>TheDoublingProductIsForcedByItsNormReading</code> (<code>norm_iff_floor_HH</code>, <code>norm_iff_floor_OO</code>), <code>TheRealProductIsForcedWithoutAssumingItsScaling</code>, <code>TheTurnOfTheForcedQuaternionsIsTheHopfMap</code>, <code>TheTransitionsGenerateTheTwentyFourRotations</code>, <code>TheWholeLevelsDoubleCoverTheTurns</code></p>
+</div>
+<div>
+<figure>
+<svg viewBox="0 0 420 330" role="img" aria-labelledby="f9t"><title id="f9t">Figure 9: the doubling tower from the reals to the octonions, each level adjoining a new unit, with the property lost at each step.</title>
+<g id="dbl"></g>
+</svg>
+<figcaption>Figure 9. Each level is the previous one plus a new unit, the lift. ℂ keeps commutativity and associativity, ℍ loses commutativity, 𝕆 loses associativity among triples; the next level would have to lose it among pairs, and no product does (§12).</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="f10t"><title id="f10t">Figure 10: the Hopf map sends the three-sphere of unit quaternions onto the two-sphere of unit directions; each point of the two-sphere has a circle of preimages.</title>
+<ellipse cx="110" cy="150" rx="90" ry="110" fill="none" class="st-ink" stroke-width="2.5"/>
+<ellipse cx="110" cy="150" rx="90" ry="30" fill="none" class="st-rule" stroke-width="1.5"/>
+<ellipse cx="88" cy="110" rx="34" ry="14" fill="none" class="st-acc" stroke-width="3"/>
+<ellipse cx="128" cy="190" rx="30" ry="12" fill="none" class="st-blue" stroke-width="3"/>
+<text x="110" y="290" text-anchor="middle" font-size="15" class="sv-ink">S³: unit passages</text>
+<circle cx="320" cy="150" r="70" fill="none" class="st-ink" stroke-width="2.5"/>
+<ellipse cx="320" cy="150" rx="70" ry="20" fill="none" class="st-rule" stroke-width="1.5"/>
+<circle cx="296" cy="120" r="7" class="sv-acc"/><circle cx="340" cy="178" r="7" class="sv-blue"/>
+<text x="320" y="252" text-anchor="middle" font-size="15" class="sv-ink">S²: unit directions</text>
+<path d="M210 150 H240" class="st-soft" stroke-width="3"/><path d="M240 142 L254 150 L240 158z" class="sv-soft"/>
+<text x="232" y="136" text-anchor="middle" font-size="15" class="sv-soft">q i q̄</text>
+<text x="110" y="28" text-anchor="middle" font-size="13" class="sv-soft">fibre = unit circle of ℂ</text>
+</svg>
+<figcaption>Figure 10. The turn of the radial mediator. Each fibre is a copy of the previous level's unit circle, so the Hopf fibration is the doubling seen one level down.</figcaption>
+</figure>
+</div>
+</div>
+</div></section>
+
+<section id="s12" class="band"><div class="wrap two">
+<div class="text">
+<h2>12. The cap: no further doubling keeps the floor</h2>
+<p>In the octonions any two elements associate, but three need not. The associator of three units from three doublings is non-zero: the <span class="key">depth-3 break</span>. The next level's floor defect is the old level's associator. For <i>any</i> product on the sixteen-dimensional level meeting the demands with both floors, at the break's own triple x = (e₁, e₂), y = (e<sub>L</sub>, 0), the floor's defect equals minus the octonion associator. Keeping the floor would therefore force the octonions to associate, against the break. So no product meets the demands, and none meets the norm demands either: they pin the passage-with-reversal as the sum of squares at sixteen dimensions and so derive both floors. The doubling's own sedenion product also has zero divisors.</p>
+<div class="eq">
+$$[a,b,c] = (ab)c - a(bc),\qquad [e_1,e_2,e_L]\neq0$$
+$$(yx)x - y(xx) = -\bigl(0,[e_1,e_2,e_L]\bigr)\quad\Longrightarrow\quad \nexists\ \text{product on }\mathbb{O}\oplus\mathbb{O}\ \text{meeting the demands}$$
+</div>
+<p class="lean"><span class="grade g-v">derived</span><code>TheDoublingCannotKeepTheFloorPastTheBreak</code> (<code>the_floor_defect_is_the_old_associator</code>, <code>the_floor_cannot_be_kept_past_the_break</code>, <code>no_norm_reading_past_the_break</code>), <code>TheBreakIsWhatTheNextDoublingLoses</code>, <code>CayleyDicksonZeroDivisorCap</code> · <span class="grade g-i">identified</span>Hurwitz's normed division algebras and Adams' Hopf-invariant-one classes η, ν, σ are recorded as correspondences, not proved in Lean.</p>
+</div>
+<div class="box">
+<h3>Three past an ambient fourth</h3>
+<p>The tower is ℝ (the ambient) with exactly three doublings, ℂ, ℍ, 𝕆, and no fourth. The carriers have dimensions 2<sup>k</sup> = 1, 2, 4, 8, and the non-identity address counts at depths 1, 2, 3 are 2<sup>k</sup> − 1 = 1, 3, 7: the same law that gave the trinary and the septet (§4).</p>
+<p style="margin:0">Generation needs three: with only two elements, the associator vanishes (the pairwise floor); with a genuine third it does not. So the depth at which composition stops being associative is the depth at which the tower ends.</p>
+</div>
+</div></section>
+
+<section id="s13" class="band"><div class="wrap">
+<h2>13. Convergences: each object is reached from several fields</h2>
+<p class="text">RET's methodological principle is <i>convergence, not dependence</i>: a forced object should be reachable by independent routes. The table lists, for each object, the routes the Lean library proves, grouped by field.</p>
+<div class="tbl">
+<table class="stack">
+<thead><tr><th>Object</th><th>Algebra</th><th>Number theory</th><th>Linear algebra</th><th>Analysis</th><th>Geometry and topology</th></tr></thead>
+<tbody id="conv"></tbody>
+</table>
+</div>
+<figure>
+<div class="scroll"><svg viewBox="0 0 1100 360" role="img" aria-labelledby="f11t" style="min-width:820px"><title id="f11t">Figure 11: a convergence map linking derived objects to the fields whose routes reach them.</title>
+<g id="cmap"></g>
+</svg></div>
+<figcaption>Figure 11. Convergence map. Each line is a proved route from a field to an object; objects reached by three or more independent routes are drawn larger.</figcaption>
+</figure>
+</div></section>
+
+<section id="s14" class="band"><div class="wrap two">
+<div class="text">
+<h2>14. Status: what is derived, what is a shadow, what is next</h2>
+<p><b>Derived in Lean</b> (0 sorry, standard axioms):</p>
+<ul>
+<li>0, 1, 2, 3, 7, ℤ;</li>
+<li>the forced carry and the native line (complete, separable, dense, without ends);</li>
+<li>½;</li>
+<li>multiplication and the primes;</li>
+<li>ℂ as initial;</li>
+<li>φ, ψ, √5, the Fibonacci transfer;</li>
+<li>π, log φ, the pitch and e, as depths, with closed products and digits;</li>
+<li>the forced products of ℍ and 𝕆 by two equivalent routes;</li>
+<li>the real quaternions without assumed scaling;</li>
+<li>the Hopf map;</li>
+<li>the cap at the sedenions.</li>
+</ul>
+<p><b>Shadows</b> (proved equalities to classical objects, never inputs): π, <code>Real.log</code>, exp 1, the Riemann zeta function as the Euler product over the indecomposables, and the completed zeta as the spectral pole's reading.</p>
+<p><b>Carriers.</b> Many modules state results inside Mathlib's ℕ, ℤ, ℝ, ℂ, where RET derives which objects are forced. The meta-tower modules (§5.3) also build the line natively as a type, and establish its order-completeness and separability directly.</p>
+<p><b>Next derivations.</b></p>
+<ul>
+<li>Whether the left floor alone gives real scaling: it is proved off one direction (the third unit), with no counterexample known.</li>
+<li>The norm route over ℝ.</li>
+<li>The η, ν, σ stable-homotopy correspondences, recorded as identifications.</li>
+<li>The physics readings layered on the Hopf fibration.</li>
+</ul>
+</div>
+<div class="box">
+<h3>The one picture</h3>
+<p>Nothing's arrow has two ends (0, 1) and two legs (2). The binary at both ends of a relating gives the positions (3), and one stratum up the septet (7). The legs generate a loop whose degree is ℤ. Its forced carry glues rung to rung, and closing the carry pairs builds the line.</p>
+<p>Reading turns adding into multiplying, and the loop's indecomposable self-covers are the primes. Swapping the arrow's ends fixes ½. Neither register hosts its own mediator, so i and ℂ are forced. The self-relation with the lift is the golden equation.</p>
+<p style="margin:0">One halving, seeded at the half-turn and at the full return, contracts onto the collapsed trace 2 at the rates π and 2 log φ; the scale of depth one is e. Each further level adds one new unit, and the product is forced until the third doubling's break, where it must stop.</p>
+</div>
+</div></section>
+
+<section id="refs" class="band"><div class="wrap">
+<h2>Lean modules cited</h2>
+<p class="text">All under <code>lean/RET/</code> of the RET repository; each compiles with 0 <code>sorry</code> and passes the repository's axiom audit (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<ol class="refs" id="reflist"></ol>
+</div></section>
+
+<footer class="band"><div class="wrap text">
+<p style="margin:0">Relational Emergence Theory · foundational mathematics, December 2026. Figures are schematic; every equation in the text is a statement proved in, or equal to one proved in, the cited Lean modules.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* Figure 1: dependency graph */
+const N=[["nothing","∅→•",60,150],["two","2",170,150],["three","3, 7",290,70],["Z","ℤ",290,150],["line","the line",410,150],["arith","×, primes",410,240],["half","½",410,60],["C","ℂ",530,150],["phi","φ",650,240],["trans","π, log φ, e",650,60],["H","ℍ",770,150],["O","𝕆",890,150],["hopf","Hopf",890,250],["cap","✕",1010,150]];
+const E=[["nothing","two"],["two","three"],["two","Z"],["Z","line"],["Z","arith"],["two","half"],["half","line"],["Z","C"],["C","phi"],["C","trans"],["phi","trans"],["C","H"],["H","O"],["H","hopf"],["O","cap"],["line","trans"]];
+const P=Object.fromEntries(N.map(n=>[n[0],n]));
+$('dep').innerHTML=E.map(([a,b])=>{const A=P[a],B=P[b];const dash=b==='cap'?' stroke-dasharray="6 8"':'';return `<path d="M${A[2]} ${A[3]} L${B[2]} ${B[3]}" stroke="#4a68b8" stroke-width="3"${dash}/>`}).join('')+
+N.map(n=>{const cap=n[0]==='cap';const r=n[1].length>4?44:34;return `<circle cx="${n[2]}" cy="${n[3]}" r="${r}" fill="${cap?'#0f2459':'#f4f6fb'}" stroke="${cap?'#ff4f8b':'#4a68b8'}" stroke-width="4"/><text x="${n[2]}" y="${n[3]+(n[1].length>4?5:9)}" text-anchor="middle" font-size="${n[1].length>4?14:24}" font-weight="700" fill="${cap?'#ff4f8b':'#0b1f4b'}">${n[1]}</text>`}).join('');
+/* Figure 4: meta-tower */
+{let s='';const x0=70,w=150,h=110,gap=14;
+for(let n=0;n<4;n++){const y=480-(n+1)*(h+gap);
+s+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="6" class="f-panel st-ink" stroke-width="2"/>`;
+for(let k=1;k<4;k++){const cells=2**k;for(let c=1;c<cells;c++){const yy=y+h-h*c/cells;s+=`<path d="M${x0+w*(k/4)} ${yy} H${x0+w}" class="st-rule" stroke-width="1"/>`}}
+s+=`<text x="${x0-14}" y="${y+h/2+5}" text-anchor="end" font-size="16" class="sv-ink">${n-1}</text>`;
+if(n<3)s+=`<circle cx="${x0+w}" cy="${y}" r="7" class="sv-acc"/><circle cx="${x0+w}" cy="${y-gap}" r="7" class="sv-acc"/>`;}
+s+=`<text x="${x0-14}" y="30" text-anchor="end" font-size="14" class="sv-soft">rung</text>`;
+s+=`<text x="${x0+w+24}" y="70" font-size="14" class="sv-acc">sink end = next bedrock</text>`;
+s+=`<text x="${x0+w+24}" y="92" font-size="14" class="sv-soft">(the carry)</text>`;
+s+=`<text x="${x0+w+24}" y="190" font-size="14" class="sv-soft">within a rung:</text><text x="${x0+w+24}" y="210" font-size="14" class="sv-soft">halvings = binary streams</text>`;
+const lx=x0+w+70;s+=`<path d="M${lx} 250 V470" class="st-blue" stroke-width="5"/><path d="M${lx-8} 262 L${lx} 244 L${lx+8} 262z" class="sv-blue"/>`;
+s+=`<text x="${lx+14}" y="370" font-size="15" class="sv-blue">the line</text><text x="${lx+14}" y="390" font-size="13" class="sv-soft">complete, separable,</text><text x="${lx+14}" y="408" font-size="13" class="sv-soft">dense, no ends</text>`;
+$('tower').innerHTML=s;}
+/* Figure 6: spiral */
+{let d='';for(let k=0;k<=220;k++){const th=k/220*3.6*Math.PI-1.2*Math.PI;const r=150*Math.pow(1.6180339887**2,(th)/(2*Math.PI)*0.35);const x=r*Math.cos(th),y=-r*Math.sin(th);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+$('spi').setAttribute('d',d);}
+/* Figure 7: polygons */
+{const R=150,cols=['var(--soft)','var(--blue)','var(--acc)','var(--ink)'];let s='',l='';
+[2,4,8,16].forEach((n,i)=>{let d='';for(let k=0;k<=n;k++){const a=Math.PI/2+2*Math.PI*k/n;d+=(k?'L':'M')+(R*Math.cos(a)).toFixed(1)+' '+(-R*Math.sin(a)).toFixed(1)}
+s+=`<path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="${i===3?1.5:2.5}"/>`;
+const v=(n/2)*2*Math.sin(Math.PI/n);l+=`<text x="${16+i*102}" y="400" fill="${cols[i]}">${n}-gon: ${v.toFixed(3)}</text>`});
+$('polys').innerHTML=s;$('polylab').innerHTML=l+`<text x="16" y="380" class="sv-soft" font-size="13">half-perimeters → π = 3.14159…</text>`;}
+/* Figure 8: towers */
+{let t=-2,r=3,s='';const X=k=>40+k*44,Y=v=>230-(v+2)*40;
+s+=`<path d="M30 ${Y(2)} H410" class="st-acc" stroke-width="1.5" stroke-dasharray="5 5"/><text x="404" y="${Y(2)-8}" text-anchor="end" font-size="13" class="sv-acc">2</text>`;
+let pt='',pr='';for(let k=0;k<9;k++){pt+=(k?'L':'M')+X(k)+' '+Y(t).toFixed(1);pr+=(k?'L':'M')+X(k)+' '+Y(r).toFixed(1);
+s+=`<circle cx="${X(k)}" cy="${Y(t).toFixed(1)}" r="4" class="sv-blue"/><circle cx="${X(k)}" cy="${Y(r).toFixed(1)}" r="4" class="sv-ink"/>`;t=Math.sqrt(2+t);r=Math.sqrt(2+r)}
+s=`<path d="${pt}" fill="none" class="st-blue" stroke-width="2.5"/><path d="${pr}" fill="none" class="st-ink" stroke-width="2.5"/>`+s;
+s+=`<text x="44" y="${Y(-2)+18}" font-size="13" class="sv-blue">turning tower from −2 (rate π)</text><text x="44" y="${Y(3)-8}" font-size="13" class="sv-ink">rung tower from 3 (rate 2 log φ)</text>`;
+$('towers').innerHTML=s;}
+/* Figure 9: doubling */
+{const L=[["ℝ","1","ambient",""],["ℂ","2","new unit i","keeps ab = ba"],["ℍ","4","new unit j","loses ab = ba"],["𝕆","8","new unit ℓ","loses (ab)c = a(bc)"],["✕","16","no product","would lose pairs"]];
+$('dbl').innerHTML=L.map((r,i)=>{const y=20+i*62,cap=i===4;return `<rect x="20" y="${y}" width="${90+i*40}" height="46" rx="8" class="f-panel" stroke="${cap?'var(--acc)':'var(--blue)'}" stroke-width="${cap?3:2}" ${cap?'stroke-dasharray="6 5"':''}/>`+
+`<text x="40" y="${y+31}" font-size="22" font-weight="700" fill="${cap?'var(--acc)':'var(--ink)'}">${r[0]}</text><text x="76" y="${y+30}" font-size="14" class="sv-soft">dim ${r[1]}</text>`+
+`<text x="${130+i*40}" y="${y+20}" font-size="14" class="sv-ink">${r[2]}</text><text x="${130+i*40}" y="${y+38}" font-size="13" fill="${cap?'var(--acc)':'var(--soft)'}">${r[3]}</text>`}).join('');}
+/* Convergence table */
+const C=[
+["½","dyadic ends exchange; collapse image","weld of the zeta exchange (shadow)","—","ruler exchange with continuity derived","rung: weld {½} between the legs"],
+["φ","x·x = x + 1 (the lift)","Fibonacci transfer; minimal discriminant 5","Cayley–Hamilton: tr 1, det −1; least expanding multiplier","—","regularity of the ambient's twelve points"],
+["π","—","—","—","turning tower; Viète; Log(−1) = iπ; theta exchange energy","inscribed 2ᵏ-gons; pitch · systole = 2π"],
+["ℤ","the loop's degree","multiplication as self-covers","integer return lattice","—","deck of the circle's cover"],
+["primes","—","indecomposable self-covers; Euler product = ζ (shadow)","—","circle's dynamical zeta (shadow)","self-covers θ ↦ nθ of the circle"],
+["e and log","—","—","—","Briggs depth; e = depth-1 scale; radial reading forced","—"],
+["the line","carry pairs closed","—","—","complete separable dense order","doubling tower's limit"],
+["ℂ, i","initial algebra hosting the mediator","—","mediator of the eigen pair {φ, ψ}","spiral reading exp(systole·z) forced","quarter-turn; phase circle as quotient"],
+["ℍ, 𝕆","forced product, two equivalent routes","integral carriers CD ℤ","—","real scaling derived from the floor","24 rotations, 48-element double cover"],
+["Hopf","turn q·i·q̄","—","—","continuous polynomial map","S³ → S² with circle fibres"],
+["cap","associator [e₁,e₂,e_L] ≠ 0","—","—","—","sedenion zero divisor"]];
+$('conv').innerHTML=C.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+/* Figure 11: convergence map */
+{const F=["Algebra","Number theory","Linear algebra","Analysis","Geometry, topology"];
+const fx=i=>110+i*220;let s='';const objs=C.map(r=>r[0]);
+const ox=i=>60+i*(980/(objs.length-1));
+C.forEach((r,j)=>{let deg=0;for(let i=0;i<5;i++){if(r[i+1]!=='—'){deg++;s+=`<path d="M${fx(i)} 60 L${ox(j)} 300" class="st-rule" stroke-width="2"/>`}}});
+F.forEach((f,i)=>{s+=`<rect x="${fx(i)-90}" y="30" width="180" height="36" rx="18" class="f-panel st-blue" stroke-width="2"/><text x="${fx(i)}" y="54" text-anchor="middle" font-size="15" class="sv-blue">${f}</text>`});
+C.forEach((r,j)=>{const deg=r.slice(1).filter(c=>c!=='—').length;const rr=deg>=3?30:22;s+=`<circle cx="${ox(j)}" cy="300" r="${rr}" class="f-panel" stroke="var(--acc)" stroke-width="${deg>=3?4:2}"/><text x="${ox(j)}" y="306" text-anchor="middle" font-size="${r[0].length>5?11:15}" font-weight="700" class="sv-ink">${r[0]}</text>`});
+$('cmap').innerHTML=s;}
+/* References */
+const R=["Philosophy/Q1ImpossibilityOfAbsence","Philosophy/Q1ImpossibilityOfAbsencePositive","Philosophy/Q2Undifferentiated","Philosophy/Q3SelfRelation","Philosophy/PriorityFromInitiality","Philosophy/TheTwoLegsAreTheMinimalBinary","Philosophy/MinimalityIsTheArrowsTwoEnds","Philosophy/NothingForcesZTwo","Philosophy/TheMinimalGroupLawIsTheReturn","Convergence/TheLegsForceTheDoubling","Convergence/OrientationBinaryAndSystoleDoubling","Convergence/TheTrinaryIsTheMinimalBinaryAtTheTwoEnds","Convergence/OneReinforcingComponentAtTwoStrata","Convergence/RadialBinaryCollapseIsTheTraceBoundary","Convergence/GPNStrongIntegerBase","Convergence/StemsAreTheReturnDegree","Convergence/ThePassageCountIsTheReturnCount","Convergence/TheCarryAndTheGluingAreForced","Convergence/TheCarryClosesTheDoublingTower","Convergence/TheClosedTowerIsTheLine","Foundations/GroundedRoutes/Correspondences/BridgeCompositionIsProduct","Convergence/TheLoopsSelfRelationsAreThePrimes","Convergence/TheEndsExchangeIsForcedOnTheDyadicRuler","Convergence/TheEndsExchangeIsForcedOnTheRuler","Convergence/TheReturnRetractsToTheWeld","Convergence/MutualForcingNoSelfMediation","Convergence/RegisterArithmeticIsDerivedNotRead","Convergence/TheArenaIsTheRadialRegisterWithItsMediator","Convergence/TheReturnClosesTheIsometricRegister","Convergence/TheSpiralReadingIsForced","Convergence/TheRadialRegisterIsTheLimitOfTheHalvings","Convergence/TheGoldenEquationIsTheSelfRelationWithItsLift","Convergence/GLTwoZMinimalGenerativeMultiplier","Convergence/MinimalGenerativeDiscriminantIsFive","Convergence/EulerFormulaReturnAndDiscriminant","Convergence/TheAmbientIsForcedByItsEquilibriumAndItsWeld","Convergence/TheHalvingTowersReadTheHalfTurnAndTheRung","Convergence/TheHalvingTowersAreProductsAndPinTheDigits","Convergence/EIsTheScaleOfUnitDepth","Convergence/TheWindingEnergyIsTheBridgeSquared","Convergence/TheCircleForcesTheWindingReading","Convergence/TheSpectralPoleReadingIsUnique","Convergence/TheDoublingProductIsForced","Convergence/TheDoublingProductIsForcedByItsNormReading","Convergence/TheRealProductIsForcedWithoutAssumingItsScaling","Convergence/TheLeftFloorFixesTheProductUpToTheThirdUnit","Convergence/TheTurnOfTheForcedQuaternionsIsTheHopfMap","Convergence/TheTransitionsGenerateTheTwentyFourRotations","Convergence/TheWholeLevelsDoubleCoverTheTurns","Convergence/TheBreakIsWhatTheNextDoublingLoses","Convergence/CayleyDicksonZeroDivisorCap","Convergence/TheDoublingCannotKeepTheFloorPastTheBreak"];
+$('reflist').innerHTML=R.map(r=>`<li><code>${r}</code></li>`).join('');
+const go=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})};
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>
