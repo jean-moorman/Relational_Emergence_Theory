@@ -14,7 +14,7 @@ The Yang–Mills mass gap is classically the assertion that the quantized non-ab
 
 ## 1. The reframe: do not import the operator-algebra apparatus
 
-The classical route to `Δ > 0` builds a von Neumann algebra, a GNS triple, a modular operator, and invokes Tomita–Takesaki and Reeh–Schlieder. The shipped `WSY/MassGap.lean` follows it — and its load-bearing "positivity" is `vacuum ≠ gap_above n` proved by `cases h`: constructor distinctness of an inductive whose constructors were *named* to encode the gap. The conclusion is the definition; the apparatus is docstring-only.
+The classical route to `Δ > 0` builds a von Neumann algebra, a GNS triple, a modular operator, and invokes Tomita–Takesaki and Reeh–Schlieder. The `WSY/MassGap.lean` placeholder followed it — and its load-bearing "positivity" was `vacuum ≠ gap_above n` proved by `cases h`: constructor distinctness of an inductive whose constructors were *named* to encode the gap. The conclusion was the definition; the apparatus was docstring-only. That module is now quarantined; the native route that replaces it is `YangMillsMassGapNative` (`gap_is_systole`, `mass_gap_positive`), derived below.
 
 By the RET method (Principle XVI / XXIV): refuse the import. The "ν-stratum KMS / type-III₁ operator" the classical reading invokes is the operator-algebra **mask** of RET's native Hopf level-3→2 return coupling — already stripped in the RH program (`TraceScalingAsHopfReturn`, `ContinuousCoverIsTypeIIIone`). We derive the gap from RET's own structure; the gauge Hamiltonian is the convergent shadow.
 

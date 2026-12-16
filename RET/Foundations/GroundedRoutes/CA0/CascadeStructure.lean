@@ -7,7 +7,7 @@ Released under the GNU General Public License v3.0 as described in the file LICE
 WSG grounded route to the **22-coupling cascade structure** via three
 parallel partitions. This is the **L55 module** of the Phase B
 formalization sweep (2026-05-12), companion to L54 (CouplingsAsRelationKinds)
-+ L56 (HDSOneDynamical).
++ L56 (HDSOneDynamical) (quarantined).
 
 ## Decoding to RET first principles
 
@@ -187,7 +187,7 @@ The L55 CascadeStructure module supplies:
 
 ## What this module unblocks
 
-- **L56 HDSOneDynamical**: capstone H-DS.1 module connecting cascade
+- **L56 HDSOneDynamical** (quarantined): capstone H-DS.1 module connecting cascade
   structure to the dynamical functor 𝒟.
 - **WS5 §KK3 + §UUU joint**: Lean substrate for the atlas + relation-kind
   unified reading.

@@ -38,7 +38,7 @@ flow's multiplier is `e^{-ν s}` (the cascade contraction, RET's integration-cou
   * Therefore the *only* mechanism that could drive an off-integer escape is the **nonlinear advection
     term** `(u·∇)u` — outpacing the diffusion. This is the genuine Navier–Stokes competition, and it is
     gated at the **Onsager 1/3 Hölder-regularity threshold** (Onsager 1949 / Isett 2018), which is
-    RET's **22→23 dualizable→non-dualizable transition** (`WSF/HelicityPole`, `stratifiedCount`):
+    RET's **22→23 dualizable→non-dualizable transition** (`Architecture.CA0.stratifiedCount_nonDualizable_reinforcing_eq_succ`):
     below the threshold (dualizable, `Re < Re_crit`) helicity is conserved and the linking is
     well-defined; above it (turbulent) reconnection occurs.
 
@@ -128,7 +128,8 @@ theorem diffusion_in_regular_band (ν s : ℝ) (hν : 0 ≤ ν) (hs : 0 ≤ s) :
 NOT RET's open, NOT RET's measure): since diffusion is purely regularizing (§1–§2), the PDE's only
 mechanism for a sustained off-integer escape is the **nonlinear advection** `(u·∇)u` outpacing the
 diffusion — gated at the **Onsager 1/3 Hölder threshold** (Onsager 1949 / Isett 2018), which converges
-with RET's **22→23 dualizable→non-dualizable transition** (`WSF/HelicityPole`). This is the *PDE's*
+with RET's **22→23 dualizable→non-dualizable transition**
+(`Architecture.CA0.stratifiedCount_nonDualizable_reinforcing_eq_succ`). This is the *PDE's*
 question, not RET's: the native frontier is the universality grounding of the fluid cell's
 self-relational nature (the Q2/Q3 analogue), stated in RET's vocabulary — never "does `(u·∇)u` cross the
 Onsager threshold", which would import the PDE competition as the measure. -/
@@ -166,7 +167,7 @@ theorem viscous_smoothing_grounding :
    `ν∇²u` is the heat-flow contraction — purely regularizing, never creating linking. So the
    reconnection channel's off-integer-escape threat is *not* in the viscous term; it is reduced to the
    nonlinear advection outpacing diffusion (the Onsager 1/3 threshold = RET's 22→23 dualizable
-   transition, `WSF/HelicityPole`). The open is sharpened, not closed.
+   transition, `Architecture.CA0.stratifiedCount_nonDualizable_reinforcing_eq_succ`). The open is sharpened, not closed.
 
 3. **HONEST — neither fabricated closure nor fabricated wall.** Not a closure: the contraction facts do
    NOT prove the nonlinear term is dominated — `NonlinearOutpacesDiffusion` is named open. Not a wall:

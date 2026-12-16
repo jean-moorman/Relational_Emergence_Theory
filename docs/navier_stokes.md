@@ -56,8 +56,9 @@ RET's self-relation generates content by iterating its minimal binary `ℤ/2` (t
 doubling). The fluid's topological invariant is the **helicity**, and Moffatt's 1969 theorem fixes it:
 helicity `= 4π × (Hopf invariant)`, the ℤ-valued vortex-line linking — a **degree-1 Hopf invariant**.
 
-The macro-projection `P_fluid` is therefore *derived*, not posited (it replaces the identity-endofunctor
-placeholder of `WSF/HelicityPole`): the fluid's degree-1 topological content is **forced** into RET's
+The macro-projection `P_fluid` is therefore *derived*, not posited: `NavierStokesPDMacroProjection`
+derives it (`fluid_level_exists_unique`), replacing the identity-endofunctor placeholder of
+`WSF/HelicityPole`, now quarantined. The fluid's degree-1 topological content is **forced** into RET's
 unique degree-1 Hopf class η (Adams 1960, as RET content — no choice), which is `ℤ/2`, the Move-5 minimal
 binary, RET's first self-relation `x(x)=x`.
 

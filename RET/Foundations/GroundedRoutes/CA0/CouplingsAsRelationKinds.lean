@@ -231,7 +231,7 @@ The L54 CouplingsAsRelationKinds module supplies:
 
 - **L55 CascadeStructure**: provides substrate for the three-route
   partition (relation-kind / stratifiedCount / atlas).
-- **L56 HDSOneDynamical**: connects 22-coupling structure to H-DS.1.
+- **L56 HDSOneDynamical** (quarantined): connects 22-coupling structure to H-DS.1.
 - **WS5 §UUU**: gets a Lean witness for the L24-CA0 correspondence.
 
 ## What this module does NOT claim

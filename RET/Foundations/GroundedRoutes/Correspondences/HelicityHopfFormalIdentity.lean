@@ -12,7 +12,7 @@ Per `00_RESEARCH_GUIDE.md:157` Part V Hopf-fibration narrative:
 
 The substantive equation `H_helicity = 4π · H_Hopf-invariant` (Moffatt
 1969) is currently cited only as an R-α docstring axiom in
-`RET.Foundations.GroundedRoutes.WSF.HelicityPole`. This module promotes
+`RET.Foundations.GroundedRoutes.WSF.HelicityPole` (quarantined). This module promotes
 the identification from docstring R-α to a **scaffolded structural-shape
 theorem** with a framed-link cardinality witness.
 
@@ -35,7 +35,7 @@ on a finite framed-link enumeration).
 
 * **WSF FL-1 (substrate)**: helicity-Hopf identification at fluid
   stratum; closure-candidate at WSF-substrate.
-* **`RET.Foundations.GroundedRoutes.WSF.HelicityPole.lean`**: existing
+* **`RET.Foundations.GroundedRoutes.WSF.HelicityPole.lean`** (quarantined): existing
   module citing Moffatt 1969 + Onsager 1949 + Isett 2018 as R-α
   axioms; this module promotes the structural-shape identity to a
   Lean theorem at integer-cardinality.
@@ -175,7 +175,7 @@ Per Principle 4 + A095 honest-no-op + WS13 Protocol §5 amendment:
 
 1. **WSF FL-1 (closure-candidate at WSF-substrate)**: helicity-Hopf
    identification at fluid stratum. This module promotes the identity
-   from R-α docstring axiom (in `WSF/HelicityPole.lean`) to a
+   from R-α docstring axiom (in `WSF/HelicityPole.lean` (quarantined)) to a
    structural-shape Lean theorem at integer-cardinality grade.
 
 2. **Moffatt 1969 *The degree of knottedness of tangled vortex

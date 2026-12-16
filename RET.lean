@@ -84,22 +84,17 @@ import RET.Foundations.GroundedRoutes.P4.RoleTrinaryConvergence
 import RET.Foundations.GroundedRoutes.CA0.SuppressionDifferential
 import RET.Foundations.GroundedRoutes.CA0.CouplingsAsRelationKinds
 import RET.Foundations.GroundedRoutes.CA0.CascadeStructure
-import RET.Foundations.GroundedRoutes.CA0.HDSOneDynamical
 import RET.Foundations.GroundedRoutes.CA0.TheoremProper
 import RET.Foundations.GroundedRoutes.WS1.SevenElementaries
 import RET.Foundations.GroundedRoutes.WS5.SevenCouplings
 import RET.Foundations.GroundedRoutes.WS6.SevenOperations
 import RET.Foundations.GroundedRoutes.CayleyDicksonCascade
-import RET.Foundations.GroundedRoutes.PartIII.TwoLayerConvergence
-import RET.Foundations.GroundedRoutes.PartIII.FourProgramConvergence
 import RET.Foundations.GroundedRoutes.KernelPartX.JointCascade
-import RET.Foundations.GroundedRoutes.WS2.Theorem58A
 import RET.Foundations.GroundedRoutes.Framework.TwelveConstraints
 import RET.Foundations.GroundedRoutes.F5.StratificationDepth
 import RET.Foundations.GroundedRoutes.P4.TrinaryDepth
 import RET.Foundations.GroundedRoutes.P4.TrinaryDepthConvergence
 import RET.Foundations.GroundedRoutes.P5.CharacterDuality
-import RET.Foundations.GroundedRoutes.P5.GelfandCorrespondence
 import RET.Foundations.GroundedRoutes.P6.CoxeterE8
 import RET.Foundations.GroundedRoutes.P6.CardinalityCascade
 import RET.Foundations.GroundedRoutes.P7.OctantTripleZ2
@@ -112,7 +107,6 @@ import RET.Foundations.GroundedRoutes.AZ.AZFeatureAgnostic
 import RET.Foundations.GroundedRoutes.F1.SphereSpectrum
 import RET.Foundations.GroundedRoutes.WS3.T1ZTwoEmergence
 import RET.Foundations.GroundedRoutes.WS9.SameInstanceUnification
-import RET.Foundations.GroundedRoutes.WSY.MassGap
 
 -- WS13-as-Formalization-Proxy protocol namespaces (T35; per
 -- WS13_FORMALIZATION_PROXY_SPEC.md). README modules register the

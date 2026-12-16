@@ -32,8 +32,9 @@ inductive carrying ℤ-valued instanton charges.
 
 ## Cross-references
 
-* `RET.Foundations.GroundedRoutes.WSY.MassGap` — Yang-Mills mass-gap
-  Δ > 0 substrate at closure-grade.
+* `RET.Convergence.YangMillsMassGapNative` — the Yang-Mills mass gap: `Δ = 2 log φ`
+  (`gap_is_systole`), positive because `φ > 1` (`mass_gap_positive`). It replaces the quarantined
+  `WSY/MassGap`.
 * `RET.Foundations.GroundedRoutes.Correspondences.SU2GaugeFromNu` —
   wave-6 Module 2a; SU(2) gauge-from-ν correspondence.
 
@@ -149,7 +150,7 @@ Per Principle 4 + A095 honest-no-op + WS13 Protocol §5 amendment:
 
 
    The `wsyS3SubstrateAttestation` field records the attestation;
-   substantive content lives at `WSY/MassGap.lean`.
+   the mass gap itself is `YangMillsMassGapNative.mass_gap_positive`.
 
 1. **Bott 1956 + Cartan classification (classical mathematics)**:
    SU(2) ≃ Spin(3); π_3(SU(2)) = ℤ. The classical Mathlib4

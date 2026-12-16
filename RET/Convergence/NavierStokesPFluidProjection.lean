@@ -162,7 +162,7 @@ theorem pFluid_regularity_bridge :
    1969: helicity = 4π × Hopf invariant), and the equivalence `regular ⟺ cascade closure` is Lean-proved
    *through it*. The prior module's M4 open ("the whole physical identification") is reduced to the
    strictly smaller `PFluidPhysicalProjection` ("`P_fluid` is the correct dynamical projection"). The
-   existing `WSF/HelicityPole.lean` carried Moffatt only as docstring + an identity endofunctor; here the
+   existing `WSF/HelicityPole.lean` (quarantined) carried Moffatt only as docstring + an identity endofunctor; here the
    quantitative bridge and the regularity equivalence are shipped.
 
 3. **HONEST — the viscous subtlety, not papered over.** The Hopf invariant is the ℤ-valued linking

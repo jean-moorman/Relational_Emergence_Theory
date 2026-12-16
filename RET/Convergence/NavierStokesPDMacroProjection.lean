@@ -7,7 +7,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 The deepest NS piece (item 1 of the "left to build" list): force, from first principles, that the
 fluid domain's topological content IS RET self-relational content — that the macro-projection `P_D`
 (velocity field → Hopf content) is **derived**, replacing the *posited identity endofunctor* of
-`WSF/HelicityPole` (which carried `P_fluid := id` at "candidate-specification floor").
+`WSF/HelicityPole` (quarantined) (which carried `P_fluid := id` at "candidate-specification floor").
 
 ## The native forcing (RET-side, not a Moffatt-as-measure)
 
@@ -109,7 +109,7 @@ structure FluidMacroContent where
   /-- The η-Hopf phase-circle winding `θ` (the cascade winding; the RET-derived continuum). -/
   winding : ℝ
 
-/-- **The derived macro-projection `P_D`** (replacing `WSF/HelicityPole`'s posited identity endofunctor):
+/-- **The derived macro-projection `P_D`** (replacing the posited identity endofunctor of the quarantined `WSF/HelicityPole`):
 the fluid cell, with cascade winding `θ`, projects to RET's **η-Hopf content** with that winding. The
 target level is the *forced* η (§2), not a free choice. -/
 def P_D (θ : ℝ) : FluidMacroContent := ⟨HopfLevel.Eta, θ⟩
@@ -184,7 +184,7 @@ theorem pD_derived_native :
 2. **What this derives.** Item 1 of the NS "left to build": the macro-projection `P_D` is DERIVED — the
    fluid's degree-1 topological content is *forced* (Adams uniqueness: η is the only degree-1 Hopf class)
    to be RET's η-Hopf self-relational content (the minimal binary ℤ/2, on the RET-derived phase circle,
-   carrying `x(x)=x`). This replaces `WSF/HelicityPole`'s posited identity endofunctor
+   carrying `x(x)=x`). This replaces the posited identity endofunctor of the quarantined `WSF/HelicityPole`
    (`P_fluid := id`, candidate-specification). The forcing is RET-side (the Hopf tower + Adams
    uniqueness); the helicity-Hopf relation (Moffatt) is the domain's internal-logic *witness* (XVI
    convergence), not the measure.

@@ -3,7 +3,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # YangMillsMassGapNative — the mass gap is the systole, forced by the depth-3 break (ζ-free, no operator algebra)
 
-The existing `WSY/MassGap.lean` encodes `Δ>0` as the distinctness of two constructors of an inductive whose
+The existing `WSY/MassGap.lean` (quarantined) encodes `Δ>0` as the distinctness of two constructors of an inductive whose
 constructors were *named* to encode the gap (`vacuum` at λ=1, `gap_above` at λ>1), then "proves" it by
 `cases h`. That is the Yang–Mills twin of importing `completedRiemannZeta` and asserting facts about its zeros:
 the conclusion is built into the definition, the operator-algebra apparatus (Tomita–Takesaki, Reeh–Schlieder,
@@ -127,7 +127,7 @@ theorem yang_mills_mass_gap_native :
    SU(N) gap > 0); capstone `yang_mills_mass_gap_native`.
 
 2. **What this establishes (the unmasked Δ>0).** The non-abelian mass gap is the systole `2 log φ`, positive
-   because `φ > 1` — a real inequality, not the constructor-distinctness tautology of `WSY/MassGap.lean`. The
+   because `φ > 1` — a real inequality, not the constructor-distinctness tautology of `WSY/MassGap.lean` (quarantined). The
    gap is the depth-3 generation break (`associator ≠ 0`): commutative (abelian) content is a massless
    continuum; the break makes content atomic, hence the spectrum discrete and gapped. No operator-algebra
    apparatus (Tomita–Takesaki / Reeh–Schlieder / KMS) — that machinery is the mask of the Hopf L3→L2 return,
