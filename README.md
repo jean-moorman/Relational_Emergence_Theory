@@ -10,6 +10,7 @@ This repository holds the Lean 4 formalization of that derivation, the canonical
 and the whitepapers.
 
 Physics [breakdown](https://claude.ai/artifact/RKaykpNzEWGZp2BCtbyEms) and [preprint](https://doi.org/10.5281/zenodo.25142234)
+
 Math [preprint](https://doi.org/10.5281/zenodo.25142551)
 
 ## Layout
