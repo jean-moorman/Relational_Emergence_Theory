@@ -7,7 +7,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## §1 — one cell
 
-The arrow's source is `Source := PEmpty` (`PriorityFromInitiality`). For any carrier `γ` there is exactly
+The arrow's source is the refuted privative conception, the empty type (`PriorityFromInitiality`). For any carrier `γ` there is exactly
 one map `Source → γ` (`initialMap_unique`), so `Nat.card (Source → γ) = 1` (`bare_ambient_nat_card`) and,
 for finite `γ`, `Fintype.card (Source → γ) = 1` (`bare_ambient_one_cell`). At `γ = Sink` this is
 Nothing's own carrier, `Source → Sink`, one cell (`nothing_is_one_cell`).

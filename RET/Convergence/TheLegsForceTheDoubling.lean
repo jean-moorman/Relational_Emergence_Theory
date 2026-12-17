@@ -76,7 +76,7 @@ namespace RET.Convergence.TheLegsForceTheDoubling
 
 universe u
 
-open RET.Philosophy.PriorityFromInitiality (Source Sink theArrow initialMap terminalMap)
+open RET.Philosophy.PriorityFromInitiality (Source Sink theArrow initialMap terminalMap sinkPoint)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary
   (End Dir Automatic automatic_iff Leg leg_card the_passage_is_the_arrow)
 open RET.Philosophy.TheMinimalGroupLawIsTheReturn
@@ -189,7 +189,7 @@ theorem forward_cannot_follow_forward {β : Type u} (x : β) : ¬ SelfContinues 
 /-- **F — the return leg cannot follow itself at the source**: that needs a map out of the inhabited
 sink into the empty source. -/
 theorem back_cannot_follow_back : ¬ SelfContinues.{u} Leg.back Source.{u} :=
-  fun ⟨f⟩ => (f PUnit.unit).elim
+  fun ⟨f⟩ => (f sinkPoint).elim
 
 /-- **F — a leg following itself at every carrier is exactly the non-automatic pair at the leg's own
 far end**: into the source for the forward leg, out of the sink for the return leg. -/
@@ -201,7 +201,7 @@ theorem selfContinues_everywhere_iff :
 /-- **F — NO LEG FOLLOWS ITSELF**, at every carrier: both pairs are non-automatic by `automatic_iff`. -/
 theorem no_leg_follows_itself (l : Leg) : ¬ ∀ β : Type u, SelfContinues l β := by
   cases l
-  · intro h; exact forward_cannot_follow_forward (PUnit.unit : Sink.{u}) (h Sink.{u})
+  · intro h; exact forward_cannot_follow_forward (sinkPoint : Sink.{u}) (h Sink.{u})
   · intro h; exact back_cannot_follow_back (h Source.{u})
 
 /-- **F — so the successor in a traversal is the swap.** A successor map sending a leg to itself would

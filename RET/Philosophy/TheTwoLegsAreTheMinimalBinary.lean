@@ -105,7 +105,7 @@ universe u v
 
 open RET.Philosophy.PriorityFromInitiality
   (Source Sink Nothing theArrow initialMap terminalMap initialMap_unique terminalMap_unique
-   nothing_is_the_arrow nothing_bears_no_distinguishing_structure)
+   nothing_is_the_arrow nothing_bears_no_distinguishing_structure source_isEmpty sink_nonempty)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
 open RET.Philosophy.Move5MinimalBinary (MinimalBinary move5_lower_bound)
 open RET.Philosophy.Move5MinimalGroup (two_element_group_iso_zmod_two)
@@ -144,7 +144,7 @@ theorem out_automatic_iff_isEmpty (E : Type u) :
   constructor
   · intro h
     obtain ⟨f⟩ := h Source.{u}
-    exact ⟨fun x => (f x).elim⟩
+    exact ⟨fun x => source_isEmpty.false (f x)⟩
   · intro hE β
     exact ⟨fun x => hE.elim x⟩
 
@@ -155,7 +155,8 @@ theorem in_automatic_iff_nonempty (E : Type u) :
   constructor
   · intro h
     obtain ⟨f⟩ := h Sink.{u}
-    exact ⟨f PUnit.unit⟩
+    obtain ⟨y⟩ := sink_nonempty.{u}
+    exact ⟨f y⟩
   · rintro ⟨e⟩ β
     exact ⟨fun _ => e⟩
 
@@ -194,16 +195,17 @@ theorem automatic_iff (e : End) (d : Dir) :
     Automatic.{u} e d ↔ (e = .source ∧ d = .out) ∨ (e = .sink ∧ d = .into) := by
   cases e <;> cases d
   · exact ⟨fun _ => Or.inl ⟨rfl, rfl⟩,
-      fun _ => (out_automatic_iff_isEmpty _).mpr (by show IsEmpty PEmpty; infer_instance)⟩
+      fun _ => (out_automatic_iff_isEmpty _).mpr source_isEmpty⟩
   · refine ⟨fun h => ?_, fun h => ?_⟩
     · obtain ⟨e⟩ := (in_automatic_iff_nonempty _).mp h
-      exact PEmpty.elim e
+      exact (source_isEmpty.false e).elim
     · rcases h with ⟨_, h⟩ | ⟨h, _⟩ <;> cases h
   · refine ⟨fun h => ?_, fun h => ?_⟩
-    · exact (((out_automatic_iff_isEmpty _).mp h).false PUnit.unit).elim
+    · obtain ⟨y⟩ := sink_nonempty.{u}
+      exact (((out_automatic_iff_isEmpty _).mp h).false y).elim
     · rcases h with ⟨h, _⟩ | ⟨_, h⟩ <;> cases h
   · exact ⟨fun _ => Or.inr ⟨rfl, rfl⟩,
-      fun _ => (in_automatic_iff_nonempty _).mpr ⟨PUnit.unit⟩⟩
+      fun _ => (in_automatic_iff_nonempty _).mpr sink_nonempty⟩
 
 /-- **F — automaticity does not depend on the universe of the carriers tested.** -/
 theorem automatic_univ (e : End) (d : Dir) : Automatic.{u} e d ↔ Automatic.{v} e d := by
@@ -273,10 +275,11 @@ theorem leg_card : Fintype.card Leg = 2 := by decide
 
 /-! ## §4 — the legs are distinguished by their ends; Nothing bears no distinction -/
 
-/-- **F — the forward leg's end is empty and the return leg's end is inhabited.** -/
+/-- **F — the forward leg's end is empty and the return leg's end is inhabited**: Q1's refuted
+conception and its surviving one. -/
 theorem the_legs_ends_differ :
     IsEmpty (Leg.endCarrier.{u} .forward) ∧ Nonempty (Leg.endCarrier.{u} .back) :=
-  ⟨by show IsEmpty PEmpty; infer_instance, ⟨PUnit.unit⟩⟩
+  ⟨source_isEmpty, sink_nonempty⟩
 
 /-- **F — THE LEGS CARRY A DISTINGUISHING STRUCTURE**: "the leg's end is inhabited" holds of the
 return leg and fails of the forward leg. -/

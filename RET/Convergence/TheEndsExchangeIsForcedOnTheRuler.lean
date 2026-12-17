@@ -72,7 +72,7 @@ set_option linter.unusedVariables false
 
 namespace RET.Convergence.TheEndsExchangeIsForcedOnTheRuler
 
-open RET.Philosophy.PriorityFromInitiality (Source Sink Nothing theArrow initialMap terminalMap)
+open RET.Philosophy.PriorityFromInitiality (Source Sink Nothing theArrow initialMap terminalMap sinkPoint)
 open RET.Philosophy.MinimalityIsTheArrowsTwoEnds (source_degree sink_degree)
 open RET.Convergence.RHConverterFixedPointAssembly (feScale)
 open RET.Convergence.GenerativeLinearityForcing (NoPrivilegedPoint homogeneous_fixing_origin_is_additive)
@@ -92,7 +92,7 @@ theorem the_ruler_order_is_priority_at_the_ends :
     ¬ RET.Philosophy.PriorityFromInitiality.Prior Sink.{0} Source.{0} ∧
     (Fintype.card Source.{0} : ℝ) < (Fintype.card Sink.{0} : ℝ) := by
   have h := RET.Philosophy.PriorityFromInitiality.source_prior_of_inhabited
-    (PUnit.unit : Sink.{0})
+    (sinkPoint : Sink.{0})
   refine ⟨h, RET.Philosophy.PriorityFromInitiality.prior_asymm h, ?_⟩
   rw [card_source_real, card_sink_real]; norm_num
 

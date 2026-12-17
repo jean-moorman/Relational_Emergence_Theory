@@ -72,7 +72,7 @@ open RET.Convergence.GCCSpectralCollapse (gccCollapse)
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier zUnifier_fixed_locus)
 open RET.Convergence.ReturnFaceIsTheSymmetrization (gccCollapse_invariant Weld)
 open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
-open RET.Philosophy.PriorityFromInitiality (Sink terminalMap)
+open RET.Philosophy.PriorityFromInitiality (Sink terminalMap sinkPoint sink_subsingleton)
 open RET.Neuro.PlasticRegisterIsForced
   (sink_subsingleton_forces_injective lossy_sink_carries_a_distinguishing_structure)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
@@ -139,7 +139,7 @@ theorem the_return_identifies_the_presentations (s : ℂ) :
 /-- **F — the ambient is the arrow's inhabited sink, and it bears no distinction.** -/
 theorem the_ambient_is_inhabited_and_undifferentiated :
     Nonempty Sink.{0} ∧ Subsingleton Sink.{0} ∧ ¬ Nonempty (DistinguishingStructure Sink.{0}) :=
-  ⟨⟨PUnit.unit⟩, inferInstance,
+  ⟨⟨sinkPoint⟩, sink_subsingleton,
    RET.Philosophy.Q3SelfRelation.Q3_no_DistinguishingStructure_under_undetermined⟩
 
 /-- **The return at `s` returns into the ambient**: with the return leg into the arrow's sink as its

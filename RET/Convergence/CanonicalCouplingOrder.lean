@@ -120,7 +120,7 @@ open RET.Neuro.DualScopeIsTheRegisterExchange
 open RET.Foundations.GroundedRoutes.CA0Geom.MultiGraph (EdgeLabel Vertex)
 open RET.Neuro.IndividuationTypesAreSeven (viewsOf empty_type_is_realised)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary (forward_leg_is_automatic return_leg_is_automatic Leg)
-open RET.Philosophy.PriorityFromInitiality (Source Sink Prior source_prior_of_inhabited)
+open RET.Philosophy.PriorityFromInitiality (Source Sink Prior source_prior_of_inhabited sinkPoint)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped
   (DistinguishingStructure no_DistinguishingStructure_of_empty)
 open RET.Convergence.GranularAmbientViewAsPointing
@@ -254,7 +254,7 @@ theorem the_return_leg_is_automatic (β : Type) : Nonempty (β → Sink.{0}) :=
 /-- **F — `Prior Source Sink`**: a map one way and none back, since the inhabited sink has no map into
 the empty source. -/
 theorem the_arrow_points_from_source_to_sink : Prior Source.{0} Sink.{0} :=
-  source_prior_of_inhabited PUnit.unit
+  source_prior_of_inhabited sinkPoint
 
 /-- **Definition — the proposition shared by the six edges into `integration`**: the one leg departing
 from where the forward leg arrives is the return leg; no leg departs from where the return leg arrives;

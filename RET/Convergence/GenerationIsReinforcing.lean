@@ -44,12 +44,12 @@ def GenerativePointing (Fix : Type) : Type := Sink.{0} → Fix
 /-- **F — a generative pointing exists exactly when the locus is inhabited.** -/
 theorem generation_iff_reinforcing (Fix : Type) :
     Nonempty (GenerativePointing Fix) ↔ Reinforcing Fix :=
-  ⟨fun ⟨f⟩ => ⟨f PUnit.unit⟩, fun ⟨a⟩ => ⟨fun _ => a⟩⟩
+  ⟨fun ⟨f⟩ => ⟨f RET.Philosophy.PriorityFromInitiality.sinkPoint⟩, fun ⟨a⟩ => ⟨fun _ => a⟩⟩
 
 /-- **F — an empty locus admits no generative pointing.** -/
 theorem nonReinforcing_no_generation (Fix : Type) (h : IsEmpty Fix) :
     IsEmpty (GenerativePointing Fix) :=
-  ⟨fun f => h.false (f PUnit.unit)⟩
+  ⟨fun f => h.false (f RET.Philosophy.PriorityFromInitiality.sinkPoint)⟩
 
 /-- **F (assembled).** -/
 theorem generation_is_reinforcing :

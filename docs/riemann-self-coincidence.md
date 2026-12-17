@@ -192,7 +192,7 @@ inhabited carrier bearing no distinguishing structure — is exactly the undiffe
 
 ```
 Q1ImpossibilityOfAbsencePositive.privation_iff_empty
-Q1ImpossibilityOfAbsencePositive.the_two_conceptions_are_the_arrows_two_ends
+PriorityFromInitiality.the_two_conceptions_are_the_arrows_two_ends
 ```
 
 **A passage through Nothing returns only Nothing's own.** Return into Nothing's positive carrier, then
@@ -293,7 +293,7 @@ The argument is not a sketch; it is a sequence of machine-checked modules (`lean
 | FE = swap | `zeta_FE_is_self_relation_reflection` | `Λ(1−s)=Λ(s)` is the source↔sink reflection |
 | No other ⟹ line | `ResonanceNoOtherFromUndifferentiation.undifferentiated_forces_weld` | undifferentiated source/sink ⟹ `Re = ½` |
 | **Weld theorem** | `WeldTheorem.selfRelates_on_weld` | **every fixed point of `gccCollapse` has `Re = ½`** (no ζ) |
-| Positive Q1 | `Q1ImpossibilityOfAbsencePositive.the_two_conceptions_are_the_arrows_two_ends` | privative Nothing is the empty source; positive Nothing is the undifferentiated sink |
+| Positive Q1 | `PriorityFromInitiality.the_two_conceptions_are_the_arrows_two_ends` | privative Nothing is the empty source; positive Nothing is the undifferentiated sink |
 | Passage | `PassageThroughNothing.a_passage_exists_iff_positive_nothing` | what passes through Nothing and returns as itself is Nothing's own |
 | Ends cleared | `TheEndsClearedWeldKernel.the_ends_cleared_kernel_reads_the_entire_total` | the weld kernel, ends removed, reads `(¼+t²)Λ` |
 | Heat family | `TheHeatFamilyOfTheTotal.the_heat_family_of_the_total` | entire for every `t`; `H₀` is the total; its zeros are the nodes |

@@ -54,7 +54,7 @@ open RET.Convergence.TheClosingFigureAndItsMirrorAreTheDoublingsHalves (Sub)
 open RET.Convergence.TheEdgeCyclesCloseOrEndOnTheBoundary (MeshGluing)
 open RET.Convergence.TheStarsCornersLessItsCrossingsPlusItsPassagesIsAtMostTwo
   (StarFlag Interior sigma passS)
-open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique)
+open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique sink_subsingleton)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
 
 variable {M : Type} [Fintype M] [DecidableEq M] {G : MeshGluing M} {v : M × Sub}
@@ -149,7 +149,7 @@ noncomputable def ambientSink (hI : Interior G v) (h : ReturnsIntoTheAmbient hI)
   recovers := h.choose_spec
 
 /-- **F — the ambient is a subsingleton.** -/
-theorem the_ambient_is_a_subsingleton : Subsingleton Sink.{0} := ⟨fun _ _ => rfl⟩
+theorem the_ambient_is_a_subsingleton : Subsingleton Sink.{0} := sink_subsingleton
 
 /-- **F — the ambient bears no distinguishing structure.** -/
 theorem the_ambient_bears_no_distinguishing_structure :

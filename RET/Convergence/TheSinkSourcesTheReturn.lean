@@ -8,7 +8,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## §1 — GPN-strong at the inhabited sink
 
-Nothing is `Source → Sink`, and its sink `Sink = PUnit` is inhabited and bears no distinguishing
+Nothing is `Source → Sink`, and its sink `Sink = (Source → Source)` is inhabited and bears no distinguishing
 structure (`Q3SelfRelation.Q3_no_DistinguishingStructure_under_undetermined`). An arena generated into
 the sink (`GPNStrongPropagation.GeneratedFrom Sink X`) traces every underived distinction to one on the
 sink, so every distinction on it is derived (`bruteFree_from_the_sink`). The base is the sink itself, an
@@ -54,7 +54,7 @@ set_option linter.unusedVariables false
 namespace RET.Convergence.TheSinkSourcesTheReturn
 
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
-open RET.Philosophy.PriorityFromInitiality (Sink)
+open RET.Philosophy.PriorityFromInitiality (Sink sinkPoint sink_subsingleton)
 open RET.Convergence.GPNStrongPropagation (BruteFree GeneratedFrom)
 open RET.Convergence.TheSpectralPoleReadingIsUnique (spectralPoleReading)
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
@@ -72,7 +72,7 @@ open RET.Convergence.TheReturnIsTheWholesReading
 /-- **F — Nothing's sink is inhabited and bears no distinguishing structure.** -/
 theorem the_sink_is_inhabited_and_bears_no_distinction :
     Nonempty Sink.{0} ∧ ¬ Nonempty (DistinguishingStructure Sink.{0}) :=
-  ⟨⟨PUnit.unit⟩, RET.Philosophy.Q3SelfRelation.Q3_no_DistinguishingStructure_under_undetermined⟩
+  ⟨⟨sinkPoint⟩, @RET.Philosophy.Q3SelfRelation.Q3_no_DistinguishingStructure_under_undetermined _ sink_subsingleton⟩
 
 /-- **F — GPN-STRONG FROM THE INHABITED SINK.** On an arena generated into Nothing's sink, every
 distinction is derived: an underived one would trace to a distinction on the sink, which bears none. -/

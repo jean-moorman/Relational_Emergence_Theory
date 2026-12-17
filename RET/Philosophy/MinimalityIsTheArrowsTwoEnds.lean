@@ -48,7 +48,8 @@ import RET.Philosophy.TheTwoLegsAreTheMinimalBinary
 
 namespace RET.Philosophy.MinimalityIsTheArrowsTwoEnds
 
-open RET.Philosophy.PriorityFromInitiality (Source Sink Nothing nothing_subsingleton nothing_nonempty)
+open RET.Philosophy.PriorityFromInitiality
+  (Source Sink Nothing nothing_subsingleton nothing_nonempty source_isEmpty sinkPoint sink_subsingleton)
 open RET.Philosophy.Move5MinimalBinary (move5_lower_bound)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary (Leg leg_card leg_carrier_card_ge_two)
 open RET.Philosophy.Move5MinimalGroup (two_element_group_iso_zmod_two)
@@ -71,7 +72,7 @@ theorem the_arrow_is_unique : Nonempty Nothing.{u} ∧ Subsingleton Nothing.{u} 
 empty and the other inhabited. -/
 theorem the_ends_are_distinct : ¬ Nonempty (Source.{u} ≃ Sink.{u}) := by
   rintro ⟨e⟩
-  exact (e.symm PUnit.unit).elim
+  exact (source_isEmpty.false (e.symm sinkPoint)).elim
 
 /-! ## §2 — the trivial degrees ARE the ends -/
 
@@ -90,8 +91,8 @@ theorem trivial_degree_iff_is_an_end (α : Type u) [Fintype α] :
     rcases isEmpty_or_nonempty α with h | h
     · exact Or.inl ⟨Equiv.equivPEmpty α⟩
     · obtain ⟨x⟩ := h
-      exact Or.inr ⟨⟨fun _ => PUnit.unit, fun _ => x, fun a => hsub.elim x a,
-        fun u => Subsingleton.elim _ _⟩⟩
+      exact Or.inr ⟨⟨fun _ => sinkPoint, fun _ => x, fun a => hsub.elim x a,
+        fun u => @Subsingleton.elim _ sink_subsingleton _ _⟩⟩
   · rintro (h | h)
     · obtain ⟨e⟩ := h
       exact ⟨fun a _ => (e a).elim⟩

@@ -71,7 +71,7 @@ open RET.Foundations.GroundedRoutes.Correspondences.OctonionGeneratedAssociator 
 open RET.Foundations.GroundedRoutes.Correspondences.UniversalScaleAddressOneParameter
   (scaleAddress scaleAddress_pos)
 open RET.Foundations.GroundedRoutes.Correspondences.BridgeCompositionIsProduct (pitch pitch_pos)
-open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique)
+open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique sinkPoint)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary (Leg)
 open RET.Convergence.TheLegsForceTheDoubling (legSwap)
 open RET.Convergence.TheTrinaryIsTheMinimalBinaryAtTheTwoEnds
@@ -199,7 +199,7 @@ theorem spanCentre_is_equivariant : EquivariantReading spanCentre := by
 radial part factors through the sink at the point reading the ambient cell, and its isometric part is
 the return loop's own step. -/
 def IsReturnIntoTheAmbient (Φ : Cell → ℝ) (f : ClosedStage → ClosedStage) : Prop :=
-  (∃ p : Sink.{0} → ℝ, p PUnit.unit = Φ ambientCell ∧ ∀ z, (f z).1 = p (terminalMap ℝ z.1)) ∧
+  (∃ p : Sink.{0} → ℝ, p sinkPoint = Φ ambientCell ∧ ∀ z, (f z).1 = p (terminalMap ℝ z.1)) ∧
   (∀ z, (f z).2 = z.2 + ((legShift .back : ℝ) : IsometricRegister))
 
 /-- **F — A MAP WHOSE RADIAL PART FACTORS THROUGH THE SINK IS INVARIANT UNDER ANY PRECOMPOSITION ON
@@ -219,7 +219,7 @@ theorem the_return_into_the_ambient_is_the_projection {Φ : Cell → ℝ} (hΦ :
   funext z
   ext
   · rw [hrad z]
-    show p PUnit.unit = 0
+    show p sinkPoint = 0
     rw [hp]
     exact (equivariant_reading_fixes_the_closures hΦ).1
   · rw [hiso z, each_leg_is_invisible]

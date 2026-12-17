@@ -49,14 +49,15 @@ Without the bridge's law, any inhabited carrier has a return into Nothing and a 
 -/
 
 import RET.Philosophy.Q1ImpossibilityOfAbsencePositive
+import RET.Philosophy.PriorityFromInitiality
 
 namespace RET.Philosophy.PassageThroughNothing
 
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
 open RET.Philosophy.Q1ImpossibilityOfAbsencePositive
-  (PositiveNothing positive_nothing_is_undifferentiated positive_nothing_is_the_sink positiveNothing_iff
-   sink_is_positive_nothing)
-open RET.Philosophy.PriorityFromInitiality (Sink)
+  (PositiveNothing positive_nothing_is_undifferentiated positiveNothing_iff)
+open RET.Philosophy.PriorityFromInitiality
+  (Sink sinkPoint sink_subsingleton positive_nothing_is_the_sink sink_is_positive_nothing)
 
 universe u
 
@@ -160,7 +161,7 @@ theorem the_sink_passes_through_nothing : Nonempty (Passage Sink.{u}) :=
 sink, and a forward leg out of it. -/
 theorem without_the_bridge_any_carrier_has_legs {X : Type u} (x : X) :
     Nonempty (X → Sink.{u}) ∧ Nonempty (Sink.{u} → X) :=
-  ⟨⟨fun _ => PUnit.unit⟩, ⟨fun _ => x⟩⟩
+  ⟨⟨fun _ => sinkPoint⟩, ⟨fun _ => x⟩⟩
 
 /-- **F — `Bool` has both legs, and no pair of them satisfies the bridge's law.** -/
 theorem bool_has_legs_but_no_bridge :
@@ -169,7 +170,7 @@ theorem bool_has_legs_but_no_bridge :
   refine ⟨without_the_bridge_any_carrier_has_legs true, fun ret fwd h => ?_⟩
   have h1 := h true
   have h2 := h false
-  rw [Subsingleton.elim (ret false) (ret true)] at h2
+  rw [@Subsingleton.elim _ sink_subsingleton (ret false) (ret true)] at h2
   exact Bool.noConfusion (h1.symm.trans h2)
 
 /-- **F — and `Bool` admits no passage.** -/

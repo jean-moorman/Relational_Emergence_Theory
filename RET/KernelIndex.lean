@@ -110,7 +110,8 @@ theorem somethingFromStabilizedSelfRelation :
   ⟨RET.Philosophy.PriorityFromInitiality.nothing_self_relation_is_identity,
    RET.Philosophy.PriorityFromInitiality.nothing_bears_no_distinguishing_structure,
    ⟨RET.Philosophy.MinimalityIsTheArrowsTwoEnds.the_ends_are_distinct,
-    by show IsEmpty PEmpty; infer_instance, ⟨PUnit.unit⟩, rfl⟩,
+    RET.Philosophy.PriorityFromInitiality.source_isEmpty,
+    RET.Philosophy.PriorityFromInitiality.sink_nonempty, rfl⟩,
    ⟨RET.Philosophy.TheMinimalGroupLawIsTheReturn.perm_card,
     RET.Philosophy.TheMinimalGroupLawIsTheReturn.swapPerm_ne_one,
     fun g => RET.Philosophy.TheMinimalGroupLawIsTheReturn.eq_one_or_eq_the_other

@@ -38,8 +38,8 @@ namespace RET.Philosophy.Move4LocalizationPositive
 
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
 open RET.Philosophy.Move4Localization (InformativeLocalization)
-open RET.Philosophy.Q1ImpossibilityOfAbsencePositive
-  (PositiveNothing source_is_privative sink_is_positive_nothing)
+open RET.Philosophy.Q1ImpossibilityOfAbsencePositive (PositiveNothing)
+open RET.Philosophy.PriorityFromInitiality (source_is_privative sink_is_positive_nothing)
 open RET.Philosophy.PassageThroughNothing (Passage the_passed_carrier_is_positive_nothing)
 open RET.Philosophy.PriorityFromInitiality
   (Source Sink theArrow initialMap terminalMap initialMap_unique terminalMap_unique)

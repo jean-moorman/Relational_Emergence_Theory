@@ -214,7 +214,8 @@ The typed encoding's faithfulness to the propositional Q1 rests on:
    arrow's source — and not Nothing. The positive conception, an
    inhabited carrier bearing no distinguishing structure, is exactly the
    undifferentiated terminal sink
-   (`Q1ImpossibilityOfAbsencePositive.the_two_conceptions_are_the_arrows_two_ends`).
+   (`PriorityFromInitiality.the_two_conceptions_are_the_arrows_two_ends`; the ends themselves are
+   Q1's refutation made an object, `TheRefutationIsTheArrow`).
 
 4. **GPN-strong as no-distinguishing-structure.** The typed form says no
    discriminating predicate can split a non-existent set of inhabitants —

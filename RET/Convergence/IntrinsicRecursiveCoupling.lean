@@ -78,8 +78,8 @@ open RET.Philosophy.PriorityFromInitiality
    nothing_self_relation_is_identity source_prior_to_nothing passage_is_the_arrow nothing_nonempty
    nothing_subsingleton nothing_bears_no_distinguishing_structure)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
-open RET.Philosophy.Q1ImpossibilityOfAbsencePositive
-  (PositiveNothing positiveNothing_iff positive_nothing_is_the_sink)
+open RET.Philosophy.Q1ImpossibilityOfAbsencePositive (PositiveNothing positiveNothing_iff)
+open RET.Philosophy.PriorityFromInitiality (positive_nothing_is_the_sink)
 open RET.Philosophy.PassageThroughNothing (Passage a_passage_exists_iff_positive_nothing)
 open RET.Philosophy.IteratedSelfRelation (IterEndo IterEndo_self_relation_canonical)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary

@@ -115,7 +115,7 @@ theorem the_locus_is_realized_by_generation (α : Type) (b : ℂ) :
     ∃ x : RealizedLocus, x.1 = coverQ b (RET.Convergence.GPNStrongFullCouplingLaws.GenF.mk
       (canonicalCascade : Gen α)) := by
   obtain ⟨π, hπ⟩ := the_pointing_is_inhabited_by_the_canonical_cascade α b
-  exact ⟨⟨π, hπ⟩, ⟨π PUnit.unit, hπ PUnit.unit⟩⟩
+  exact ⟨⟨π, hπ⟩, ⟨π RET.Philosophy.PriorityFromInitiality.sinkPoint, hπ RET.Philosophy.PriorityFromInitiality.sinkPoint⟩⟩
 
 /-! ## §4 — the positional criterion, beside the realized locus -/
 
@@ -132,7 +132,7 @@ theorem the_positional_form_of_pointing :
     (∀ c : Coupling,
       RET.Convergence.OnlyTheCascadeGenerates.DepositsOutside c ↔ c = Coupling.integration) ∧
     (∀ {α : Type} (b : ℂ) {q : GenF α}, GeneratedTerm q → gccCollapse (coverQ b q) = coverQ b q) :=
-  ⟨the_positional_criterion, fun b _ h => (generation_supplies_the_pointing b h PUnit.unit).2⟩
+  ⟨the_positional_criterion, fun b _ h => (generation_supplies_the_pointing b h RET.Philosophy.PriorityFromInitiality.sinkPoint).2⟩
 
 /-! ## §5 — what the pointing encodes, and what carries the rest -/
 

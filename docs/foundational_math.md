@@ -1,7 +1,7 @@
 0 → 1: Nothing is an arrow, not an empty set.
 - Saying Nothing lacks things already gives it a property, so it can only be characterized positively, as undifferentiated relation.
 - Undifferentiated relation has exactly one way to relate to itself: the identity.
-- Read that way, Nothing is the unique arrow from the empty type to the one-point type, PEmpty → PUnit.
+- Read that way, Nothing is the unique arrow from the empty type to that type relating to itself, Empty → (Empty → Empty). The second end is the endomorphism type of the empty type, which has exactly one element, so the empty type is the only primitive.
 - 0 and 1 are that arrow's two ends. 0 is the source, which satisfies the privative conception. 1 is the sink, and every positive conception of Nothing is equivalent to it.
 - So 1 is not built out of 0. Both are the ends of the one relation that Nothing is.
 
@@ -56,17 +56,21 @@ Paths are under lean/RET/.
 - Undifferentiated relation:
   - undifferentiated means subsingleton: Philosophy/Q2Undifferentiated.Q2_no_DS_implies_Undifferentiated
   - its one self-relation is the identity: Philosophy/Q3SelfRelation.Q3_self_relation_is_identity
-- Nothing is the arrow PEmpty → PUnit: Philosophy/PriorityFromInitiality
+- Q1's refutation is the arrow: Philosophy/TheRefutationIsTheArrow
+  - Refutation, Refutation.ofPrivative, Refutation.canonical
+  - endo_of_privative_is_positive, endo_of_privative_is_terminal
+  - Code.generated_dichotomy, Code.inhabited_iff_val, Code.self_is_least_inhabited
+  - carries_the_legs_iff
+  - capstone the_refutation_is_the_arrow
+- Nothing is the arrow Source → Sink, with Sink = Source → Source: Philosophy/PriorityFromInitiality
   - Nothing
   - nothing_unique (an instance: Unique Nothing)
   - source_prior_of_inhabited
   - capstone priority_from_initiality
-- 0 and 1 are the two ends. In Philosophy/Q1ImpossibilityOfAbsencePositive:
-  - privation_iff_empty
-  - source_is_privative
-  - positiveNothing_iff
-  - positive_nothing_is_the_sink
-  - capstone the_two_conceptions_are_the_arrows_two_ends
+- 0 and 1 are the two ends.
+  - in Philosophy/Q1ImpossibilityOfAbsencePositive: privation_iff_empty, positiveNothing_iff
+  - in Philosophy/PriorityFromInitiality: source_is_privative, positive_nothing_is_the_sink,
+    capstone the_two_conceptions_are_the_arrows_two_ends
 
   In Philosophy/MinimalityIsTheArrowsTwoEnds: source_degree (= 0) and sink_degree (= 1).
 

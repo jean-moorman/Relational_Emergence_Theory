@@ -49,7 +49,7 @@ set_option linter.unusedSectionVars false
 
 namespace RET.Convergence.TheMeshHasOneOutside
 
-open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique)
+open RET.Philosophy.PriorityFromInitiality (Sink terminalMap terminalMap_unique sinkPoint sink_subsingleton)
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped (DistinguishingStructure)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary (Leg)
 open RET.Convergence.TheLegsForceTheDoubling (legSwap)
@@ -74,8 +74,8 @@ theorem subsingleton_iff_no_distinguishing (O : Type) :
 theorem the_outside_is_the_sink (O : Type) (hO : ¬ Nonempty (DistinguishingStructure O)) (o : O) :
     Nonempty (O ≃ Sink.{0}) ∧ Subsingleton (O ≃ Sink.{0}) := by
   haveI : Subsingleton O := (subsingleton_iff_no_distinguishing O).mpr hO
-  exact ⟨⟨⟨fun _ => PUnit.unit, fun _ => o, fun x => Subsingleton.elim _ _,
-      fun u => Subsingleton.elim _ _⟩⟩,
+  exact ⟨⟨⟨fun _ => sinkPoint, fun _ => o, fun x => Subsingleton.elim _ _,
+      fun u => @Subsingleton.elim _ sink_subsingleton _ _⟩⟩,
     ⟨fun e f => Equiv.ext fun x => Subsingleton.elim _ _⟩⟩
 
 /-- **F — the sink bears no distinguishing structure.** -/
@@ -122,7 +122,7 @@ theorem the_outside_takes_no_step (o : Sink.{0}) (b : Completed M) : ¬ CStep g 
 
 /-- **F — a face steps into the sink exactly when it is a boundary face.** -/
 theorem steps_out_iff_boundary (y : M × Face) :
-    glueOut g y = .inr PUnit.unit ↔ g.glue y = y := by
+    glueOut g y = .inr sinkPoint ↔ g.glue y = y := by
   by_cases hb : g.glue y = y
   · rw [glueOut, if_pos hb]
     exact ⟨fun _ => hb, fun _ => rfl⟩
@@ -142,9 +142,9 @@ theorem all_step_out_to_one_point (x y : M × Face) (hx : g.glue x = x) (hy : g.
 /-- **F — so any two boundary faces are joined through the outside.** -/
 theorem joined_through_the_outside (x y : M × Face) (hx : g.glue x = x) (hy : g.glue y = y) :
     Relation.EqvGen (CStep g) (.inl x) (.inl y) := by
-  have h1 : CStep g (.inl x) (.inr PUnit.unit) :=
+  have h1 : CStep g (.inl x) (.inr sinkPoint) :=
     ⟨x, rfl, Or.inr ((steps_out_iff_boundary g x).mpr hx).symm⟩
-  have h2 : CStep g (.inl y) (.inr PUnit.unit) :=
+  have h2 : CStep g (.inl y) (.inr sinkPoint) :=
     ⟨y, rfl, Or.inr ((steps_out_iff_boundary g y).mpr hy).symm⟩
   exact Relation.EqvGen.trans _ _ _ (Relation.EqvGen.rel _ _ h1)
     (Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ h2))
@@ -157,9 +157,9 @@ theorem the_mesh_is_unchanged (y : M × Face) (hy : g.glue y ≠ y) : glueOut g 
 
 /-- **F — EVERY CHORD MEETS THE OUTSIDE TWICE OR NEVER.** -/
 theorem each_chord_meets_the_outside_twice_or_never (x : M × Face) :
-    ((chord g x).filter fun y => glueOut g y = .inr PUnit.unit).card = 0 ∨
-    ((chord g x).filter fun y => glueOut g y = .inr PUnit.unit).card = 2 := by
-  have h : ((chord g x).filter fun y => glueOut g y = .inr PUnit.unit) =
+    ((chord g x).filter fun y => glueOut g y = .inr sinkPoint).card = 0 ∨
+    ((chord g x).filter fun y => glueOut g y = .inr sinkPoint).card = 2 := by
+  have h : ((chord g x).filter fun y => glueOut g y = .inr sinkPoint) =
       (chord g x).filter fun y => g.glue y = y :=
     Finset.filter_congr fun y _ => steps_out_iff_boundary g y
   rw [h]
@@ -244,12 +244,12 @@ theorem the_mesh_has_one_outside :
     (∀ (N : Type) [Fintype N] [DecidableEq N] (h : Gluing N) (y : N × Face),
       ¬ CStep h (.inl y) (.inl y)) ∧
     (∀ (N : Type) [Fintype N] [DecidableEq N] (h : Gluing N) (y : N × Face),
-      glueOut h y = .inr PUnit.unit ↔ h.glue y = y) ∧
+      glueOut h y = .inr sinkPoint ↔ h.glue y = y) ∧
     (∀ (N : Type) [Fintype N] [DecidableEq N] (h : Gluing N) (x y : N × Face),
       h.glue x = x → h.glue y = y → Relation.EqvGen (CStep h) (.inl x) (.inl y)) ∧
     (∀ (N : Type) [Fintype N] [DecidableEq N] (h : Gluing N) (x : N × Face),
-      ((chord h x).filter fun y => glueOut h y = .inr PUnit.unit).card = 0 ∨
-      ((chord h x).filter fun y => glueOut h y = .inr PUnit.unit).card = 2) ∧
+      ((chord h x).filter fun y => glueOut h y = .inr sinkPoint).card = 0 ∨
+      ((chord h x).filter fun y => glueOut h y = .inr sinkPoint).card = 2) ∧
     (∀ (N : Type) [Fintype N] [DecidableEq N] (h : Gluing N),
       Fintype.card (Bd h) = 2 * parts (SameChord h)) :=
   ⟨the_outside_is_the_sink, the_return_leg_is_the_only_way_in,

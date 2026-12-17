@@ -47,7 +47,8 @@ own `decide`s with reasons*.
 | `Q3SelfRelation` | the undifferentiated has exactly one way to relate to itself, and it is the identity |
 | `Move4Localization` | "where is it" is a distinction, so Nothing has no location in any modality — and its foundational note: **priority is a map, not exclusion**, so timelessness strips no dynamics; what it forbids is reading a depth as a duration |
 | `Move5MinimalBinary` | the smallest non-trivial thing is a two-element swap |
-| `PriorityFromInitiality` | **Nothing is the arrow `Source → Sink`** (`PEmpty → PUnit`): inhabited, unique, its one self-relation the identity; "prior to" is *a map one way and none back*, a strict order |
+| **`TheRefutationIsTheArrow`** | **Q1's refutation, made an object, is the arrow**: the refuted privative conception is the empty type, the surviving one is that type relating to itself (`S → S`, the terminal object), both forced up to equivalence; built from the empty type by relating alone, every type is one of the two conceptions (decided by implication); a pair of ends carries the two legs exactly when it is Q1's pair |
+| `PriorityFromInitiality` | **Nothing is the arrow `Source → Sink`**, its ends the canonical refutation's (`Source` empty, `Sink = Source → Source`): inhabited, unique, its one self-relation the identity; "prior to" is *a map one way and none back*, a strict order |
 | **`TheTwoLegsAreTheMinimalBinary`** | the **forward leg** (out of the source) and the **return leg** (into the sink) exist and are unique at **every** carrier, and compose to Nothing's arrow; of the arrow's four (end, direction) pairs exactly two are automatic, and they are the two legs |
 | `MinimalityIsTheArrowsTwoEnds` | the degrees Move 5 excludes are exactly the **two ends of the arrow**, so the cardinality is computed — the sink's degree plus the least step — never supplied |
 | `Move5MinimalGroup` | the group structure at two is unique, by a table whose fourth cell is the return closing — no classification of prime-order groups on the path |
@@ -71,13 +72,18 @@ distinguishing structure (`the_binary_is_not_borne_by_nothing`). The binary is t
 **The return does not fail to exist anywhere.** It is automatic at every carrier; it comes *after* the
 advance because the arrow points source → sink (`Prior Source Sink`), not because it can be absent.
 
-### Two roots, not one
+### One root: the arrow's ends are Q1's
 
 `PriorityFromInitiality` proves both readings of Part I's sentence and insists they differ: the
-*internal* reading (Nothing bears no distinguishing structure) is downstream of Predication; the
-*order* reading (Nothing's source is prior to every carrier bearing such structure) is downstream of
-the arrow's **ends** — initial source and terminal sink, Part IV framework content. The legs, and so
-Move 5's binary, sit on the second root. "One philosophical primitive" holds of the internal reading.
+*internal* reading (Nothing bears no distinguishing structure) and the *order* reading (Nothing's
+source is prior to every carrier bearing such structure). Both now sit downstream of Q1. The arrow's
+ends are not posited: they are the two ends of Q1's refutation (`TheRefutationIsTheArrow`). The source
+is the refuted privative conception, empty by the typed `Q1`; the sink is the source relating to
+itself, `Source → Source`, which has exactly one element; so the only primitive is the empty type.
+The source's initiality and the sink's terminality are proved from those two facts, and so are the
+legs: a pair of ends carries them exactly when it is Q1's pair (`carries_the_legs_iff`). Move 5's
+binary is the refuted conception and the surviving one. `Move5MinimalBinary` itself is still the
+plain counting fact, with no premise about Nothing; the derived Move 5 is `NothingForcesZTwo`.
 
 ### The capstone supplies no cardinality
 
