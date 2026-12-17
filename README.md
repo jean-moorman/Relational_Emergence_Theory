@@ -9,6 +9,9 @@ is derived from Nothing's self-relation.
 This repository holds the Lean 4 formalization of that derivation, the canonical framework documents,
 and the whitepapers.
 
+Physics [breakdown](https://claude.ai/artifact/RKaykpNzEWGZp2BCtbyEms) and [preprint](https://doi.org/10.5281/zenodo.25142234)
+Math [preprint](https://doi.org/10.5281/zenodo.25142551)
+
 ## Layout
 
 | path | contents |
