@@ -6,7 +6,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## ⚠ Native-framing correction (2026-06-13, maintainer) — THE most-flagged artifact
 
-RH and YM are CLOSED natively (`RETRiemannClosureNative.RET_riemann_closure`;
+RH and YM are CLOSED natively (`WeldTheorem.selfRelates_on_weld`;
 `YangMillsMassGapNative.mass_gap_positive`). This module's framing of "the single genuine residual =
 `NonlinearOutpacesDiffusion` — does `(u·∇)u` cross the Onsager threshold" is THE classical-framing
 artifact the maintainer flagged: it **imports the PDE competition as the measure** of RET's success.
@@ -17,7 +17,7 @@ That is exactly the move RET refuses. The native picture:
     (the classical NS PDE), Principle XVI — a property of the shadow, NOT a gap in RET's content. RET
     does not chase whether `(u·∇)u` crosses the Onsager threshold; that is the PDE's question.
   * The genuine RET-side frontier is stated in RET's own vocabulary: grounding the **universality** of
-    the fluid cell's self-relational nature (the Q2/Q3 analogue of `RETRiemannClosureNative`), so that
+    the fluid cell's self-relational nature (the Q2/Q3 analogue of `WeldTheorem`), so that
     the no-external-referent antecedent holds universally for the η→ν fluid content as it does for RH.
     NS regularity is then forced by the same move as RH (on-weld) and YM (systole>0) — never by a
     PDE-competition estimate.

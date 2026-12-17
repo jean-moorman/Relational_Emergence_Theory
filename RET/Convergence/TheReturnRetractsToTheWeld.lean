@@ -94,7 +94,7 @@ import RET.Convergence.TheDeckIsTheDegreeSpectrum
 import RET.Convergence.ReturnFaceIsTheSymmetrization
 import RET.Convergence.OnlyTheCascadeGenerates
 import RET.Convergence.SigmaTLegsOnTheWeldLine
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic
 
@@ -114,7 +114,7 @@ open RET.Convergence.GranularAmbientViewAsPointing (radialDisp transmit)
 open RET.Convergence.ReturnFaceIsTheSymmetrization
   (IsReturnFace Weld returnFace_maps_into_weld returnFace_fixes_the_weld
    gccCollapse_is_the_returnFace cycle_welds_are_empty)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 open RET.Convergence.SpectralGPNStrongInstantiation (NoExternalReferent spectral_instantiation)
 
 universe u

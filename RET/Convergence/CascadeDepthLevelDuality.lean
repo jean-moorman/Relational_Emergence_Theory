@@ -17,7 +17,8 @@ Equating them forces the **depth↔level map**
 This map IS the Cardy bridge, which is `𝒟 = X_BS∘X_DB` — the same self-duality `s↦1−s` as the functional
 equation (`NFactorCardyEInvariant`). So the spectral depth (continuous scale) and the discrete level
 (integer/e-invariant content) are two faces of one self-relational object; the closure that fixes a finite
-scale is the discrete↔spectral coincidence (= the RH content: closure is necessary for coherence).
+scale is the discrete↔spectral coincidence (in RET's reading, the RH content: closure is necessary for
+coherence; RH itself is open).
 
 ## The rollout-dependence (the maintainer's "catch")
 

@@ -38,9 +38,9 @@ onto the self-dual locus.
 
 Collapsed content is on the line (`gccCollapse_fixed_iff_onLine`), and that generated content is
 collapsed is the native closure, shipped separately (`TheReturnRetractsToTheWeld`,
-`RETRiemannClosureNative`) rather than re-derived here. The classical ζ's zeros are the convergent
+`WeldTheorem`) rather than re-derived here. The classical ζ's zeros are the convergent
 shadow of that content (XVI), not the target: phrasing the question as "are the ζ-zeros collapsed"
-imports ζ as the measure, which is the circular move `RETRiemannClosureNative` identifies. No ζ-zero
+imports ζ as the measure, which is the circular move `WeldTheorem` identifies. No ζ-zero
 is used anywhere below, and no `s` is asserted to be fixed by `C`.
 -/
 
@@ -159,7 +159,7 @@ theorem gcc_spectral_collapse_capstone :
 3. **Scope.** Collapsed content sits on the line (`gccCollapse_fixed_iff_onLine`: `C s = s ⟺ Re s = ½`).
    That generated content is collapsed — the 7→1 return carrying generated content through the
    prior=posterior identification — is the native closure, shipped separately
-   (`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`), not re-derived here. ζ's zeros are the
+   (`TheReturnRetractsToTheWeld`, `WeldTheorem`), not re-derived here. ζ's zeros are the
    convergent shadow of that content (XVI), never the target. No `s` is asserted to be fixed by `C`.
 
 4. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.

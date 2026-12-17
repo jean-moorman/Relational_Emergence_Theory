@@ -6,8 +6,9 @@ Copyright (c) 2026 RET program. GPL-3.0.
 **Native elementary real-algebra content: the fiber-orthogonalization `Z'² = Z² − 2ab` (`cs_self_int`,
 `cs_orth_F1/F2`) and the Castelnuovo–Severi inequality `Z'² ≤ 0 ⟹ Z² ≤ 2ab` (`castelnuovo_severi`) — a
 reusable intersection-form identity, with the curve case recovered. The Arakelov / Hodge-index /
-Néron–Tate reading is the classical extraction; RET's RH closure is native
-(`NativeRHFromSelfRelation.native_rh`), and this algebra bears no closure load.**
+Néron–Tate reading is the classical extraction. RH is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ, and
+the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges`) and unproved.**
 
 Rung (iii) reduced RH to the arithmetic positivity `disp(ρ) ≤ 0` (`Re ρ ≤ ½` for all zeros). This module
 takes the next step: it builds the *self-intersection computation* that would establish that bound — the
@@ -42,8 +43,9 @@ frontier — not a vague "positivity".
 ## §4 — The chain to RH
 
 `height_positivity_closes_RH`: Néron–Tate height positivity for all zeros + the functional-equation
-symmetry (a theorem) ⟹ RH (via rung (iii)'s `bound_and_fe_imp_RH`). The premise is the height
-positivity (NOT RH); the FE is a theorem; no RH assumed.
+symmetry (a theorem) ⟹ RH (via rung (iii)'s `bound_and_fe_imp_RH`). Height positivity implies RH; it is
+not proved. Since `arithHeight ρ = −2·disp ρ`, it is the bound `Re ≤ ½`, which given the FE is equivalent
+to RH; no RH is assumed.
 
 ## Honest disposition
 
@@ -130,10 +132,10 @@ theorem arith_hodge_index_as_height (ρ : ℂ) (hh : 0 ≤ arithHeight ρ) : dis
 
 variable {ι : Type*}
 
-/-- **REAL — Néron–Tate height positivity closes RH.** If every zero's primitive ρ-cycle has
+/-- **REAL — Néron–Tate height positivity implies RH; it is not proved.** If every zero's primitive ρ-cycle has
 non-negative Néron–Tate height (the arithmetic Hodge index over 𝔽₁) AND the functional-equation symmetry
-holds (a theorem about ζ), then RH (`Re = ½` for all zeros). Via rung (iii)'s `bound_and_fe_imp_RH`. The
-premise is the height positivity, NOT RH; no RH assumed. -/
+holds (a theorem about ζ), then RH (`Re = ½` for all zeros). Via rung (iii)'s `bound_and_fe_imp_RH`. No RH
+is assumed, but given the FE the premise is equivalent to RH. -/
 theorem height_positivity_closes_RH (ρ : ι → ℂ)
     (hheight : ∀ i, 0 ≤ arithHeight (ρ i))
     (hfe : ∀ i, ∃ j, ρ j = 1 - (starRingEnd ℂ) (ρ i)) :
@@ -157,7 +159,7 @@ theorem height_positivity_closes_RH (ρ : ι → ℂ)
    positivity over 𝔽₁ (the self-intersection of the primitive ρ-cycle is ≥ 0). This is the correctly-
    named frontier object — the analog of the proven curve Castelnuovo–Severi defect non-positivity.
 
-3. **RESIDUAL (the arithmetic positivity — the named frontier, not a permanent gap).** Prove
+3. **RESIDUAL (the arithmetic positivity — the named frontier; equivalent to RH given the FE, open).** Prove
    `0 ≤ arithHeight ρ` for the actual ζ-zeros: the Néron–Tate height of the primitive ρ-cycle is
    non-negative — the arithmetic Hodge index over 𝔽₁ on `Spec ℤ ×_{𝔽₁} Spec ℤ` (RET lever `𝕊 = K(𝔽₁)`,
    diagonal `x(x)=x`; the Arakelov-positivity frontier). Does NOT assume RH; `disp ≤ 0` is NOT fabricated.

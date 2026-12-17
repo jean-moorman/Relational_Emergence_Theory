@@ -41,11 +41,13 @@ composes as `3π/S`.
 REMAINDER (honest, NATIVE — Principle XXIV): the ABSOLUTE value of `S` (the σ-flowing
 entropy summed to the horizon, `S ~ 10¹²²`) is fixed by the one Move-4 calibration (measured
 Λ → cascade depth N) — it is the calibration input, not a derivation gap, so the probe
-honestly does NOT fabricate it. The DIMENSIONLESS structure (the precise factor) is reached
-by the RH native route (the self-relation's cascade dynamical zeta), NOT gated on any
-operator algebra: the "type-III₁ / IRC-termination von Neumann content" is the stripped MASK
-of the native Hopf level-3→2 return (`TraceScalingAsHopfReturn`), and RH's spectral
-identification — which an earlier draft cited here as "the same gap" — is closed. The probe
+honestly does NOT fabricate it. The DIMENSIONLESS structure (the precise factor `f(τ)`) is
+NOT derived here; it is open. It is not gated on any operator algebra (the "type-III₁ /
+IRC-termination von Neumann content" is the stripped MASK of the native Hopf level-3→2
+return, `TraceScalingAsHopfReturn`), but neither is it supplied by `selfRelates_on_weld` (the
+weld theorem fixes only `Re = ½`) or by `zeta_euler_is_cascade_over_channels`. RH's spectral
+identification, which an earlier draft cited here as "the same gap", is open: it is
+equivalent to RH (`RETContentBridges.convergence_iff_RH`) and unproved. The probe
 fires the σ-flowing extraction STRUCTURE; the absolute `Λ`/`N` is the calibration. NOT
 claimed: a numerical `Λ`.
 -/
@@ -128,10 +130,11 @@ theorem sigma_flowing_cluster_probe :
 3. **The remainder (honest, native — Principle XXIV).** The ABSOLUTE `S` (the σ-flowing
    entropy summed to the horizon, `S ~ 10¹²²`) is the one Move-4 calibration (measured Λ →
    cascade depth N) — the calibration input, not a derivation gap; the probe does not
-   fabricate it. The dimensionless structure is reached by the RH native route (the cascade
-   dynamical zeta / trace-scaling = Hopf return). No type-III₁ gate: that object is the
-   stripped operator-algebra mask, and RH's spectral identification — cited in an earlier
-   draft here as "the same gap" — is closed. The probe fires the σ-flowing extraction
+   fabricate it. The dimensionless factor `f(τ)` is not derived here and is open; the weld
+   theorem (`selfRelates_on_weld`, `Re = ½` only) and `zeta_euler_is_cascade_over_channels`
+   do not supply it. No type-III₁ gate: that object is the stripped operator-algebra mask.
+   RH's spectral identification, cited in an earlier draft here as "the same gap", is open
+   (equivalent to RH, `RETContentBridges.convergence_iff_RH`, and unproved). The probe fires the σ-flowing extraction
    structure and entropy pole; the absolute `Λ`/`N` is the calibration. NOT claimed: a
    numerical `Λ`.
 

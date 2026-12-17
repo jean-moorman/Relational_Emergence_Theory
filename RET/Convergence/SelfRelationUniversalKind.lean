@@ -37,7 +37,7 @@ universal engine + the shipped per-dimension `forward_meets_mirror` results.
 **No membership premise, location-blind.** No `completedRiemannZeta ρ = 0 → …` hypothesis, no bound on a
 zero; ζ never referenced. Every statement is an `iff` over arbitrary `s : ℂ` that inhabits nothing.
 That generated content reaches the line is the native closure, shipped separately
-(`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`); ζ is its convergent shadow (XVI). 0-sorry /
+(`TheReturnRetractsToTheWeld`, `WeldTheorem`); ζ is its convergent shadow (XVI). 0-sorry /
 0-new-axiom; NO `native_decide`.
 -/
 
@@ -145,7 +145,7 @@ theorem selfRelation_universal_selfCoupling_foundational (lam : ℝ) (hlam : lam
 3. **Honest scope — grounds the kinds.** No `completedRiemannZeta ρ = 0 → …` premise, no bound on a
    zero; ζ never referenced; location-blind. Every statement is an `iff` over arbitrary `s : ℂ` that
    inhabits nothing. That generated content reaches the line is the native closure, shipped separately
-   (`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`), not re-derived here.
+   (`TheReturnRetractsToTheWeld`, `WeldTheorem`), not re-derived here.
 
 4. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.
 -/

@@ -45,7 +45,7 @@ identity = `z↦zᵖ`), `frob_fixed_iff` (`x(x)=x` at p ↔ `(p−1)`-torsion = 
 multiplicative cover-tower), `frob_fixedCard` (faithful 𝔽ₚˣ count `= p−1`). RESIDUAL: the operator-grade
 archimedean/type-III₁ lift (the deep half of #1). Does NOT prove RH.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.RotationFlowEigenvalue

@@ -6,7 +6,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 **`Spec ℤ ×_{𝔽₁} Spec ℤ` natively, as a skeleton: over 𝔽₁ the base Frobenius collapses to the diagonal
 `x(x)=x`, and the curve Weil bound `|α|=√q` of rung (i) IS ζ's critical line `Re = ½` under `α = q^s`.**
 
-Rung (ii) toward closing RH-over-ℤ. The function-field rungs (`HodgeIndexWeilBound`, `HodgeIndexLattice`)
+Rung (ii) toward RH-over-ℤ. The function-field rungs (`HodgeIndexWeilBound`, `HodgeIndexLattice`)
 built the intersection lattice on `C × C` and showed Hodge index ⟺ Weil bound. RH-over-ℤ is the *same*
 picture on the arithmetic surface `Spec ℤ ×_{𝔽₁} Spec ℤ` — Connes–Consani's locus, with RET's
 `𝕊 = K(𝔽₁)` as the base. This module ships the two genuinely-provable structural pillars of that surface
@@ -27,16 +27,16 @@ picture on the arithmetic surface `Spec ℤ ×_{𝔽₁} Spec ℤ` — Connes–
     Weil circle `|α|² = q` (rung i's `eigenvalue_on_circle`) is EXACTLY the additive critical line
     `Re s = ½` (`circle_iff_critical_line`). Composing, `zeta_zero_on_critical_line`: a ζ-zero `ρ` whose
     `α = q^ρ` satisfies the FE+positivity self-duality `conj α = q/α` lies on `Re = ½`. So rung (i)'s
-    Weil bound, transported by the `𝔽₁` exponential bridge, gives ζ's RH — the curve and ζ statements
-    are one.
+    Weil circle, transported by the `𝔽₁` exponential bridge, is ζ's critical line — the curve and ζ
+    statements have one form. That ζ's zeros satisfy the self-duality is RH, and it is not proved here.
 
-## The closure target (not an eternal gap)
+## The proof target (open)
 
 The arithmetic surface's intersection form (infinite-rank: the ζ-zeros as "eigenvalues", genus `∞`) is
 the same `interForm` shape as rung (i); its **arithmetic Hodge index** — negative-definiteness on the
 primitive (diagonal–Frobenius) part — is RH (all zeros on `Re = ½`), exactly as
 `HodgeIndexLattice.primitive_negDef_iff_weil` pins it for curves. For curves this positivity is a
-theorem; for `ℤ` it is the genuine closure step (the arithmetic Hodge index over `𝔽₁`). This module
+theorem; for `ℤ` the arithmetic Hodge index over `𝔽₁` implies RH and is not proved. This module
 ships the base skeleton + the bridge; rung (iii) is the positivity.
 
 ## REAL vs RESIDUAL
@@ -127,8 +127,8 @@ theorem zeta_zero_on_critical_line (ρ : ℂ) (q : ℝ) (hq : 1 < q)
 /-- **REAL (assembled) — the 𝔽₁ arithmetic-surface skeleton.** (1) the 𝔽₁ base Frobenius is the diagonal
 `x(x)=x` (`frob 1 = id`); (2) the arithmetic critical line `Re = ½` is the self-dual axis
 `1 − conj s = s`; (3) the curve Weil circle `|α|² = q` IS ζ's critical line `Re = ½` under `α = q^s`. The
-skeleton of `Spec ℤ ×_{𝔽₁} Spec ℤ` with `𝕊 = K(𝔽₁)` as base and the diagonal as `x(x)=x`; the closure
-step is the arithmetic Hodge index (rung iii). -/
+skeleton of `Spec ℤ ×_{𝔽₁} Spec ℤ` with `𝕊 = K(𝔽₁)` as base and the diagonal as `x(x)=x`; the remaining
+step, unproved, is the arithmetic Hodge index (rung iii). -/
 theorem f1_arithmetic_surface_capstone (q : ℝ) (hq : 1 < q) :
     (frob 1 = AddMonoidHom.id PhaseCircle) ∧
     (∀ s : ℂ, (1 : ℂ) - (starRingEnd ℂ) s = s ↔ s.re = 1 / 2) ∧
@@ -143,12 +143,12 @@ theorem f1_arithmetic_surface_capstone (q : ℝ) (hq : 1 < q) :
    `normSq (q^s) = q ⟺ Re s = ½`, via `Complex.norm_cpow_eq_rpow_re_of_pos` + `rpow` injectivity for
    base `> 1`); `zeta_zero_on_critical_line` (rung (i)'s `eigenvalue_on_circle` ∘ the bridge ⟹ `Re = ½`).
 
-2. **What this establishes (closure-directed).** The `𝔽₁` arithmetic-surface skeleton: `Spec ℤ` is a
+2. **What this establishes (toward a proof).** The `𝔽₁` arithmetic-surface skeleton: `Spec ℤ` is a
    curve over `𝔽₁` (`𝕊 = K(𝔽₁)`) whose base Frobenius is the diagonal `x(x)=x`, and ζ's RH (`Re = ½`) is
    the *same* statement as rung (i)'s curve Weil bound (`|α| = √q`) under `α = q^s`. The arithmetic
    surface is not fabricated; the base + the bridge are genuine and proven.
 
-3. **RESIDUAL (the closure target — rung iii, not a permanent gap).** The arithmetic Hodge index over
+3. **RESIDUAL (the proof target — rung iii; equivalent to RH, open).** The arithmetic Hodge index over
    `𝔽₁` on `Spec ℤ ×_{𝔽₁} Spec ℤ`: the primitive (diagonal–Frobenius) part of the (infinite-rank)
    intersection form is negative-definite ⟺ all ζ-zeros on `Re = ½` (the analog of
    `HodgeIndexLattice.primitive_negDef_iff_weil`). Does NOT assume RH.

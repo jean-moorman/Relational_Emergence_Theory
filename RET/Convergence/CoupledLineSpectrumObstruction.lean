@@ -36,7 +36,7 @@ The zeros are therefore NOT genuine eigenmodes of the scaling flow on any single
 **absorption / resonance** spectrum — the point spectrum of the **compression** of the ax+b flow to the
 cokernel of the *full* prime cover (`P ∘ flow ∘ P` on the adelic creation slot), which is a contraction,
 not a unitary. On the contraction the eigenvalues are no longer forced real for free — their reality is
-exactly **Weil positivity** — the classical extraction of the native closure (native closure: `native_rh`; re-graded 2026-06-21), the work Selberg did with compact geometry. The
+exactly **Weil positivity** — equivalent to RH and open (the weld theorem `selfRelation_on_weld` is ζ-free and does not supply it), the work Selberg did with compact geometry. The
 reality-from-unitarity conditional (`rh_from_cokernel_identification`) was the *consequence* once the
 modes are genuine; the real labour is making them genuine — the absorption→point-spectrum conversion —
 and that is the compression's spectral theory on the adelic cokernel, where the archimedean place enters.
@@ -112,7 +112,7 @@ theorem creationSlotLine_trivial (s : ℝ) :
    cover (nontrivial cokernel) crossed with the archimedean line (continuous spectrum) — i.e. the adelic
    crossed product, RET's `3+1`. The zeros are the point spectrum of the COMPRESSION of the ax+b flow to
    the adelic cokernel (a contraction), where reality is no longer free from unitarity but is exactly
-   Weil positivity — the classical extraction (native closure: `native_rh`), the analog of Selberg's compactness, with the archimedean
+   Weil positivity — equivalent to RH and open, the analog of Selberg's compactness, with the archimedean
    place (metaplectic-½) as the candidate mechanism.
 
 4. **0-sorry / 0-new-axiom; NO `native_decide`.** `#print axioms` guard below.

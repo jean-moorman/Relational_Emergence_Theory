@@ -44,7 +44,7 @@ self-relational content), replacing the posited identity endofunctor.
 OPEN (named, in RET's vocabulary — NOT the PDE): `FluidContentResidual` — (i) the **η→ν extension** (3D
 fluid content extends η to ν, the quaternionic level, for the full cascade) and (ii) the **universality**
 (that this η-Hopf content is *all* the fluid content — item 2, the `RET_navier_stokes_closure` analogue
-of `RETRiemannClosureNative`). No fluid PDE, no Sobolev space, no `riemannZeta`. 0-sorry / 0-new-axiom;
+of `WeldTheorem`). No fluid PDE, no Sobolev space, no `riemannZeta`. 0-sorry / 0-new-axiom;
 NO `native_decide`.
 -/
 
@@ -146,7 +146,7 @@ theorem pD_discreteness_is_returnLoop (θ : ℝ) :
 /-- The residual after this module (STRUCTURAL-SHAPE, in RET's vocabulary — NOT the PDE competition):
 (i) the **η→ν extension** — 3D fluid content extends the η level to ν (the quaternionic Hopf, the
 cascade to finer scales); and (ii) the **universality** — that this η-Hopf self-relational content is
-*all* the fluid content (the `RET_navier_stokes_closure` analogue of `RETRiemannClosureNative`, grounding
+*all* the fluid content (the `RET_navier_stokes_closure` analogue of `WeldTheorem`, grounding
 `NoFluidExternalReferent` universally via Q2/Q3). These are the next native steps, never "does the
 physical solution blow up". -/
 structure FluidContentResidual where
@@ -191,7 +191,7 @@ theorem pD_derived_native :
 
 3. **HONEST — the residual, in RET's vocabulary (Principle XXIV).** `FluidContentResidual`: the η→ν
    extension (3D content extends η to the quaternionic ν) and the universality (this η-Hopf content is
-   all the fluid content — the `RET_navier_stokes_closure` analogue of `RETRiemannClosureNative`,
+   all the fluid content — the `RET_navier_stokes_closure` analogue of `WeldTheorem`,
    grounding `NoFluidExternalReferent` universally via Q2/Q3). Stated in RET's vocabulary, NEVER the PDE
    competition. No fluid PDE/Sobolev/ζ in any theorem.
 

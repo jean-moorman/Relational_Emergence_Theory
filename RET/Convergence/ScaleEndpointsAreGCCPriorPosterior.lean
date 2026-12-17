@@ -4,7 +4,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # ScaleEndpointsAreGCCPriorPosterior — the scale-axis endpoints ARE the GCC's welded prior/posterior
   (source/sink): turning the docstring identification into a theorem
 
-The native-RH chain (`SpectralGPNStrongInstantiation`) reads "the scale role is the source↔sink position"
+The weld-theorem chain (`SpectralGPNStrongInstantiation`) reads "the scale role is the source↔sink position"
 off the scale-axis docstrings: `empty = 0` labelled *prior/source*, `identity = 1` labelled
 *posterior/sink*, `feScale = 1 − σ` labelled *the prior↔posterior swap*. Those labels live in
 `RHConverterFixedPointAssembly` (which defines `empty`, `identity`, `feScale` arithmetically) and in
@@ -113,7 +113,7 @@ theorem scale_endpoints_are_gcc_prior_posterior :
 
 3. **HONEST.** This is a cross-module *grounding* (connecting two shipped modules), not new physics: the
    endpoints, `feScale`, and the GCC weld are RET's own source-arrow-sink structure; no `ζ`. It discharges
-   the docstring-only step in the native-RH self-relation chain.
+   the docstring-only step in the weld-theorem self-relation chain.
 
 4. **Scope.** 0-sorry. 0-new-axiom;
    NO `native_decide`. Audit below.

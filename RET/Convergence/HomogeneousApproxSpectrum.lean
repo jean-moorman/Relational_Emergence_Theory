@@ -34,7 +34,7 @@ compression is isometric) and whose spectrum is the prime-orbit-determined arith
 (`DynamicalZetaFromPrimeOrbits.zeta_is_dynamical_zeta`, `GlobalExplicitFormulaPoleZero.zero_is_drum_pole_global`).
 No `Re ρ` is presupposed; the on-line character is an approximate eigenvalue (a Weyl sequence of finite-`x(x)=x`
 vectors), the off-line one is not (an isometry has no approximate eigenvalue off the circle). The arithmetic
-supplies *which* spectrum; the homogeneity forces it *on the line*; the realization is the ζ-shadow face (native closure: `native_rh`; re-graded 2026-06-21).
+supplies *which* spectrum; the homogeneity forces it *on the line*; the realization is the ζ-shadow face; it implies RH and is not proved.
 -/
 
 import RET.Convergence.ApproxSpectrumReduction
@@ -92,7 +92,7 @@ def ResonanceZeroParamSpecHom {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 /-- **REAL — RH from the homogeneous approximate spectrum.** If the flow `T` is an isometry (homogeneous) and
 every ζ-zero is an approximate eigenvalue of `T` (`ResonanceZeroParamSpecHom`), then every zero is on
 `Re ρ = ½` — with no functional equation and no genuine eigenvector. The forcing is the homogeneity; the
-premise is the realization (the zeros in `σ(T)`), the ζ-shadow face (native closure: `native_rh`). -/
+premise is the realization (the zeros in `σ(T)`), the ζ-shadow face; it implies RH and is not proved. -/
 theorem resonanceSpecHom_implies_RH {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {T : E → E} (hT : ∀ x, ‖T x‖ = ‖x‖) (s : ℝ) (hs : 0 < s) (h : ResonanceZeroParamSpecHom T s) :
     ∀ ρ : ℂ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2 :=

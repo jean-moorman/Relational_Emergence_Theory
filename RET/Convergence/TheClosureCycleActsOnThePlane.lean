@@ -44,7 +44,7 @@ No domain term occurs in any statement. 0-sorry, no `native_decide`.
 
 import RET.Convergence.TheCornersAreTheLegPresentations
 import RET.Convergence.ClosureCycleIsRegisterTyped
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib
 
 set_option linter.unusedVariables false
@@ -57,7 +57,7 @@ open RET.Convergence.ClosureCycleIsRegisterTyped (addr)
 open RET.Convergence.TheCornersAreTheLegPresentations
   (cornerLeg cornerLeg_dualOp legParam the_family_depths)
 open RET.Philosophy.TheTwoLegsAreTheMinimalBinary (Leg)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 
 /-! ## §1 — the corners on `ℂ` -/
 

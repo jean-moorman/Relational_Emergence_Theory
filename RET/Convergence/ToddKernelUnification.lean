@@ -35,7 +35,7 @@ bernoulli`; FACE A (Stirling) and FACE B (Im J orders = {24,240} = Hopf `ν,σ` 
 off it; `todd_kernel_generates_both`. RESIDUAL (unchanged, named in `RHStirlingBernoulliCascade`): the
 continuous complex-Stirling asymptotic assembly (packaged Euler–Maclaurin). Does NOT prove RH.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.RHStirlingBernoulliCascade

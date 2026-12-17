@@ -22,7 +22,9 @@ for the spectrum: the facts live here, ζ-free, and the reduction modules import
 per name — an `export` is name resolution, not a second definition — so no consumer changed and nothing
 was duplicated.
 
-These bear no RH-forcing load: RH is closed natively (`NativeRHFromSelfRelation.native_rh`).
+These are elementary facts and carry no part of an RH argument. RH is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ, and
+the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and unproved.
 
 0-sorry / 0-new-axiom; NO `native_decide`; ζ-free (no statement mentions ζ, and the import closure does
 not reach `Mathlib.NumberTheory.LSeries.RiemannZeta`).

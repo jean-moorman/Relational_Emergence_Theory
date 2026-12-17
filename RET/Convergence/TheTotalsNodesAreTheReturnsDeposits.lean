@@ -69,7 +69,7 @@ open RET.Convergence.GenerativeLinearityForcing (NoPrivilegedPoint)
 open RET.Convergence.GPNStrongSevenCouplingGeneration (Gen)
 open RET.Convergence.CanonicalCouplingOrder (Coupling)
 open RET.Convergence.TheReturnIsRealizedOnTheCover (the_return_face_is_unique_on_the_cover)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 
 /-! ## §1 — a finite family of channels is nodeless -/
 

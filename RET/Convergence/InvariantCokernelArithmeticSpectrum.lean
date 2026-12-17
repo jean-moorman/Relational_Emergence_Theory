@@ -24,7 +24,7 @@ meet here:
 the invariant-cokernel flow ⟹ RH. The genuine composition of invariance→isometry→unimodular→line, eigenvector-
 free and FE-free.
 
-## Honest grade (the ζ-shadow face; native closure is `native_rh`, re-graded 2026-06-21)
+## Honest grade (the ζ-shadow face: equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free)
 
 REAL (0-sorry): the composition, and the arithmetic generating function (`zeta_is_prime_orbit_zeta`). The
 ζ-shadow face is `ZerosAreInvariantCokernelSpectrum` — that the zeros genuinely lie in the approximate spectrum of

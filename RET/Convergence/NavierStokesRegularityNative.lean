@@ -2,32 +2,33 @@
 Copyright (c) 2026 RET program. GPL-3.0.
 
 # NavierStokesRegularityNative — NS regularity as the self-relation closing on itself
-  (the RH/YM forcing at the fluid cell: no external referent ⟹ the cascade closes ⟹ regular)
+  (the weld theorem's forcing at the fluid cell: no external referent ⟹ the cascade closes ⟹ regular)
 
-## ⚠ Native-framing correction (2026-06-13, maintainer)
+## Native framing (2026-06-13, maintainer; status corrected 2026-12)
 
-RH and YM are CLOSED natively — not "open": `RETRiemannClosureNative.RET_riemann_closure`
-(`∀ρ, SelfRelates ρ → ρ.re = ½`, ζ-free) and `YangMillsMassGapNative.mass_gap_positive`
-(`0 < Δ`, unconditional). The passages below that call RH/YM "the same shape of open",
-that name ζ's zeros / SS-3 as "the open", and that call the `NoFluidExternalReferent`
-antecedent "the GPN-strong reading, named in the open" are CLASSICAL-FRAMING ARTIFACTS,
-superseded:
+RH is open. RET derives the critical line as the weld of the ends' exchange
+(`WeldTheorem.selfRelates_on_weld`, `∀ρ, SelfRelates ρ → ρ.re = ½`, ζ-free) and proves
+that RH is equivalent to ζ's zeros being RET content (`RETContentBridges.convergence_iff_RH`). That
+equivalence's left side is not proved. `YangMillsMassGapNative.mass_gap_positive` (`0 < Δ`) is
+proved in the same sense as the weld theorem: a statement about self-relational content, with the
+identification of the classical object left open. Within that native framing:
 
   * The antecedent (no external referent) is NOT an open premise. By Q2/Q3 all RET content
     is self-relational, so it holds **universally** — the Lean conditional is
-    universal-instantiation, not a gap (cf. `RETRiemannClosureNative.selfRelates_is_noExternalReferent`,
+    universal-instantiation, not a gap (cf. `WeldTheorem.selfRelates_is_noExternalReferent`,
     `Iff.rfl`: `SelfRelates ρ ↔ NoExternalReferent ρ`).
   * `NSPhysicalCascadeIdentification` (§6) is the CONVERGENT SHADOW (the classical NS PDE),
-    Principle XVI — a property of the shadow, NOT a gap in RET's content. RET builds the
-    content; the shadow converges. RET neither chases the PDE nor owes it. ζ (RH), the
-    modular operator / lattice value (YM), and the NS PDE are all shadows, not measures.
+    Principle XVI — the identification of the classical object, which is left open here.
+    RET builds the content. ζ (RH), the modular operator / lattice value (YM), and the NS PDE
+    are, in RET's reading, shadows; for each, the identification with RET's content is open
+    (for ζ it is equivalent to RH).
   * Any genuine RET-side frontier is in RET's vocabulary (grounding the universality of the
     fluid cell's self-relational nature, the Q2/Q3 analogue) — never "does the physical
     solution blow up".
 
 This module assembles the RET-native Navier–Stokes argument by the same method that
-closed RH (`GPNStrongSelfRelationForcesLine`, `RETRiemannClosureNative`) and Yang–Mills
-(`YangMillsMassGapNative`): the genuine content is **the self-relation closing on itself**,
+gives the weld theorem (`GPNStrongSelfRelationForcesLine`, `WeldTheorem`) and the
+native Yang–Mills statement (`YangMillsMassGapNative`): the genuine content is **the self-relation closing on itself**,
 with no external referent. It is the structural skeleton — 0-sorry on the forcing; the
 physical-shadow convergence (the NS PDE) is a separate XVI matter, named not laundered.
 
@@ -39,12 +40,12 @@ phase picked up going once around — the content's reference to an **external f
 
   * **Regular** = the cascade **closes** into a Hopf loop: trivial holonomy
     `holonomyDefect θ = 1`, i.e. `θ ∈ ℤ` — the content returns to itself, no external
-    referent. (= RH's `Re ρ = ½`; = YM's minimal self-closed orbit.)
+    referent. (= the weld theorem's `Re ρ = ½`; = YM's minimal self-closed orbit.)
   * **Blowup** = a **persistent holonomy defect**: `holonomyDefect θ ≠ 1`, `θ ∉ ℤ` — the
     cascade never lands on a quantum, a permanent reference to an other (an external
     referent), which GPN-strong forbids.
 
-So NS regularity is **RH's forcing at the fluid cell**: a fluid cell with no external
+So NS regularity is **the weld theorem's forcing at the fluid cell**: a fluid cell with no external
 referent (its flow and observable commute — the loop closes on itself, no holonomy
 phase relative to an external frame) is forced onto `θ ∈ ℤ` and is regular. This is the
 exact analogue of `gpnStrong_forces_onLine` (`NoExternalReferent ρ ⟹ Re ρ = ½`) — one
@@ -56,15 +57,15 @@ REAL (0-sorry, standard trio) for the **forcing**: `regular_iff_closes`,
 `blowup_iff_offInteger`, `blowup_is_external_referent`, the capstone
 `noExternalReferent_forces_regular` (a fluid cell with no external referent is regular),
 `regular_persists_under_conservation` (the closed Hopf integer is conserved for all time
-— no finite-time escape), and `clay_unified_self_relation_forcing` (RH + NS, one forcing).
+— no finite-time escape), and `clay_unified_self_relation_forcing` (weld theorem + NS, one forcing).
 Reuses shipped `NavierStokesHopfConservation` + `PhaseHolonomyDefect` +
 `GPNStrongSelfRelationForcesLine`.
 
-CONVERGENT SHADOW (named, STRUCTURAL-SHAPE; XVI, NOT a RET open): `NSPhysicalCascadeIdentification`
+CONVERGENT SHADOW (named, STRUCTURAL-SHAPE; XVI; the classical identification, open): `NSPhysicalCascadeIdentification`
 — that the physical NS velocity field's topology IS the η→ν Hopf cascade content, so that
 "the PDE solution blows up" ⟺ "the cascade fails to close (off-integer escape)". This is the
-convergence with the classical NS PDE (the shadow), a property of the shadow — not a gap in
-RET's content (RH/YM are closed natively, their classical objects likewise shadows). No fluid
+convergence with the classical NS PDE (the shadow), left open here — as for RH, where the step from
+ζ's zeros to the weld is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and unproved. No fluid
 PDE, no Sobolev space, no `riemannZeta` in any theorem. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
@@ -116,7 +117,7 @@ commute — the loop closes on itself, picking up no holonomy phase relative to 
 external frame. This is the fluid-cell instantiation of GPN-strong's "no structure
 exists outside Nothing's self-relation": there is no *other* for the cascade to wind
 around. RET-native (the commuting condition on the phase circle), **not** a fluid PDE
-estimate. (Exactly parallel to RH's `NoExternalReferent ρ := feScale ρ.re = ρ.re`.) -/
+estimate. (Exactly parallel to the weld theorem's `NoExternalReferent ρ := feScale ρ.re = ρ.re`.) -/
 def NoFluidExternalReferent (θ : ℝ) : Prop :=
   ∀ f : PhaseCircle → ℂ, flowV θ (obsU f) = obsU (flowV θ f)
 
@@ -124,7 +125,7 @@ def NoFluidExternalReferent (θ : ℝ) : Prop :=
 ¬ NoFluidExternalReferent θ`: the cascade fails to close exactly when its flow and
 observable do *not* commute — a residual holonomy phase, the loop referring to an
 external frame. The would-be singularity is a permanent external referent, which
-GPN-strong forbids. (Parallel to RH's `offLine_is_the_other`.) -/
+GPN-strong forbids. (Parallel to the weld theorem's `offLine_is_the_other`.) -/
 theorem blowup_is_external_referent (θ : ℝ) :
     Blowup θ ↔ ¬ NoFluidExternalReferent θ := by
   unfold Blowup NoFluidExternalReferent
@@ -138,7 +139,7 @@ integer Hopf-twist (`θ ∈ ℤ`, trivial holonomy) and is therefore **regular**
 antecedent `NoFluidExternalReferent θ` is the fluid-cell instance of the **universal**
 self-relational nature of RET content (Q2/Q3): all RET content is the self-relation, so it
 has no other — it holds universally, NOT as an open premise (the conditional is
-universal-instantiation, cf. `RETRiemannClosureNative.selfRelates_is_noExternalReferent`).
+universal-instantiation, cf. `WeldTheorem.selfRelates_is_noExternalReferent`).
 The forcing is Lean-proved, ζ-free and PDE-free. -/
 theorem noExternalReferent_forces_regular (θ : ℝ) (h : NoFluidExternalReferent θ) :
     Regular θ :=
@@ -165,8 +166,8 @@ theorem regular_persists_under_conservation
 
 /-! ## §5 — the Clay unification: one forcing, three cells (REAL packaging) -/
 
-/-- **REAL — one self-relation forcing, two Clay cells.** The RH forcing
-(`NoExternalReferent ρ ⟹ Re ρ = ½`, the arithmetic cell) and the NS forcing
+/-- **REAL — one self-relation forcing, two Clay cells.** The weld theorem's forcing
+(`NoExternalReferent ρ ⟹ Re ρ = ½`, the arithmetic cell; no ζ, so not RH itself) and the NS forcing
 (`NoFluidExternalReferent θ ⟹ Regular θ`, the fluid cell) are the **same move**: a
 content with no external referent closes on itself onto the determined locus. (YM is the
 third cell — the minimal self-closed orbit / the systole — `YangMillsMassGapNative`.) -/
@@ -182,10 +183,10 @@ theorem clay_unified_self_relation_forcing :
 of the shadow, NOT a RET open): the bridge from the physical incompressible Navier–Stokes PDE
 to the cascade. That the velocity field's topological content IS the η→ν Hopf cascade content;
 that physical finite-time blowup ⟺ the cascade failing to close (off-integer escape); and that
-the viscous Laplacian `ν∇²u` is the integer→integer reconnection channel. The NS PDE is the
-shadow the classical route sees — RET builds the content, the shadow converges (as ζ is RH's
-shadow and the modular operator / lattice value YM's). RET neither chases the PDE nor owes it;
-this is convergence work, not a gap in RET's content. -/
+the viscous Laplacian `ν∇²u` is the integer→integer reconnection channel. The NS PDE is, in
+RET's reading, the shadow the classical route sees (as ζ is for RH and the modular operator /
+lattice value for YM). This identification is open, and it is carried here as `Unit` fields, not
+proved. For ζ the corresponding identification is equivalent to RH and unproved. -/
 structure NSPhysicalCascadeIdentification where
   /-- The NS velocity field's topology IS the η→ν Hopf cascade content. -/
   velocityFieldIsCascade : Unit
@@ -199,8 +200,8 @@ def NSPhysicalCascadeIdentification.asserted : NSPhysicalCascadeIdentification :
   ⟨(), (), ()⟩
 
 /-- **The package.** The native forcing is REAL (no external referent ⟹ regular; the
-closed integer persists; unified with RH); the physical shadow identification is the
-single named open. -/
+closed integer persists; unified with the weld theorem); the physical shadow identification is
+the single named open. -/
 theorem ns_regularity_native :
     (∀ θ : ℝ, NoFluidExternalReferent θ → Regular θ) ∧
     (∀ (k : ℝ → ℤ), Continuous k → ∀ k₀, k 0 = k₀ → ∀ t, k t = k₀) :=
@@ -216,28 +217,29 @@ theorem ns_regularity_native :
    (the fluid-cell forcing — the NS analogue of `gpnStrong_forces_onLine`) +
    `noExternalReferent_no_blowup`; §4 `regular_persists_under_conservation` (the closed
    Hopf integer is conserved for all time, reusing `NavierStokesHopfConservation`); §5
-   `clay_unified_self_relation_forcing` (RH + NS, one forcing).
+   `clay_unified_self_relation_forcing` (weld theorem + NS, one forcing).
 
-2. **What this establishes.** NS regularity is the same forcing as RH at the fluid cell:
+2. **What this establishes.** NS regularity is the same forcing as the weld theorem at the fluid cell:
    a fluid cell with no external referent (the cascade closing on itself, no holonomy
    phase relative to an external frame) is forced onto `θ ∈ ℤ` and is regular. Blowup is
    a persistent external referent (an unclosed self-relation), which GPN-strong forbids.
    The antecedent `NoFluidExternalReferent θ` is the fluid-cell instance of the universal
-   self-relational nature of RET content (Q2/Q3; parallel to RH's `NoExternalReferent ρ`) —
+   self-relational nature of RET content (Q2/Q3; parallel to the weld theorem's `NoExternalReferent ρ`) —
    it holds universally, NOT an open premise; the forcing and equivalences are Lean-proved,
    ζ-free and PDE-free.
 
-3. **HONEST — the convergent shadow, not a RET open (Principle XXIV).**
+3. **HONEST — the convergent shadow (Principle XXIV).**
    `NSPhysicalCascadeIdentification` (§6) is the convergence with the classical NS PDE — the
    shadow (velocity field = cascade; physical blowup = off-integer escape; viscosity =
-   reconnection channel). RET builds the content; the shadow converges (XVI). This is NOT a
-   gap in RET's content and NOT a measure RET must meet — RH and YM are closed natively, their
-   classical objects (ζ; the modular operator / lattice value) likewise shadows. NOT a
+   reconnection channel). RET builds the content; the identification with the classical object
+   is open. The same holds for RH (RH is open: the step from ζ's zeros to the weld is equivalent
+   to RH, `RETContentBridges.convergence_iff_RH`, and unproved) and for YM. NOT a
    membership relocation (the forcing does not assume the identification) and NOT a classical
    import (no Sobolev/BKM/enstrophy in any theorem).
 
 4. **Scope.** 0-sorry; advances the *honest framing* of the NS transfer (the
-   forcing is RET-native and unified with RH/YM; the open is located), not a Clay-NS
+   forcing is RET-native and unified with the weld theorem and the native YM statement; the open
+   is located), not a Clay-NS
    floor. 0-new-axiom;
    NO `native_decide`. Audit below.
 -/

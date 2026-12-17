@@ -4,9 +4,11 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # RHDrumIdentification
 
 The **drum** `−ζ'/ζ` — the object whose LENGTH-spectrum is the primes `{log p}` and whose
-FREQUENCY-spectrum is the ζ-zeros. This is the **spectral-face convergent shadow** (Principle XVI)
-of RET's native closure (`NativeRHFromSelfRelation.native_rh`): ζ's analytic structure recovered,
-bearing no closure load.
+FREQUENCY-spectrum is the ζ-zeros. This is the **spectral-face convergent shadow** (Principle XVI):
+ζ's analytic structure recovered. It does not prove RH, which is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ,
+and the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges.convergence_iff_RH`)
+and unproved.
 
 The drum IS the logarithmic derivative `−ζ'/ζ = −logDeriv ζ`. It is, across the continuation,
 the same object wearing two faces:
@@ -26,18 +28,18 @@ the same object wearing two faces:
   reflection `s ↦ 1 − s`: `logDeriv Λ₀(1−s) = − logDeriv Λ₀(s)` (`completed_logDeriv_feOdd`,
   the NEW 0-sorry content here). An odd function's singularity-set is symmetric about the fixed
   axis — so the shadow's frequencies (zeros) come in `ρ ↔ 1−ρ` pairs, ℤ/2-symmetric about the
-  line. This is the FE-symmetry of the shadow's zero set; the line itself is forced natively
-  (`native_rh`).
+  line. This is the FE-symmetry of the shadow's zero set; it does not put the zeros on the line
+  (the weld theorem `selfRelation_on_weld` places only `gccCollapse`'s fixed points there).
 
-## REAL — the shadow's analytic structure (the closure is native)
+## REAL — the shadow's analytic structure (RH is open)
 
 REAL (0-sorry): the length face `−ζ'/ζ = ∑ Λ(n)n⁻ˢ` (Mathlib), the length decomposition
 `∑_{d∣n} Λ(d) = log n` (Mathlib), and — the new content — the **FE-oddness of the completed
 log-derivative** (`completed_logDeriv_feOdd`), genuine differential analysis. This is the
 convergent shadow (XVI): ζ's drum is the character-diagonal `−ζ'/ζ`, stated natively, with no
 Stone / Borel-FC / idele / Tate / KMS apparatus. The full pole-residue identity (the explicit
-formula / Hadamard product over zeros) is the further shadow recovery (downstream); RET's RH
-closure is `native_rh`, and none of this bears closure load.
+formula / Hadamard product over zeros) is the further shadow recovery (downstream). None of this
+proves RH, which is open.
 -/
 
 import Mathlib.NumberTheory.LSeries.Dirichlet
@@ -136,10 +138,10 @@ theorem drum_identification (s : ℂ) :
    function whose strip-poles are the frequencies (zeros). No operator-algebra apparatus is used:
    the drum is the character-diagonal `−ζ'/ζ`, stated natively.
 
-3. **The further shadow recovery (the closure is native).** The full pole-residue identity (`−ζ'/ζ`
+3. **The further shadow recovery (RH is open).** The full pole-residue identity (`−ζ'/ζ`
    poles = zeros with residue = multiplicity — the explicit formula / Hadamard product) is the
-   downstream convergent-shadow recovery (XVI). RET's RH closure is `native_rh`; the FE-odd drum and its
-   FE-symmetric zero set are the shadow's analytic structure, bearing no closure load.
+   downstream convergent-shadow recovery (XVI). The FE-odd drum and its FE-symmetric zero set are the
+   shadow's analytic structure; they do not prove RH, which is open.
 
 4. 0-sorry, 0-new-axiom (audit below).
 -/

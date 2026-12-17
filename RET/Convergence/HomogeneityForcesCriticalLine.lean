@@ -30,9 +30,10 @@ premise — the homogeneity of the ground does all the work.
 REAL (0-sorry): the forcing `homogeneity + genuine ambient mode ⟹ Re ρ = ½`, and that the homogeneity is
 shipped. The forcing is non-circular and not a restatement: no premise mentions `Re ρ`, and homogeneity
 *structurally excludes* an off-line genuine eigenvector (none can exist — `genuine_mode_unimodular` would force
-`‖exp(Re ρ−½)‖ = 1`). The ζ-shadow object is the **realization** — that the ζ-zeros ARE genuine ambient modes  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+`‖exp(Re ρ−½)‖ = 1`). The ζ-shadow object is the **realization** — that the ζ-zeros ARE genuine ambient modes
 (nonzero eigenvectors `ψ` in the homogeneous ground) — i.e. that they are content the ambient genuinely sources
-(the 7→1 generation/return), not foreign data. That is stated exactly and not assumed; `Re ρ = ½` is output.
+(the 7→1 generation/return), not foreign data. That is stated exactly and not assumed; `Re ρ = ½` is output. The realization implies RH and is not
+proved.
 -/
 
 import RET.Convergence.ModularFlowSpectralFacts

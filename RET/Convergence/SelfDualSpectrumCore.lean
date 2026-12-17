@@ -6,9 +6,10 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 This module shows the FE acts on the eigenvalues as inversion `λ ↦ 1/λ` (`dual_eigenvalue`), so
 "self-dual spectrum" = "spectrum closed under `λ ↦ 1/λ`" — the explicit-formula/FE symmetry, with no
-operator trace, no rigging, no separate positivity step. RET's RH closure is native
-(`NativeRHFromSelfRelation.native_rh`: self-relational content is on the line by the no-other); this
-inversion-self-duality is the shadow's FE geometry, bearing no closure load.
+operator trace, no rigging, no separate positivity step. RH is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ, and
+the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and
+unproved. This inversion-self-duality is the shadow's FE geometry; it does not prove RH.
 
 ## The intuitive core, made precise
 

@@ -18,7 +18,7 @@ meets the shared mirror `reconcile zUnifier` (`reconcile zUnifier s = s ↔ Re s
 With `IRCForwardMeetsMirror`, `MirrorFaceReconciliation` (GCC and internal) and `CrossViewMirror`, all
 seven couplings carry the mirror kind; the phase coupling is the reconciliation itself. That generated
 content reaches the line is the native closure (`TheReturnRetractsToTheWeld`,
-`RETRiemannClosureNative`).
+`WeldTheorem`).
 
 No statement takes a `completedRiemannZeta` hypothesis; every statement is an `iff` over arbitrary
 `s : ℂ`. 0-sorry / 0-new-axiom; no `native_decide`.

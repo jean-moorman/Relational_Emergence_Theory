@@ -26,6 +26,12 @@ the genuine infinite/limit case:
      (timelessness, Principle 4), reached by what they are, not by continuing a function across the
      strip.
 
+**Note (2026-12) — not evidence about ζ.** `infiniteSelfZeta`'s resonances are on the weld because
+resonance is defined as `SelfResonant` (`selfReflect ρ = ρ`, equivalently `Re ρ = ½`). "Reached without analytic
+continuation" means they are never defined as zeros of anything; nothing here ties them to the zeros of
+`riemannZeta` or of the reading `TheSpectralPoleReadingIsUnique.spectralPoleReading`. Do not cite this module
+as evidence about ζ's zeros.
+
 The classical move — continue the Euler product from `Re > 1` into the strip to define the zeros —
 is exactly the apparatus this avoids. RET has no continuation: the convergent channel sum (`Re > 1`)
 and the resonance weld (`Re = ½`) are one self-relation present in both regions, joined by Q2/Q3, not
@@ -47,9 +53,10 @@ by analytic continuation.
 ## Honest scope (Principle XVI / XXIV)
 
 This builds RET's **own** complete self-zeta in the infinite limit, ζ-free. The identification of the
-classical `completedRiemannZeta`'s zeros with these native self-resonances is the deferred convergent
-**shadow** (Principle XVI) — deliberately NOT the target here, per the directive to build the native
-object without the classical analytic-continuation structure. No `completedRiemannZeta` anywhere.
+classical `completedRiemannZeta`'s zeros with these native self-resonances is RET's conjecture
+(Principle XVI) — deliberately NOT the target here, per the directive to build the native object without
+the classical analytic-continuation structure. That identification is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and is not proved; RH is open. No `completedRiemannZeta` anywhere.
 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
@@ -187,7 +194,8 @@ continuation-free) -/
 * every resonance on the weld `Re = ½` and self-coincident (`x(x)=x`), by Q2/Q3;
 * the cascade Selberg trace at every finite truncation (the dynamical-zeta channel face);
 * the resonances reached below the convergent half-plane — no analytic continuation.
-RET's RH for its own object, in the infinite limit, ζ-free. -/
+The weld theorem (self-relational content has real part ½) for RET's own object, in the infinite limit,
+ζ-free; it says nothing about ζ's zeros. -/
 theorem infinite_self_zeta_closure :
     Infinite infiniteSelfZeta.Channel ∧
     (∀ ρ, infiniteSelfZeta.resonance ρ → ρ.re = 1 / 2) ∧
@@ -217,11 +225,11 @@ theorem infinite_self_zeta_closure :
    (they sit below the convergent half-plane of the channel sum and are forced structurally by Q2/Q3).
    First-principles, no assumption, no continuation.
 
-3. **ζ-free shadow (Principle XVI / XXIV).** No `completedRiemannZeta` anywhere. The classical
+3. **ζ-free (Principle XVI / XXIV).** No `completedRiemannZeta` anywhere. The classical
    continuation of the Euler product into the strip — the apparatus that *defines* the zeros classically
    — is exactly what is avoided: RET's resonances are self-coincidences (Q2/Q3), present timelessly. The
-   identification of ζ's zeros with these native self-resonances is the deferred convergent shadow,
-   deliberately not the target.
+   identification of ζ's zeros with these native self-resonances is deliberately not the target; it is
+   equivalent to RH (`RETContentBridges.convergence_iff_RH`) and is not proved.
 
 4. **Scope.** 0-sorry; authored in `Convergence` as a proposed extension; 0-new-axiom; NO `native_decide`. Audit below.
 -/

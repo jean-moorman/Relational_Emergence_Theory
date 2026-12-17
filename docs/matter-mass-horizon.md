@@ -66,7 +66,7 @@ levelOfDepth_depthOfLevel : levelOfDepth (depthOfLevel n) = n        -- a biject
 lambda_of_depth_eq_lambdaOfLevel : 12π·exp(−systole·depthOfLevel n) = lambdaOfLevel n   -- the one Λ
 ```
 
-This map **is** the Cardy bridge, which is `𝒟 = X_BS ∘ X_DB` — the same self-duality `s ↦ 1−s` as the functional equation (`NFactorCardyEInvariant`). So the object that forces *finite closure* (RH — see §8) is the object that *sets the scale*. Because depth is `∝ √n` (concave), a **fixed discrete gap `Δn`** below the epoch gives an offset that **strictly shrinks as the rollout grows**:
+This map **is** the Cardy bridge, which is `𝒟 = X_BS ∘ X_DB` — the same self-duality `s ↦ 1−s` as the functional equation (`NFactorCardyEInvariant`). So the object whose weld is the critical line (see §8) is the object that *sets the scale*. Because depth is `∝ √n` (concave), a **fixed discrete gap `Δn`** below the epoch gives an offset that **strictly shrinks as the rollout grows**:
 
 ```
 offsetShape_strictAnti : a < b → offsetShape b Δn < offsetShape a Δn   -- the matter↔horizon relation is rollout-PARAMETRIZED
@@ -140,7 +140,7 @@ The matter sector is not bolted on — it is wired into the same e-invariant / C
 
 ## 8. Why a finite closure exists at all
 
-The objection "why does the cascade settle at a finite depth rather than run to triviality or to infinity?" is the classical confusion RET dissolves — and it *is* the Riemann Hypothesis: whether self-relational closure (the running of triviality until a non-trivial closure is reached) is necessary for coherence. RET closes it: the discrete and spectral faces are one duality that a timeless, spaceless Nothing **cannot leave unclosed** (`native_rh`, `RET_riemann_closure`). So closure at a finite, determined depth is *forced*, and generation is cascade-stable closure — the matter configuration that closes is, by the same fact, stable. There is no separate "does it stay closed" frontier.
+The objection "why does the cascade settle at a finite depth rather than run to triviality or to infinity?" is, in RET's reading, the Riemann Hypothesis: whether self-relational closure (the running of triviality until a non-trivial closure is reached) is necessary for coherence. RET derives the weld (`selfRelates_on_weld`): the discrete and spectral faces are one duality whose fixed locus is `Re = ½`. RH itself is open. The further claims that closure at a finite, determined depth is *forced*, and that generation is cascade-stable closure (the matter configuration that closes is, by the same fact, stable), rest on identifying this question with RH, and so they are open to the same extent.
 
 ---
 
@@ -161,7 +161,7 @@ All `0-sorry`, axioms `{propext, Classical.choice, Quot.sound}`, no `native_deci
 | **matter = radial, horizon = circumferential** | `…matter_radial_horizon_circumferential` | **REAL** |
 | matter content at ν (24) / Planck at σ (240) | `SMFermionSpectrumAtXDSNu`, `PlanckScaleMassAtXDSSigma` | REAL / shape |
 | horizon count = matter dof-count (`N = M`) | `HorizonCountEqualsMatterScale` | REAL + reading |
-| finite closure is necessary (RH, native) | `RETRiemannClosureNative.RET_riemann_closure` | REAL |
+| the weld is at ½ | `WeldTheorem.selfRelates_on_weld` | REAL |
 
 `lake build <module>` + `#print axioms <capstone>` returns only the standard trio. No `sorry`, no `native_decide`, **no β-function, no confinement run, no `Λ ~ mass²`**.
 

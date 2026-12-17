@@ -1488,7 +1488,7 @@ open RET.Convergence.GeneratedTermsAreRealizedOnTheWeld (GeneratedTerm)
 open RET.Convergence.TheSinkReadingIsTheSourceReading
   (sinkReading sinkReading_eq sinkReading_preserves_frequency gccCollapse_is_the_ends_mediator
    forced_realizations_identify_the_law spiral_realizes_integration_by_the_sink_reading)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 open RET.Convergence.SpectralGPNStrongInstantiation (NoExternalReferent spectral_instantiation)
 
 /-- The **ambient's return** for an exchange `E`: a map landing in `E`'s weld — where the ambient's

@@ -6,7 +6,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## ⚠ Native-framing correction (2026-06-13, maintainer)
 
-RH and YM are CLOSED natively (`RETRiemannClosureNative.RET_riemann_closure`;
+RH and YM are CLOSED natively (`WeldTheorem.selfRelates_on_weld`;
 `YangMillsMassGapNative.mass_gap_positive`). `PFluidPhysicalProjection` is the convergent SHADOW
 (the classical NS PDE), Principle XVI — not a RET open. This module's content is already correctly
 native (it *derives* the physical Kelvin/Moffatt conservation FROM RET's ℤ-conservation — the

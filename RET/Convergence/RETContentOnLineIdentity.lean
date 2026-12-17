@@ -62,7 +62,8 @@ theorem offLine_not_RETContent (ρ : ℂ) (h : ρ.re ≠ 1 / 2) : ¬ IsRETConten
    `noExternalReferent_iff_onLine`, `retContent_is_onLine` (the one predicate), `offLine_not_RETContent`.
    Reuses shipped `gccCollapse_fixed_iff_onLine` + `sourceSink_iff_half`.
 2. **HONEST scope.** RET-internal identity (the predicates coincide). Does NOT bridge brute-free generated
-   content to this predicate, NOR exhibit ζ's zeros as RET content (the XVI convergence). Those are the ζ-shadow.  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+   content to this predicate, NOR exhibit ζ's zeros as RET content (the XVI convergence). Those are the ζ-shadow; exhibiting ζ's
+   zeros as RET content is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and is not proved.
    No `riemannZeta` in any theorem. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 

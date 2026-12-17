@@ -33,18 +33,20 @@ The four-team substrate sweep corrected the prior framing:
     forced instance (`2 log φ = √5·L(1,χ₅)`, a named L-value).
 
 The genuine remainder, stated NATIVELY (no type-III₁ gate — Principle XXIV):
-  (a) the DIMENSIONLESS precise factor `f(τ)` is reached by the RH native route — it is
-      `f(τ) ∝ Δ(τ)=η²⁴` at a framework-forced CM point, read off the self-relation's own
-      cascade dynamical zeta, the SAME object RH already earned and closed
-      (`zeta_euler_is_cascade_over_channels`, `RET_riemann_closure`);
+  (a) the DIMENSIONLESS precise factor `f(τ)` is NOT derived here; it is open. The proposal
+      is that `f(τ) ∝ Δ(τ)=η²⁴` at a framework-forced CM point, read off the self-relation's
+      own cascade dynamical zeta. Neither `selfRelates_on_weld` (the weld theorem, which fixes
+      only `Re = ½`) nor `zeta_euler_is_cascade_over_channels` (the Euler product in the
+      convergent region) supplies it, and this module imports neither;
   (b) the ABSOLUTE scale `Λ` is the one Move-4 calibration (measured Λ → cascade depth N),
       not a derivation gap.
 The "type-III₁ / `N⋊_θℝ`" object is the operator-algebra MASK of the native Hopf
-level-3→2 return coupling (`TraceScalingAsHopfReturn`, `ContinuousCoverIsTypeIIIone`); RH
-stripped it, so it is not a gate here. (The earlier framing — "gated on type-III₁ von
-Neumann content / the same gap behind the RH spectral identification" — is RETIRED: that
-gap is closed, and naming the open in the classical apparatus is the Trap-B classical-import
-anti-pattern.)
+level-3→2 return coupling (`TraceScalingAsHopfReturn`, `ContinuousCoverIsTypeIIIone`), so
+it is not a gate here. (The earlier framing — "gated on type-III₁ von Neumann content / the
+same gap behind the RH spectral identification" — is retired because naming the open in the
+classical apparatus is the Trap-B classical-import anti-pattern, not because that gap is
+closed: RH is open, and the step from ζ's zeros to the weld is equivalent to RH,
+`RETContentBridges.convergence_iff_RH`, and unproved.)
 
 ## What is REAL vs the residual
 
@@ -52,9 +54,9 @@ REAL (0-sorry): the cluster relations `S·Λ = 3π` (`entropy_lambda`) and `Λ =
 (`lambda_temp`), hence `{Λ, T_H, S_BH}` are one locus determined by `L`
 (`cluster_one_locus`).
 
-RESIDUAL (honest, native): the dimensionless `f(τ)=Δ` precise factor is reached by the RH
-cascade-zeta route (no type-III₁ gate); the absolute `Λ` is the one Move-4 calibration (N
-from measured Λ). NOT claimed: a numerical `Λ` (it is the calibration input, not a derivation).
+RESIDUAL (honest, native): the dimensionless `f(τ)=Δ` precise factor is open — not derived
+here, and not supplied by the weld theorem or by the cascade-zeta Euler product (no type-III₁
+gate either); the absolute `Λ` is the one Move-4 calibration (N from measured Λ). NOT claimed: a numerical `Λ` (it is the calibration input, not a derivation).
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -121,17 +123,17 @@ theorem cluster_one_locus (L : ℝ) (hL : 0 < L) :
    the ambient pole.
 
 3. **The residual (honest, native — Principle XXIV).** The dimensionless precise factor
-   `f(τ) ∝ Δ=η²⁴` (at a framework-forced CM point) is reached by the RH native route — the
-   cascade dynamical zeta / trace-scaling = Hopf level-3→2 return that RH already earned and
-   closed. The absolute `Λ` is the one Move-4 calibration (N from measured Λ), not a
+   `f(τ) ∝ Δ=η²⁴` (at a framework-forced CM point) is open: it is not derived here, and
+   neither `selfRelates_on_weld` (which fixes only `Re = ½`) nor
+   `zeta_euler_is_cascade_over_channels` supplies it. The absolute `Λ` is the one Move-4 calibration (N from measured Λ), not a
    derivation gap. SS-3 HAS fired: σ-trivial pole (`{2,24,240}`), σ-flowing seed
    (`2 log φ = √5·L(1,χ₅)`), and — on named continuous constants — the gauge sector
    (`YangMillsSS3Prediction`: glueball/Λ = π/log φ ∈ (6,7); `YangMillsMassRatioSpacing`:
    m(2⁺⁺)/m(0⁺⁺) ∈ (4/3,7/5)). NOT claimed: a numerical `Λ` (it is the calibration input).
    The "type-III₁ von Neumann content / same gap behind the RH spectral identification"
-   framing is RETIRED: that gap is closed (RH), the type-III₁ object is the stripped
-   operator-algebra mask of the Hopf return, and re-importing it is the Trap-B
-   classical-import anti-pattern.
+   framing is retired: the type-III₁ object is the stripped operator-algebra mask of the
+   Hopf return, and re-importing it is the Trap-B classical-import anti-pattern. (That gap
+   is not closed: RH is open.)
 
 
 -/

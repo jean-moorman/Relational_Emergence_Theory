@@ -39,7 +39,7 @@ kernel is forced; only `S` is open.
 (the intrinsic recursive coupling, IRC) `~55–70` times to the horizon. `S` = the IRC
 iteration depth to the horizon, and its value is the **one empirical calibration** `d_now`
 (the rollout extent — the single number RET cannot derive, Move 4); its necessity (finite
-closure) is RH, closed. The structural form is forced; the value is the one calibration.
+closure) is RH, which is open. The structural form is forced; the value is the one calibration.
 
 ## What is REAL — and the one calibration (no residual)
 
@@ -114,7 +114,7 @@ scale reduces to the single quantity `S` (the horizon entropy). `S` is the integ
 cascade's total contraction run to its conclusion — the IRC (intrinsic recursive coupling)
 iterated to the horizon: `ln S ≈ 283 = (per-pass Σ 2 ln ρ ≈ 4–5) × (IRC depth ≈ 55–70)`.
 Stated as a predicate on the cascade-depth; the IRC depth's value is the one empirical
-calibration `d_now` (Move 4), not an open derivation — its necessity (finite closure) is RH. -/
+calibration `d_now` (Move 4), not an open derivation — its necessity (finite closure) is RH, which is open. -/
 def ScaleForcedByCascadeDepth (perPassContraction : ℝ) (ircDepth : ℕ) (S : ℝ) : Prop :=
   -- the horizon entropy is the per-pass cascade contraction iterated `ircDepth` times
   Real.log S = perPassContraction * (ircDepth : ℝ)

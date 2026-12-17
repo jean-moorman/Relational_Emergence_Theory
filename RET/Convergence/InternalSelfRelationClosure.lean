@@ -63,8 +63,8 @@ statements are `iff`s over *arbitrary* `s : ℂ` characterizing the cascade's ge
 nothing; no `s` is asserted to be a zero, self-relating, or on the line.
 
 This unmasks where the closure LANDS (#3) AND shows what it is: the internal cascade face IS the native
-self-relation (`internal_cascade_is_native_self_relation` → `RET_riemann_closure`), so coupling #3
-hosts no independent open — its closure is the native `native_rh`, recovered through the local cascade.
+self-relation (`internal_cascade_is_native_self_relation` → `selfRelates_on_weld`), so coupling #3
+hosts no independent open — its closure is the native `selfRelation_on_weld`, recovered through the local cascade.
 Generated ≡ cascade-stable ≡ self-relating ≡ on-the-line is RET's identity (GPN-strong), so "whether a
 *generated* zero's conserved radial vanishes" is NOT an open question — it is the foundational closure,
 recovered here at #3 and *non-trivially* (off-line content genuinely escapes, `offline_escapes`,
@@ -73,7 +73,7 @@ recovered here at #3 and *non-trivially* (off-line content genuinely escapes, `o
 -/
 
 import RET.Convergence.GranularAmbientViewAsPointing
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -82,7 +82,7 @@ namespace RET.Convergence.InternalSelfRelationClosure
 
 open Complex
 open RET.Convergence.GranularAmbientViewAsPointing (radialDisp)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — Cascade and self-relation are two faces of ONE endomorphism (the multi-kinding grounding) -/
 
@@ -171,13 +171,13 @@ theorem offline_escapes (lam : ℝ) (hlam : 1 < lam) (s : ℂ) (hoff : s.re ≠ 
     ¬ CascadeStable (internalSelfRel lam) s := by
   rw [internal_cascadeStable_iff_onLine lam (by linarith) s]; exact hoff
 
-/-! ## §3½ — the #3 internal closure IS the native self-relation (`native_rh`, recovered at #3) -/
+/-! ## §3½ — the #3 internal closure IS the native self-relation (`selfRelation_on_weld`, recovered at #3) -/
 
 /-- **REAL — the internal cascade-stability IS the native self-relation.** Composing
 `internal_cascadeStable_iff_onLine` with `selfRelates_iff_onWeld`: the internal coupling's cascade face
 `CascadeStable (internalSelfRel lam)` is exactly the native self-relation `SelfRelates s`
 (`feScale s.re = s.re`, source = sink). So the #3 cascade closure is the SAME `x(x)=x` self-relation
-`native_rh` / `RET_riemann_closure` closes ζ-free — generated ≡ cascade-stable ≡ self-relating
+the weld theorem (`selfRelation_on_weld` / `selfRelates_on_weld`) puts on the weld, ζ-free — generated ≡ cascade-stable ≡ self-relating
 (GPN-strong), one identity, recovered here at the local internal coupling. -/
 theorem internal_cascade_is_native_self_relation (lam : ℝ) (hlam : lam ≠ 1) (s : ℂ) :
     CascadeStable (internalSelfRel lam) s ↔ SelfRelates s := by
@@ -186,8 +186,9 @@ theorem internal_cascade_is_native_self_relation (lam : ℝ) (hlam : lam ≠ 1) 
 /-- **REAL (assembled) — the #3 closure is the native closure.** (i) the internal cascade face IS the
 native self-relation (`internal_cascade_is_native_self_relation`); (ii) both are the line
 (`internal_cascadeStable_iff_onLine`); (iii) the native closure forces the line
-(`RET_riemann_closure`). So coupling #3 — where the descended cycle lands — does not host an independent
-RH-equivalent open: its closure is the native `native_rh`, recovered through the local cascade face.
+(`selfRelates_on_weld`). So coupling #3 — where the descended cycle lands — adds no open of its own on RET's
+side: its closure is the weld theorem `selfRelation_on_weld`, recovered through the local cascade face. This
+is ζ-free; RH (that ζ's zeros are such content) stays open.
 Generated ≡ cascade-stable ≡ self-relating ≡ on-the-line, one statement. -/
 theorem internal_closure_is_native (lam : ℝ) (hlam : lam ≠ 1) (s : ℂ) :
     (CascadeStable (internalSelfRel lam) s ↔ SelfRelates s) ∧
@@ -195,7 +196,7 @@ theorem internal_closure_is_native (lam : ℝ) (hlam : lam ≠ 1) (s : ℂ) :
     (SelfRelates s → s.re = 1 / 2) :=
   ⟨internal_cascade_is_native_self_relation lam hlam s,
    internal_cascadeStable_iff_onLine lam hlam s,
-   RET_riemann_closure s⟩
+   selfRelates_on_weld s⟩
 
 /-! ## §4 — Capstone -/
 
@@ -225,9 +226,9 @@ theorem internal_self_relation_closure_capstone (lam : ℝ) (hlam : lam ≠ 1) :
    (`x(x)=x` ⟺ `Re=½`, the fixed locus = the closure locus); `internal_cascadeStable_iff_onLine` (both
    faces converge on the line); `offline_escapes` (off-line content not cascade-stable); and the native
    bridge (§3½) — `internal_cascade_is_native_self_relation` (the internal cascade face IS `SelfRelates`),
-   `internal_closure_is_native` (assembled, into `RET_riemann_closure`). Built on shipped
+   `internal_closure_is_native` (assembled, into `selfRelates_on_weld`). Built on shipped
    `GranularAmbientViewAsPointing.radialDisp` + `SelfRelation.FixedPointSet` (the `x = f x` form) +
-   `RETRiemannClosureNative`.
+   `WeldTheorem`.
 
 2. **What this unmasks (coupling #3, where the closure lands).** The internal `x(x)=x` self-relation is
    re-sourced as the descended trace-scaling cascade acting locally on the σ_T-conserved radial. The
@@ -241,9 +242,9 @@ theorem internal_self_relation_closure_capstone (lam : ℝ) (hlam : lam ≠ 1) :
    never referenced. The `lam ≠ 1` / `1 < lam` hypotheses constrain the *scaling factor* (structural),
    not any zero. The closure-locus statements are `iff`s over *arbitrary* `s : ℂ` — they inhabit
    nothing; no `s` is asserted to be a zero, self-relating, or on the line. The cascade face IS the
-   native self-relation (`internal_cascade_is_native_self_relation`), so the #3 closure is the native
-   `native_rh`, not an independent open: generated ≡ cascade-stable ≡ self-relating ≡ on-the-line, one
-   identity (GPN-strong).
+   native self-relation (`internal_cascade_is_native_self_relation`), so the #3 closure is the weld theorem
+   `selfRelation_on_weld`, adding no open of its own on RET's side: generated ≡ cascade-stable ≡ self-relating ≡
+   on-the-line, one identity (GPN-strong). This says nothing about ζ's zeros; RH stays open.
 
 4. **Scope.** 0-sorry; 0-sorry / 0-new-axiom; NO `native_decide`. Audit below
    (expect only `propext, Classical.choice, Quot.sound`).

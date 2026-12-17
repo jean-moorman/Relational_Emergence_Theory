@@ -18,7 +18,7 @@ coupling carries: for a coupling with involution `σ`, its mirror face is the sy
   `CascadeStable (internalSelfRel lam)` and the mirror reconciliation `reconcile zUnifier s = s` hold on
   exactly the same locus, the self-dual line, for `lam ≠ 1`.
 * That locus **is** the native self-relation (`mirror_locus_is_native_self_relation`:
-  `reconcile zUnifier s = s ↔ SelfRelates s`), closed by `RET_riemann_closure`
+  `reconcile zUnifier s = s ↔ SelfRelates s`), closed by `selfRelates_on_weld`
   (`mirror_closure_is_native`).
 
 Every statement is an `iff` or identity over arbitrary `s : ℂ`; no statement takes a
@@ -40,7 +40,7 @@ the `iff`s as characterizations of the line.
 
 import RET.Convergence.GCCSpectralCollapse
 import RET.Convergence.InternalSelfRelationClosure
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -53,7 +53,7 @@ open RET.Convergence.GCCSpectralCollapse
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier)
 open RET.Convergence.InternalSelfRelationClosure
   (CascadeStable internalSelfRel internal_cascadeStable_iff_onLine)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — The mirror kind = the symmetrization of the coupling's involution -/
 
@@ -95,13 +95,13 @@ theorem forward_meets_mirror (lam : ℝ) (hlam : lam ≠ 1) (s : ℂ) :
   rw [internal_cascadeStable_iff_onLine lam hlam s]
   exact (mirror_closedLocus_onLine s).symm
 
-/-! ## §3½ — the reconciliation locus IS the native self-relation (`native_rh`) -/
+/-! ## §3½ — the reconciliation locus IS the native self-relation (`selfRelation_on_weld`) -/
 
 /-- **F — the mirror's reconciliation locus IS the native self-relation.** Composing
 `mirror_closedLocus_onLine` with `selfRelates_iff_onWeld`: content is reconciled by the mirror
 (`reconcile zUnifier s = s`) exactly when it is the native self-relation `SelfRelates s`
 (`feScale s.re = s.re`, source = sink). So the shared reconciliation locus is the SAME `x(x)=x`
-self-relation `native_rh` / `RET_riemann_closure` closes ζ-free — generated content self-relates
+self-relation `selfRelation_on_weld` / `selfRelates_on_weld` closes ζ-free — generated content self-relates
 (GPN-strong), so it reaches the reconciliation locus. Not an open question. -/
 theorem mirror_locus_is_native_self_relation (s : ℂ) :
     reconcile zUnifier s = s ↔ SelfRelates s := by
@@ -110,16 +110,16 @@ theorem mirror_locus_is_native_self_relation (s : ℂ) :
 /-- **F (assembled) — the mirror reconciliation closure is the native closure.** (i) the mirror's
 reconciliation locus IS the native self-relation (`mirror_locus_is_native_self_relation`); (ii) so is the
 forward cascade face (`forward_meets_mirror` ∘ the locus identification); (iii) the native closure forces
-the line (`RET_riemann_closure`). So the mirror/return kind `modeReconciliation` hosts no independent
-RH-equivalent open: generated content self-relates (GPN-strong), hence reaches the shared reconciliation
-locus — the native `native_rh`, where the forward and mirror faces meet. -/
+the line (`selfRelates_on_weld`). So the mirror/return kind `modeReconciliation` adds no open of its own
+(RH, the step from ζ's zeros to the weld, is open and not addressed here): generated content self-relates (GPN-strong), hence reaches the shared reconciliation
+locus — the native `selfRelation_on_weld`, where the forward and mirror faces meet. -/
 theorem mirror_closure_is_native (lam : ℝ) (hlam : lam ≠ 1) (s : ℂ) :
     (reconcile zUnifier s = s ↔ SelfRelates s) ∧
     (CascadeStable (internalSelfRel lam) s ↔ SelfRelates s) ∧
     (SelfRelates s → s.re = 1 / 2) :=
   ⟨mirror_locus_is_native_self_relation s,
    (forward_meets_mirror lam hlam s).trans (mirror_locus_is_native_self_relation s),
-   RET_riemann_closure s⟩
+   selfRelates_on_weld s⟩
 
 /-! ## §4 — Capstone -/
 

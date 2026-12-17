@@ -9,10 +9,12 @@ with eigenvalues in the closed unit disk `‖λ‖ ≤ 1` (`compression_eigenval
 positivity). Step 3 is the spectral identification — that the ζ-zeros are the resonances of `T_s`. This
 module states that target precisely and proves the first genuine reduction off it.
 
-## The parametrization (the ζ-shadow extraction, stated precisely; native closure is `native_rh`)
+## The parametrization (the ζ-side target, stated precisely; open)
 
-Re-graded 2026-06-21: RH is closed natively (`NativeRHFromSelfRelation.native_rh`, ζ-free). `ResonanceZeroParam`
-below is the ζ-shadow/operator extraction (Principle XVI), not the load-bearing open.
+RH is open. The weld theorem (`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse`
+and does not mention ζ, and the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved. `ResonanceZeroParam` below implies RH (with the
+functional equation); `ResonanceZeroParam` is not proved.
 
 `ResonanceZeroParam s`: every completed-ζ zero `ρ` is a genuine eigenmode of the compression `T_s` (on
 some adelic cokernel `K`) with eigenvalue **`λ_ρ = exp(s·(ρ − ½))`** — the resonance↔zero map (Connes'
@@ -36,13 +38,13 @@ completedRiemannZeta ρ`, the dual zero `1−ρ` also satisfies `Re(1−ρ) ≤ 
 
 ## What this says about the program
 
-RET's RH closure is native (`NativeRHFromSelfRelation.native_rh`). This reduction works on the ζ-shadow:
-it isolates `ResonanceZeroParam` (the resonance=zero / Connes operator-realization on the cokernel — the
-shadow's extraction, not a closure open), and shows the rest is FREE: the contraction bound (already
+RH is open; this module does not prove it. This reduction works on the ζ side:
+it isolates `ResonanceZeroParam` (the resonance=zero / Connes operator-realization on the cokernel — an
+unproved statement that implies RH), and shows the rest is FREE: the contraction bound (already
 shipped) gives one half, the
 functional equation gives the other. Notably it needs only the one-sided bound `‖λ‖ ≤ 1` — **Weil
 positivity (`‖λ‖ = 1`, resonances on the circle) is not separately required**; the contraction inequality
-plus FE-symmetry suffice. The honest ζ-shadow content is the parametrization itself — realizing the zeros as
+plus FE-symmetry suffice. The open ζ-side content is the parametrization itself — realizing the zeros as
 compression eigenmodes — which is RH-grade (a `Re ρ > ½` zero is exactly what the contraction forbids, so
 the realization is the whole problem, correctly localized). NOT a wall: it is Connes' realization on the
 right object, and the reduction shows precisely how little extra is needed once it is in hand.
@@ -78,9 +80,9 @@ resolves — to the one constant. -/
 
 export RET.Convergence.ApproxSpectrumFacts (resonance_modulus)
 
-/-! ## §2 — The resonance=zero parametrization (the ζ-shadow extraction; native closure is `native_rh`) -/
+/-! ## §2 — The resonance=zero parametrization (the ζ-side target; open) -/
 
-/-- **THE ζ-SHADOW TARGET (native closure: `native_rh`; re-graded 2026-06-21).** `ResonanceZeroParam s`: every completed-ζ zero `ρ` is realized as a
+/-- **THE ζ-SIDE TARGET (open; it implies RH and is not proved).** `ResonanceZeroParam s`: every completed-ζ zero `ρ` is realized as a
 genuine eigenmode of the compression `T_s` on some adelic cokernel `K`, with eigenvalue
 `λ_ρ = exp(s·(ρ − ½))` — the resonance↔zero map. Connes' spectral realization on RET's positive
 crossed-product GNS. Does NOT presuppose `Re ρ`. -/
@@ -130,7 +132,7 @@ theorem resonance_param_implies_RH (s : ℝ) (hs : 0 < s) (h : ResonanceZeroPara
 /-! ## §R-alpha — R-α verification
 
 1. **REAL (0-sorry, new).** `resonance_modulus` (the parametrized eigenvalue's modulus is
-   `exp(s(Re ρ−½))`); `ResonanceZeroParam` (the ζ-shadow extraction — zeros as compression eigenmodes via
+   `exp(s(Re ρ−½))`); `ResonanceZeroParam` (the open ζ-side target — zeros as compression eigenmodes via
    `λ_ρ = exp(s(ρ−½))`); `resonance_param_forces_left` (the contraction bound `‖λ‖ ≤ 1` ⟹ `Re ρ ≤ ½`);
    `resonance_param_implies_RH` (+ functional equation ⟹ `Re ρ = ½`).
 
@@ -140,9 +142,9 @@ theorem resonance_param_implies_RH (s : ℝ) (hs : 0 < s) (h : ResonanceZeroPara
    `‖λ‖ = 1` (the circle / unitarity). Weil positivity (`‖λ‖ = 1`) is NOT separately needed — contraction
    + FE suffice.
 
-3. **The ζ-shadow's operator-realization.** `ResonanceZeroParam` — the resonance=zero realization
-   (Connes on the adelic cokernel) — is the shadow's operator extraction, not a closure open (RET's RH
-   closure is `native_rh`). Correctly localized: a `Re ρ > ½` zero is precisely what the contraction
+3. **The ζ-side operator-realization (open).** `ResonanceZeroParam` — the resonance=zero realization
+   (Connes on the adelic cokernel) — implies RH and is not proved; RH is open (the weld theorem
+   `selfRelation_on_weld` does not mention ζ). Correctly localized: a `Re ρ > ½` zero is precisely what the contraction
    forbids, so realizing the zeros as compression eigenmodes is the operator-grade recovery — the right
    object is in hand and the reduction shows how little extra is needed.
 

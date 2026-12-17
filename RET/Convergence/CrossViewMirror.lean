@@ -17,7 +17,7 @@ With the other couplings' faces (`IRCForwardMeetsMirror`; `reconcile_FE_eq_gccCo
 `MirrorFaceReconciliation.forward_meets_mirror`; `GranularAndIntegrationMirror` for granular and
 integration; the phase coupling is the reconciliation itself), `modeReconciliation` is carried by all
 seven as their shared return face. That generated content reaches this locus is the native closure
-(`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`).
+(`TheReturnRetractsToTheWeld`, `WeldTheorem`).
 
 No statement takes a `completedRiemannZeta` hypothesis; `0 < s` is the scale. 0-sorry / 0-new-axiom;
 no `native_decide`.

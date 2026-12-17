@@ -10,7 +10,8 @@ idempotent symmetrization `P = (1+σ)/2`, and its closed locus is proved literal
 line `{z | z.re = 0}` (i.e. `{ρ | ρ.re = ½}`). So the abstract `ReturnsClosed P gen` becomes the literal
 "every generated zero is on the critical line" = RH; Weil positivity is its universal form
 (`positivity_iff_self_dual`). This verifies the wiring end-to-end; it does NOT discharge the law (that the
-ζ-zeros actually return into the closed locus = R5 = RH is the ζ-shadow premise (native closure: `native_rh`; re-graded 2026-06-21, not smuggled).
+ζ-zeros actually return into the closed locus = R5 = RH is the ζ-shadow premise, named and not smuggled;
+it is open).
 -/
 
 import RET.Convergence.ReturnClosureLaw
@@ -96,7 +97,7 @@ theorem weilPositive_iff_all_on_line :
 /-- **REAL — the law, literally.** `ReturnsClosed P gen` ("generated content returns closed") is exactly
 "every generated `z` is on the critical line" (`Re z = 0`). Abstract law and literal RH locus coincide —
 the wiring is verified end-to-end. Discharging it for the actual ζ-zeros (that they DO return into this
-locus) is R5 / Weil positivity, the ζ-shadow premise — NOT proved here. [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21] -/
+locus) is R5 / Weil positivity, the ζ-shadow premise — NOT proved here, and equivalent to RH, which is open. -/
 theorem returnsClosed_iff_on_critical_line (gen : Set ℂ) :
     ReturnsClosed returnP gen ↔ ∀ z ∈ gen, z.re = 0 := by
   unfold ReturnsClosed

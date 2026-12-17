@@ -25,11 +25,12 @@ REAL (0-sorry, new): `self_dual_iff_critical_line` (`1 − s = s̄ ↔ Re s = 1/
 IS the critical line), `weil_term_self_relation_of_onLine` (on the line, `W(s) = ‖f(s)‖²`, the
 forced self-relation, for FE-symmetric `f`), `weil_term_nonneg_of_onLine` (hence `W(s) ≥ 0`),
 `offLine_is_cross_relation` (off the line the FE-pair ≠ conjugate — a cross-relation). RESIDUAL
-(ζ-shadow / no-other (XVI), NOT separately proven): the CONVERSE for the actual zeros — that the off-line  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+(ζ-shadow / no-other (XVI), NOT separately proven): the CONVERSE for the actual zeros — that the off-line
 cross-relation is negative-definite, so positivity for ALL test functions forces every zero
 on-line (Weil's criterion, the deep analytic content, ⟺ RH). The positivity is here SOURCED from
 self-relation closure (forced where `f` self-relates); the negative-definiteness of off-line
-terms is the ζ-shadow extraction (native closure: `native_rh`; re-graded 2026-06-21).
+terms is the ζ-shadow extraction: equivalent to RH, open (the weld theorem `selfRelation_on_weld` is ζ-free
+and does not supply it).
 -/
 
 import RET.Convergence.ADSOperatorGradeRHChain
@@ -129,7 +130,8 @@ theorem weil_term_positive_iff_self_dual (f : ℂ → ℂ) (hfe : ∀ z, f (1 - 
 3. **RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven).** The CONVERSE for the actual zeros — that the
    off-line cross-relation is negative-DEFINITE, so positivity for all test functions forces every
    zero on-line (Weil's criterion). That is the deep analytic content, ⟺ RH. The positivity
-   STRUCTURE is sourced here; the negative-definiteness is the ζ-shadow extraction (native closure: `native_rh`).
+   STRUCTURE is sourced here; the negative-definiteness is the ζ-shadow extraction (equivalent to RH, open; the weld theorem
+   `selfRelation_on_weld` is ζ-free).
 
 4. 0-sorry, 0-new-axiom (audit below).
 -/

@@ -20,7 +20,7 @@ on the critical line. So the No-Privileged-Selection *condition* is precisely th
 Does Principle XI / the emergence principle `x(x)=x` *establish* the condition for the ζ-spectrum — i.e.
 force "no anti-self-dual content"? Reading it forward: `x(x)=x` says genuine existence is a *positive*
 self-relation; an anti-self-dual direction (`x(x) = −x·x`) is an anti-self-relation, which `x(x)=x` would
-exclude from genuine existence. The ζ-shadow content is whether the ζ-spectrum's self-relation is governed by  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+exclude from genuine existence. The ζ-shadow content is whether the ζ-spectrum's self-relation is governed by
 `x(x)=x` *totally* (so its content has no anti-component), i.e. whether the FE self-pairing `Q` IS the
 genuine non-negative self-pairing of the emergent content. This is R5; it is equivalent to Weil
 positivity; whether RET's emergence forces it (rather than merely characterizing it) is genuinely open —

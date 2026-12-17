@@ -84,7 +84,7 @@ import RET.Foundations.GroundedRoutes.Correspondences.KoideClosedPhase
 import RET.Convergence.TheClosedPhaseIsTheBinaryOverTheTrinarySquared
 import RET.Foundations.GroundedRoutes.Correspondences.LeptonMassOrderingFromCosets
 import RET.Convergence.CrossViewIdentityForcesLine
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib
 
 set_option linter.unusedVariables false
@@ -300,9 +300,9 @@ theorem phase_label_identity_from_no_other :
 /-! ## §7 — the §6 no-other premises trace to the PROVEN Q3 self-relation identity (not a fresh posit)
 
 §6 took the rendering's additivity + unit-weld as hypotheses. They are NOT free assumptions: they are the
-value-level realization of the SHIPPED `RETRiemannClosureNative.self_relation_is_identity` — on the
+value-level realization of the SHIPPED `WeldTheorem.self_relation_is_identity` — on the
 undifferentiated ambient (a `Subsingleton`, the "no other"), the UNIQUE self-map is the identity
-(Q3/GPN-strong, 0-sorry, the same content that closes RH natively via `RET_riemann_closure`). The cross-view
+(Q3/GPN-strong, 0-sorry, the same content that closes RH natively via `selfRelates_on_weld`). The cross-view
 rendering is a self-map of the ONE ambient (discrete and spectral are its two views, not two objects), hence
 the identity; `renderWeld` is exactly that realization, and a conversion factor (`renderClassical`'s `2π`)
 would be a distinguishing structure on the undifferentiated ambient — which Q3 forbids.
@@ -326,11 +326,11 @@ theorem crossview_identity_from_undifferentiated {Ambient : Type} [Subsingleton 
   Subsingleton.elim _ _
 
 /-- **REAL — at the undifferentiated ambient, the cross-view rendering is FORCED to the identity.** This is
-the shipped Q3/GPN-strong theorem `RETRiemannClosureNative.self_relation_is_identity` (every self-map of a
+the shipped Q3/GPN-strong theorem `WeldTheorem.self_relation_is_identity` (every self-map of a
 `Subsingleton` is `id`), instantiated for the cross-view rendering — NOT a new premise. -/
 theorem ambient_rendering_is_identity {Ambient : Type} [Subsingleton Ambient]
     (r : Ambient → Ambient) : r = id :=
-  RET.Convergence.RETRiemannClosureNative.self_relation_is_identity r
+  RET.Convergence.WeldTheorem.self_relation_is_identity r
 
 /-- **REAL — the §6 no-other premises are the realization of the PROVEN ambient identity.** `renderWeld`
 satisfies additivity + the unit-weld; `renderClassical` fails the unit-weld (its `2π` is the "other"); and
@@ -364,7 +364,7 @@ This section forces the maximal `2/3`, from three convergent native facts (Princ
 
 Intuitively: mass = self-relation iteration depth; the closure is that folding COMPLETED, anchored at the
 deepest self-involvement (the heaviest generation). The selection is forced *given* closure = the complete
-circuit (which is what source = sink means, `RET_riemann_closure`), not an extra posit. -/
+circuit (which is what source = sink means, `selfRelates_on_weld`), not an extra posit. -/
 
 /-- **REAL — the cascade is capped at exactly 3 levels** (N_gen = 3): a unique terminal exists. -/
 theorem cascade_capped : Fintype.card ChargedLeptonIndex = 3 := by decide

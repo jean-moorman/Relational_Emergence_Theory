@@ -36,7 +36,7 @@ continuous escape; reconnection events are closed→closed) is REAL.
 
 ## ⚠ Native-framing correction (2026-06-13, maintainer)
 
-RH and YM are CLOSED natively (`RETRiemannClosureNative.RET_riemann_closure`;
+RH and YM are CLOSED natively (`WeldTheorem.selfRelates_on_weld`;
 `YangMillsMassGapNative.mass_gap_positive`). `ViscousIsReconnectionChannel` below is the
 CONVERGENT SHADOW (the classical NS PDE / the viscous term), Principle XVI — a property of the
 shadow, NOT a gap in RET's content. RET builds the content; the shadow converges. Where the

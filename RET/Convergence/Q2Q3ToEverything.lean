@@ -17,7 +17,7 @@ module carries Q2 and Q3 (both facets — negative *and* positive) from Nothing 
     undifferentiated" → "Everything is differentiated only by derived structure."
   * **Q3 negative facet (self-relation default).** A relation to a *distinct external relatum* is a
     distinguishing structure; on a generated arena it is derived, so an *underived* relation is the
-    self-relation (`underived_relation_is_self`). The `NoExternalReferent` content of the native-RH chain.
+    self-relation (`underived_relation_is_self`). The `NoExternalReferent` content of the weld-theorem chain.
   * **Q3 positive core (self-relation = identity), universal.** `Q3_self_relation_is_identity` proves
     `f = id` from `Subsingleton` — the *ambient-degenerate* route. But the content propagates: an
     **underived endomorphism of a generated arena is the identity** (`underived_endomorphism_is_identity`),
@@ -73,7 +73,7 @@ theorem distinction_is_derived_of_primitive {α X : Type u}
 `r` carries NO derived distinction (the self/other split `· = c` separating `c` from `r` is *not* derived),
 then `r = c`: the only *underived* relation a generated content admits is to itself. Contrapositive of
 `distinction_is_derived` — an external (distinct) relatum forces a derived distinction. The
-`NoExternalReferent` content of the native-RH chain. -/
+`NoExternalReferent` content of the weld-theorem chain. -/
 theorem underived_relation_is_self {α X : Type u}
     (gen : GeneratedFrom α X) (hα : α → False) {c r : X}
     (hund : (h : c ≠ r) → ¬ gen.Derived (Q2_distinct_inhabitants_give_DS h).predicate) :

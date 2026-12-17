@@ -91,7 +91,7 @@ theorem fixed_of_returnsClosed {P : E →ₗ[𝕜] E} {gen : Set E} (h : Returns
    meaning of "generated content returns through the phase closure". The phase/FE involution `σ` gives the
    return `P=(1+σ)/2` whose closed locus is the critical line.
 
-3. **The ζ-shadow law (native closure: `native_rh`; re-graded 2026-06-21).** `ReturnsClosed P gen` — that the generated ζ-content lands in the closed
+3. **The ζ-shadow law (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free).** `ReturnsClosed P gen` — that the generated ζ-content lands in the closed
    locus — is Weil positivity (R5), discharging R4 and yielding RH. It is stated precisely here and is
    the single open premise; it is NOT proved and NOT smuggled. The discharge is the arithmetic landing.
 

@@ -43,7 +43,7 @@ shipped closure engine); capstone `product_formula_global_self_closure`. RESIDUA
 modes globally phase-close (the global spectral realization / Weil positivity at the norm-1 idele
 level). Does NOT prove RH.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.SelfClosureForcesRealFrequency

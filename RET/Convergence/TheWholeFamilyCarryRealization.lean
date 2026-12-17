@@ -56,7 +56,7 @@ namespace RET.Convergence.TheWholeFamilyCarryRealization
 
 open Complex MeasureTheory Set ComplexConjugate
 open RET.Convergence.GCCSpectralCollapse (gccCollapse gccCollapse_re gccCollapse_im gccCollapse_idempotent)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 open RET.Convergence.TheChannelsReadOneCoordinate (channelRead)
 open RET.Convergence.TheTotalIsThePassage (legReading the_total_is_the_passage)
 open RET.Convergence.TheFoldAtTheJointNode (omega)

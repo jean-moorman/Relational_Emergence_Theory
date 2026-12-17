@@ -79,9 +79,9 @@ slot." This is where the ζ-zeros' spectral content sits (the absorption spectru
 noncomputable def creationSlot (p : ℕ) (hp : 1 < p) : Submodule ℂ PL2 :=
   (LinearMap.range (Cₗ p hp))ᗮ
 
-/-! ## §3 — The spectral identification ON the cokernel (ζ-shadow; native closure is `native_rh`) -/
+/-! ## §3 — The spectral identification ON the cokernel (ζ-shadow; RH-grade, open) -/
 
-/-- **THE SPECTRAL IDENTIFICATION ON THE COKERNEL (ζ-shadow / no-other; native closure: `native_rh`, re-graded 2026-06-21).** Every completed-ζ zero `ρ` is
+/-- **THE SPECTRAL IDENTIFICATION ON THE COKERNEL (ζ-shadow / no-other; equivalent-grade to RH and open; the weld theorem `selfRelation_on_weld` is ζ-free).** Every completed-ζ zero `ρ` is
 realized as a rotation eigenmode living in the creation-slot cokernel: a nonzero `ξ` in
 `creationSlot p` with `rotV t ξ = e^{it·λ} ξ` and `ρ − ½ = i·λ`. I.e. the ζ-zeros ARE the spectral
 content of the creation slots — the Connes realization, now on RET's positive (Hilbert) GNS rather than

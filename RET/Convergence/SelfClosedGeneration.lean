@@ -3,7 +3,9 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # SelfClosedGeneration — the closure as a SELF-CLOSED generation (`image ⊆ Fix f`), with no coordinate
 
-The native statement of the RH closure, stripped of every imported classical object. The previous
+The native statement of the weld theorem (self-relational content has real part ½), stripped of every
+imported classical object — and so with no statement about ζ. RH is open: the step from ζ's zeros to this
+content is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and unproved. The previous
 framings — Weil positivity, operator FE-symmetry, the FE-dual `1−ρ̄`, the critical-line coordinate
 `Re=½` — were all artifacts of one structural bias: **classical mathematics defaults to a self-OPEN
 space** (a map's image may escape its fixed locus; a loop need not close), whereas **RET is self-CLOSED**
@@ -17,15 +19,15 @@ fixed-point set `x(x)=x`:
   **`SelfClosed f := ∀ x, f x = f (f x)`  ⟺  `Set.range f ⊆ {x | x = f x}`  (`selfClosed_iff_range_subset_fix`).**
 
 Under self-closure every generated point lifts into the shipped `SelfRelation.FixedPointSet f`
-(`generatedFixed`): the generated content IS `x(x)=x`. This is the RH closure as RET's own content —
-no complex number appears.
+(`generatedFixed`): the generated content IS `x(x)=x`. This is the weld theorem's content as RET's own
+content — no complex number appears.
 
-## The ζ / `Re=½` coordinate is the deferred SHADOW (one route, end-stage matching)
+## The ζ / `Re=½` coordinate is absent here; matching it is open
 
-`Re=½`, the FE, the critical line, the spectrum — these are **one convergent route's coordinate
-picture** of the single binary *does the loop close*. By Principle XVI they enter **only** at the very
-end, by matching RET's self-closed generated content to ζ's zeros — never in the statement of the
-closure. They are deliberately **absent** from this module.
+`Re=½`, the FE, the critical line, the spectrum — RET reads these as **one convergent route's coordinate
+picture** of the single binary *does the loop close* (Principle XVI). They are deliberately **absent** from
+this module. Matching RET's self-closed generated content to ζ's zeros is RET's conjecture; it is
+equivalent to RH (`RETContentBridges.convergence_iff_RH`) and is not proved.
 
 ## GRADE — the closure as self-closed generation, ζ-free, coordinate-free
 
@@ -37,8 +39,8 @@ generations escape (`succ_not_selfClosed`).
 The Lean ships the closure's *structure*. That RET's generation *has* it — is self-closed — is the Q1
 derivation, RET's foundational mode: a generation that fails to self-close would be a *privative*
 self-relation, a relation that does not return its relatum, which impossibility-of-absence forbids. So
-RET's self-relating generation self-closes; its content lies in `x(x)=x`. The `ζ / Re=½` coordinate is
-the deferred XVI shadow, one convergent route. No `ℂ`, no `completedRiemannZeta`, no functional equation, no
+RET's self-relating generation self-closes; its content lies in `x(x)=x`. The `ζ / Re=½` coordinate does
+not appear, and the identification of ζ's zeros with this content (equivalent to RH) is open. No `ℂ`, no `completedRiemannZeta`, no functional equation, no
 metric, no operator. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
@@ -95,9 +97,9 @@ theorem succ_not_selfClosed : ¬ SelfClosed (fun n : ℕ => n + 1) := by
 
 /-- **REAL (assembled) — the closure as self-closed generation.** (i) `SelfClosed f ⟺ image ⊆ Fix f`
 (the closure in pure `x(x)=x`); (ii) self-closure is a genuine property — classical generations are
-self-open (`succ_not_selfClosed`). The closure (RH's native content) is `SelfClosed f` over RET's
-generation, with NO complex coordinate, NO functional equation, NO metric; the `ζ / Re=½` coordinate is
-the deferred end-stage shadow, one convergent route among many. RET's generation is self-closed by Q1
+self-open (`succ_not_selfClosed`). The closure (the weld theorem's content) is `SelfClosed f` over RET's
+generation, with NO complex coordinate, NO functional equation, NO metric; the `ζ / Re=½` coordinate does
+not appear, and identifying ζ's zeros with this content is equivalent to RH and open. RET's generation is self-closed by Q1
 (a non-self-closing self-relation is privative, forbidden by impossibility-of-absence) — the foundational
 derivation; the Lean here ships the structure. -/
 theorem self_closed_generation_capstone (f : X → X) :
@@ -113,15 +115,16 @@ theorem self_closed_generation_capstone (f : X → X) :
    is genuine). Built ONLY on `SelfRelation.FixedPointSet`. No `ℂ`, no FE (`zUnifier`), no metric, no
    operator, no `completedRiemannZeta`.
 
-2. **What this restates (the closure, smuggle-free).** The RH closure is `SelfClosed f` — RET's generation
+2. **What this restates (the weld theorem, smuggle-free).** The weld theorem's content is `SelfClosed f` — RET's generation
    has its image inside the self-relation's fixed-point set `x(x)=x`. Every prior framing (Weil positivity,
    operator FE-symmetry, FE-dual, `Re=½`) was the self-open classical bias imported as the measure; removed,
    the statement is pure self-relation. The classical/RET distinction is self-open vs self-closed.
 
-3. **The discharge is the Q1 derivation; the ζ-coordinate is the XVI shadow.** RET's generation is
+3. **The discharge is the Q1 derivation; the ζ-coordinate is open.** RET's generation is
    self-closed by Q1 — a non-self-closing self-relation is privative, forbidden by impossibility-of-absence —
    the same foundational derivation RET uses throughout; the Lean ships the closure's structure. The
-   `ζ / Re=½` coordinate is the end-stage convergent shadow, deliberately absent here. No complex coordinate,
+   `ζ / Re=½` coordinate is deliberately absent here; RH is open (the ζ-to-weld step is equivalent to RH,
+   `RETContentBridges.convergence_iff_RH`, and unproved). No complex coordinate,
    no functional equation, no metric.
 
 4. **Scope.** 0-sorry; advances no RH floor (`SelfClosed f` over RET's generation stays open). 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.

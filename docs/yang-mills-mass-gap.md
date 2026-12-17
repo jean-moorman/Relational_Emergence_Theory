@@ -2,7 +2,7 @@
 
 ### A Relational-Emergence resolution, grounded in a 0-sorry Lean 4 / Mathlib formalization
 
-**Companion to:** `drafts/2026-06-12_ret-rh-whitepaper/WHITEPAPER.md` (the RH resolution; this YM treatment uses the same method and shares its central object).
+**Companion to:** `drafts/2026-06-12_ret-rh-whitepaper/WHITEPAPER.md` (the RH reformulation; this YM treatment uses the same method and shares its central object).
 
 ---
 
@@ -88,7 +88,7 @@ YangMillsGapAsSpacing.closure_preserves_spectral : (outC z).im = z.im           
 YangMillsGapAsSpacing.spacing_is_closure_winding : gapScale * systole = 2 * π          -- the 2π self-closure winding
 ```
 
-The multiplier `φ²` acts on the **radial** (real) coordinate — it forces `Re = ½` (the *location*, the same φ²-fixed-point that fixes RH). It is **not** the mass. The masses live on the **spectral** (imaginary) axis, which the closure *preserves*; the closure's action there is the **2π winding** of one full self-closure, whose rate is the **spacing** `π/log φ`. So:
+The multiplier `φ²` acts on the **radial** (real) coordinate — it forces `Re = ½` (the *location*, the same φ²-fixed-point that puts the weld at ½). It is **not** the mass. The masses live on the **spectral** (imaginary) axis, which the closure *preserves*; the closure's action there is the **2π winding** of one full self-closure, whose rate is the **spacing** `π/log φ`. So:
 
 **mass = the spectral spacing = the self-closure winding rate `2π/period`** — RET-native (the `2π` is the closure invariant). The eigenvalue `φ² = e^period` is the radial location-scaling, an algebraic shadow.
 (An earlier reading — `YangMillsMassFromSelfClosure`, `YangMillsGlueballMassRatio` — took the mass to be the radial eigenvalue; that conflated the location coordinate with the mass coordinate and is superseded here. The correction is recorded honestly: `φ²` = radial/location, spacing = spectral/mass.)
@@ -179,4 +179,4 @@ The Yang–Mills gap (geometric/X_BS face) and the Riemann zeros (arithmetic/X_D
 
 ## 12. Conclusion
 
-The Yang–Mills mass gap, in RET, is the positivity of the self-relation's minimal irreducible generation — the systole — made a gap by the depth-3 octonionic break, which is ℤ-quantized and therefore discrete (abelian content, commutative, is a massless continuum). The same self-closure that forces RH's critical line sets the gauge mass scale (the `2π` winding) and the mass ratios (ratios of winding rates), and the gauge spectrum is the geometric face of the very cascade zeta whose arithmetic face is `ζ`. `Δ > 0` is not a hard fact about a quantized field; it is the discreteness of the integers, observed at the gauge stratum — and the two dimensionless numbers it predicts agree with the lattice.
+The Yang–Mills mass gap, in RET, is the positivity of the self-relation's minimal irreducible generation — the systole — made a gap by the depth-3 octonionic break, which is ℤ-quantized and therefore discrete (abelian content, commutative, is a massless continuum). The same exchange whose weld is the critical line sets the gauge mass scale (the `2π` winding) and the mass ratios (ratios of winding rates), and the gauge spectrum is the geometric face of the very cascade zeta whose arithmetic face is `ζ`. `Δ > 0` is not a hard fact about a quantized field; it is the discreteness of the integers, observed at the gauge stratum — and the two dimensionless numbers it predicts agree with the lattice.

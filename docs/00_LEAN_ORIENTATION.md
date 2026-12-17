@@ -339,14 +339,30 @@ chain**: each module names what it does not derive and the next one closes it, e
 | module | what it says |
 |---|---|
 | **`SpectralGPNStrongInstantiation`** | source = sink ⟺ the spectral form ⟺ the line; the conditional `gpnStrong_forces_onLine`, whose antecedent is discharged downstream |
-| `RETRiemannClosureNative` | source = sink means `1 − σ = σ`, which means `σ = ½` |
-| `NativeRHFromSelfRelation` | the same, in the collapse's vocabulary |
+| `WeldTheorem` | source = sink means `1 − σ = σ`, which means `σ = ½` |
+| `WeldFixedLocus` | the same, in the collapse's vocabulary |
 | **`TheReturnRetractsToTheWeld`** | the antecedent, **discharged** on the return's image |
 
 *Proved, ζ-free (nothing imports Mathlib's `RiemannZeta`):* both capstones reduce to the fixed point
 of a reflection about ½. `feScale σ := 1 − σ`, and `gccCollapse s := ⟨½, s.im⟩` has real part ½ by
 `rfl`. The antecedent is discharged on generated content directly by `TheRealizationIsTheSpiral`
 (`spiral_generated_content_has_no_external_referent`), its two registers supplied by the two cascades.
+
+### ζ, natively, and the one open step
+
+| module | what it says |
+|---|---|
+| `SelfCoverPrimeIndecomposable` | the indecomposable self-covers of the circle are the primes |
+| **`TheLoopsSelfRelationsAreThePrimes`** | their product is `riemannZeta` on `Re s > 1` |
+| `TheLoopsHeatTraceIsTheCompletedZeta` | the heat trace's exchange law `heatTrace (1/x) = x^{½} · heatTrace x` (Poisson) |
+| **`TheSpectralPoleReadingIsUnique`** | a reading (Mellin where it converges, linear, covariant under the ruler's moves) is unique, exists exactly off `0` and `½`, and reads the covers' trace at `s/2` as `completedRiemannZeta s`; no analytic continuation |
+| **`TheReadingsProductSplitsAtTheExchange`** | every zero of the reading is fixed by the exchange ⟺ `RiemannHypothesis` (`isEmpty_unfixedIndex_iff`) |
+
+**RH is open.** These modules restate the whole setting of RH natively, each piece proved equal to its
+classical counterpart. The product and the reading meet through Mathlib's `ζ`, not through a native theorem
+joining them, and the reading's symmetry under `s ↦ 1 − s` is proved by rewriting to Mathlib's functional
+equation. The open step is the last row: the exchange pairs each zero with `1 − ρ̄`, and RH needs each zero
+to be fixed by it.
 
 ---
 
@@ -370,3 +386,7 @@ Each is drawn from a specific error, not invented. NEVER FALL PREY TO THESE:
    its derivation, and statements whose name promises more than the type delivers.
 8. **Hunting for a decidable proxy in place of a derivation.** A conjunct that compiles is not a
    ground. Ask what the passage *is* before asking what will typecheck.
+9. **Citing a resonance that is on the line by definition.** `NativeSelfZetaResonanceClosure`,
+   `NativeSelfZetaInfiniteLimit` and `ResonanceHeightFromOrbitLength` put their resonances on the weld by
+   definition (`resonance := ρ.re = ½`, `SelfResonant`, `nativeZero := ½ + …`). They say nothing about ζ's
+   zeros; never cite them as evidence that ζ's zeros are on the line.

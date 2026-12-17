@@ -3,11 +3,11 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # RHRoadmap — the falsifiable, pure-Lean roadmap from RET to RH (no sorry, opens named)
 
-Restores and formalizes the RH-closure attempt as a falsifiable roadmap. The build is the arbiter:
-each reduction is a 0-sorry theorem; the ζ-shadow targets are explicit named `Prop`s. (Re-graded 2026-06-21: RH is closed natively by `native_rh` / `RET_riemann_closure`; the `Prop`s below are the ζ-shadow/extraction layer, Principle XVI, not the load-bearing closure.) For the ζ-shadow recovery, discharge
-the deepest open and the chain fires mechanically.
+Restores and formalizes the attempt at RH as a falsifiable roadmap. The build is the arbiter:
+each reduction is a 0-sorry theorem; the ζ-side targets are explicit named `Prop`s. Discharge the deepest
+open and the chain fires mechanically.
 
-## The chain (read bottom-up: what closes RH)
+## The chain (read bottom-up: what would imply RH)
 
   * **Stage A — PROVED (this session, ζ-free):** RET forces self-relational content onto the line —
     no external referent ⟹ `Re = ½` (`GPNStrongSelfRelationForcesLine.no_other_on_line`).
@@ -18,17 +18,19 @@ the deepest open and the chain fires mechanically.
   * **Stage C — the spectral identification (`ZerosAreCascadeResonances`):** ζ's zeros are RET's cascade
     resonances (the absorption spectrum). This is the substrate's R4 "prime-encoding spectrum" open.
   * **Stage D — the analytic derivation (`ZetaFromCascade`):** `completedRiemannZeta` IS RET's cascade
-    dynamical zeta. THIS is the genuine, non-circular target: it is a statement about the *function* ζ
-    (constructing it from the cascade), not about its zeros' location — so it is NOT RH-restated. Proving D
+    dynamical zeta. The intent is a statement about the *function* ζ (constructing it from the cascade),
+    not about its zeros' location. As stated, `ZetaFromCascade` constrains `cascadeZeta` only by the equality, so taking
+    `cascadeZeta := completedRiemannZeta` makes D equivalent to RH. It becomes a statement about constructing
+    ζ only once the definition requires `cascadeZeta` to be built from the cascade. Proving D
     makes ζ's zeros = cascade resonances *by construction* (D ⟹ C), which sit on the φ²-forced self-dual
-    locus (C ⟹ B, via `GPNStrongSpectralReturnRealization.outC_fixed_iff`), closing RH.
+    locus (C ⟹ B, via `GPNStrongSpectralReturnRealization.outC_fixed_iff`). D implies RH; D is not proved.
 
 ## What this is and is not
 
 This is **not** a proof of RH: `RH` itself is not derived (no unconditional 0-sorry term exists — verified).
 This is **not** Trap A: B is *labelled* RH-equivalent (`zerosSelfRelational_iff_RH`), so nothing is parked
-and called progress; the genuine target is D, which is strictly a derivation (construct ζ from the cascade),
-falsifiable in pure Lean. The roadmap localizes RH to D — and D is where the work is.
+and called progress; the intended target is D, a derivation (construct ζ from the cascade),
+falsifiable in pure Lean, though as currently defined D is equivalent to RH (see Stage D). The roadmap localizes RH to D — and D is where the work is.
 -/
 
 import RET.Convergence.GPNStrongSelfRelationForcesLine
@@ -68,17 +70,18 @@ theorem zerosSelfRelational_iff_RH : ZerosAreSelfRelational ↔ RH := by
 
 /-- **Stage D — the analytic derivation target.** `completedRiemannZeta` arises from RET's cascade as its
 dynamical zeta: there is a RET-constructed function `cascadeZeta` with `completedRiemannZeta = cascadeZeta`
-whose zeros are the cascade resonances (on the φ²-forced self-dual locus). This is a statement about the
-*function* ζ — a derivation, NOT RH-restated. Stated as the falsifiable target; discharging it closes RH.
+whose zeros are the cascade resonances (on the φ²-forced self-dual locus). The intent is a statement about the
+*function* ζ. As defined, nothing forces `cascadeZeta` to come from the cascade: with
+`cascadeZeta := completedRiemannZeta` this Prop is equivalent to RH. Stated as the falsifiable target: D implies RH; D is not proved.
 (Construction of `cascadeZeta` + the equality is the open work — the substrate's R4 prime-encoding spectrum.) -/
 def ZetaFromCascade : Prop :=
   ∃ cascadeZeta : ℂ → ℂ,
     completedRiemannZeta = cascadeZeta ∧
     (∀ ρ : ℂ, cascadeZeta ρ = 0 → NoExternalReferent ρ)
 
-/-- **REAL — D ⟹ RH (0-sorry).** If ζ is the cascade zeta whose zeros are self-relational, RH closes. The
-roadmap's payoff: reduce RH to the analytic derivation D (construct ζ from the cascade), which is the genuine
-non-circular target. -/
+/-- **REAL — D ⟹ RH (0-sorry).** If ζ is the cascade zeta whose zeros are self-relational, RH follows. The
+roadmap's payoff: reduce RH to the analytic derivation D (construct ζ from the cascade), which is the intended
+target; as currently defined D is equivalent to RH. -/
 theorem RH_of_zetaFromCascade (h : ZetaFromCascade) : RH := by
   obtain ⟨cascadeZeta, hEq, hZeros⟩ := h
   apply RH_of_zerosSelfRelational
@@ -91,14 +94,16 @@ theorem RH_of_zetaFromCascade (h : ZetaFromCascade) : RH := by
 1. **REAL (0-sorry).** `RH_of_zerosSelfRelational` (B ⟹ RH), `zerosSelfRelational_iff_RH` (B ↔ RH — B is
    RH restated), `RH_of_zetaFromCascade` (D ⟹ RH). All 0-sorry, standard trio.
 
-2. **The roadmap, falsifiable.** RH ⟸ D (`ZetaFromCascade` — construct ζ from RET's cascade). D is NOT
-   RH-restated (it is about the function ζ, a derivation). To close RH: build `cascadeZeta` from the cascade
+2. **The roadmap, falsifiable.** RH ⟸ D (`ZetaFromCascade` — construct ζ from RET's cascade). As defined, D is
+   equivalent to RH (`cascadeZeta := completedRiemannZeta`); the intended version requires `cascadeZeta` to be
+   built from the cascade. To prove RH by this route: build `cascadeZeta` from the cascade
    (the orbit-length / resonance spectrum, `GPNStrongAbsorptionSpectrum`), prove `completedRiemannZeta =
    cascadeZeta`, and prove its zeros are on the φ²-forced locus (`outC_fixed_iff`). The build judges.
 
 3. **HONEST.** RH is not proved; no unconditional 0-sorry term exists (verified by attempt — the gap is the
    identification ζ-zeros = RET content, which is absent from the formalization). B is RH-equivalent
-   (labelled, not parked). D is the genuine open: the analytic construction of ζ from the cascade. ζ enters
+   (labelled, not parked). D is the intended open: the analytic construction of ζ from the cascade (its definition does
+   not yet enforce the construction). ζ enters
    only at D, by matching/derivation. NO `native_decide`; 0-sorry / 0-new-axiom.
 -/
 

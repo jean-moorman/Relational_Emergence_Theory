@@ -3,12 +3,14 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # TraceFormulaAsD — the trace formula's two faces (the convergent shadow, assembled)
 
-**RET's RH closure is native (`NativeRHFromSelfRelation.native_rh`).** This module assembles the
+**RH is open: the weld theorem (`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of
+`gccCollapse` and does not mention ζ, and the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved.** This module assembles the
 trace-formula structure of the **convergent shadow** (Principle XVI): the discrete face (Frobenius
 prime-orbits `frob`) and the spectral face (the modular flow `flowU2` on the positive GNS space
 `PhaseL2`) as the two faces of one comparison map (`𝒟 = X_BS ∘ X_DB`), from shipped native theorems.
-No foreign mathematics, and no Hilbert–Pólya realization required — these are the shadow's two faces,
-bearing no closure load.**
+No foreign mathematics, and no Hilbert–Pólya realization required — these are the shadow's two faces;
+they do not prove RH.
 
 The trace formula's two sides:
   * **DISCRETE / geometric face (prime orbits).** `frob p` (`RHAdelicFrobeniusIndexing`) — the p-fold
@@ -27,18 +29,17 @@ The trace formula's two sides:
 These are the two faces of `𝒟` (the discrete–spectral duality of the three trinaries / H-DS.1) as the
 trace formula's geometry, on the positive completion `L²(U(1))` (Stone-free Fourier multiplier — the
 Krein obstruction that strands classical Connes is DISSOLVED, not open). This is the convergent shadow's
-structure; the line is forced **natively** (`native_rh`), not by this assembly. The quantitative
-`−ζ'/ζ`-poles = zeros (the explicit formula, the shadow made quantitative) is the further shadow recovery
-(`GlobalExplicitFormulaPoleZero`), downstream — not a wiring the closure waits on.
+structure; it does not place ζ's zeros on the line (the weld theorem `selfRelation_on_weld` places only
+`gccCollapse`'s fixed points there). The quantitative `−ζ'/ζ`-poles = zeros (the explicit formula, the
+shadow made quantitative) is the further shadow recovery (`GlobalExplicitFormulaPoleZero`), downstream.
 
-## REAL — the shadow's trace-formula assembly (the closure is native)
+## REAL — the shadow's trace-formula assembly (RH is open)
 
 REAL (0-sorry): the assembly `trace_formula_as_D` wiring the discrete face (`frob_character`,
 `frob_fixedCard`), the intertwining (`frob_rotateR_commute`), and the spectral face on the positive space
 (`flowU2_diagonal`, `weilFormGNS_nonneg`, `modularSpectrum_dense`); `drum_periods_are_primes` (the length
 face). These are the shipped native faces of the convergent shadow (XVI); the quantitative `−ζ'/ζ`-poles
-= zeros (the explicit formula) is the further shadow recovery. RET's RH closure is `native_rh`; none of
-this bears closure load.
+= zeros (the explicit formula) is the further shadow recovery. None of this proves RH, which is open.
 -/
 
 import RET.Convergence.RHArchimedeanTypeIIIFlow

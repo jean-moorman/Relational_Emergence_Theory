@@ -104,7 +104,7 @@ completion of `X_DS` across both ranges.
 
 Scope: this extends the phase coupling's reach across both ranges. The closure of
 the content it sources is the native closure, shipped separately
-(`RETRiemannClosureNative`); ζ is its convergent shadow (XVI). -/
+(`WeldTheorem`); ζ is its convergent shadow (XVI). -/
 theorem phaseCoupling_extends_to_nonDualizable_via_cascade :
     (generativeStratum = phaseCouplingNonDualizableStratum) ∧
     (phaseCouplingNonDualizableStratum.bandLimited = false) ∧
@@ -133,7 +133,7 @@ theorem phaseCoupling_extends_to_nonDualizable_via_cascade :
    recognized 𝒟 = the e-invariant), this extends the architecture across both
    ranges. The forcing (shipped) acts on the content the cascade now sources; that
    generated content is on the line is the native closure, shipped separately
-   (`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`). Identifying that
+   (`TheReturnRetractsToTheWeld`, `WeldTheorem`). Identifying that
    content with the classical ζ's zeros is the convergent shadow (XVI).
 
 4. Still open here: the stratum-23 `β_{n-d}` ↔ cascade refinement.

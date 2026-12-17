@@ -112,7 +112,7 @@ theorem ret_one_self_relation_projected :
     -- III. the grid — 2×(3+1)
     Fintype.card (ProjectionContentGrid.Scale × ProjectionContentGrid.Content) = 8 ∧
     -- IV. the Clay closures — three faces of the one self-relation
-    (∀ ρ : ℂ, RETRiemannClosureNative.SelfRelates ρ → ρ.re = 1 / 2) ∧
+    (∀ ρ : ℂ, WeldTheorem.SelfRelates ρ → ρ.re = 1 / 2) ∧
     0 < YangMillsMassGapNative.massGap ∧
     (∀ θ : ℝ, NavierStokesClosureNative.FluidSelfRelates θ → NavierStokesRegularityNative.Regular θ) ∧
     -- V. the empirical readings
@@ -133,7 +133,7 @@ theorem ret_one_self_relation_projected :
    MacroMicroDualSecondRoute.macroMicroDual_is_rh_reflection_recentered,
    NullBridgeProjection.bridge_connects_faces,
    ProjectionContentGrid.card_grid,
-   RETRiemannClosureNative.RET_riemann_closure,
+   WeldTheorem.selfRelates_on_weld,
    YangMillsMassGapNative.mass_gap_positive,
    NavierStokesClosureNative.RET_navier_stokes_closure,
    MixingFromMassRatios.cabibbo_amplitude_ratio,
@@ -149,7 +149,7 @@ theorem ret_one_self_relation_projected :
 1. **REAL (0-sorry).** Every conjunct of `ret_one_self_relation_projected` is an already-shipped 0-sorry
    theorem: the one flow (`group_law`, the systole); the three faces (`dual_is_reciprocal`, `self_dual_iff_unit`,
    `macroMicroDual_is_rh_reflection_recentered`, `bridge_connects_faces`); the grid (`card_grid`); the three Clay
-   closures (`RET_riemann_closure`, `mass_gap_positive`, `RET_navier_stokes_closure`); the empirical readings
+   closures (`selfRelates_on_weld`, `mass_gap_positive`, `RET_navier_stokes_closure`); the empirical readings
    (`cabibbo_amplitude_ratio`, `metaEoS_w0_upper`); the gravity arc (`metric_rate_is_systole`,
    `metric_self_relates_iff_planck`, `gravitonPolarizations_3plus1`, `inhomogeneous_EFE`,
    `graviton_massless_lightlike`). The capstone is their conjunction — the synthesis is the content.

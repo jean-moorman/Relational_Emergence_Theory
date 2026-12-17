@@ -34,7 +34,7 @@ NOT settled (and not by this): the **global** Weil positivity is the form summed
 content (the explicit formula), not a single mode. The single-mode indefiniteness does not make the
 global form indefinite — whether the global form (over the real zero content) is `≥ 0` is exactly RH.
 So the computation says: the *local* extension fails (definitively), and the *global* positivity over
-the real zeros is the ζ-shadow / no-other (native closure: `native_rh`; re-graded 2026-06-21). The self-relation gives the diagonal sum; the reflection
+the real zeros is the ζ-shadow / no-other (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free). The self-relation gives the diagonal sum; the reflection
 needs the difference non-negative *on the actual spectrum*, which is where the zeros sit, which is RH.
 
 ## Honest grade
@@ -111,7 +111,7 @@ theorem cross_term_nonneg_iff (z : ℂ) :
 3. **OPEN (RH-grade).** The *global* Weil positivity is the cross-term summed over the actual zero
    content (the explicit formula), not a single mode. The single-mode indefiniteness does not decide
    the global form; whether the global form over the real zeros is `≥ 0` is RH. The computation settles
-   the local extension (it fails) and locates the ζ-shadow question as the global positivity over the real  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+   the local extension (it fails) and locates the ζ-shadow question as the global positivity over the real
    spectrum.
 
 4. **Scope.** 0-sorry shipping advances no substantive floor; 0-sorry, 0-new-axiom (audit below).

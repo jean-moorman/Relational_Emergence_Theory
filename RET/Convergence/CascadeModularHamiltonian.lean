@@ -38,7 +38,7 @@ OPEN (RH-grade — NOT touched here): **the spectrum built here is the systoles 
 lengths / mode energies), NOT the ζ-zeros.** The zeros are the resonances of this Hamiltonian's
 partition function `Z(β) = ∏_k (1 − e^{−β c_k})^{−1}` (the dynamical zeta, `KMSModularScale`), and
 whether they sit on `Re = ½` (the canonical KMS scale `β = 1`) is the keystone — the Connes
-positivity. It builds the operator; the zeros-from-its-partition-function is the ζ-shadow step (native closure: `native_rh`; re-graded 2026-06-21).
+positivity. It builds the operator; the zeros-from-its-partition-function is the ζ-shadow step, and it is open.
 -/
 
 import RET.Convergence.GL2ZMobiusOrbits

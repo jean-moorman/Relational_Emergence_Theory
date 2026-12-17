@@ -39,8 +39,8 @@ REAL (0-sorry, new): `isPhaseLift_mul`, `winding_add`, `endpoint_holonomy_eq`,
 `holonomy_trivial_iff_winding_int`, `completedZeta_eq_Gammaℝ_mul`, `isPhaseLift_completedZeta`,
 `winding_completedZeta_split` (the N(T) main-term/`S(T)` split as winding additivity). RESIDUAL
 (named, not `sorry`): the contour formula `winding = #zeros`; the Stirling asymptotic of the
-archimedean phase. This is the zero-counting (N(T)) machine — ζ-shadow analytic (XVI), atop the
-native closure `native_rh`; it bears no closure load.
+archimedean phase. This is the zero-counting (N(T)) machine — ζ-shadow analytic (XVI). It does not bear on RH, which is
+open (the weld theorem `selfRelation_on_weld` is ζ-free).
 -/
 
 import RET.Convergence.PhaseHolonomyDefect
@@ -166,7 +166,7 @@ theorem winding_completedZeta_split {σ : ℝ} (hσ : 0 < σ) {LA Lζ : ℝ → 
    (ii) The **Stirling asymptotic of the archimedean phase** `arg Γ_ℝ(σ+iT) ~ (T/2)log(T/2π) − T/2`
    (the Riemann–Siegel theta = the main term) — complex Stirling on verticals, the same Γ-vertical
    family `RHGammaVerticalDecay` built elementarily. This is the zero-counting machine — ζ-shadow
-   analytic (XVI); the closure is native (`native_rh`), and this bears no closure load.
+   analytic (XVI). It does not bear on RH, which is open (the weld theorem `selfRelation_on_weld` is ζ-free).
 
 4. 0-sorry, 0-new-axiom (audit below).
 -/

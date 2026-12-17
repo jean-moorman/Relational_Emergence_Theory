@@ -32,8 +32,9 @@ ships (`R = det` of the height-pairing Gram on the Mordell–Weil lattice).
 ## §3 — The chain to RH
 
 `height_norm_closes_RH`: a height-metric embedding `φ` with `arithHeight (ρ i) = ‖φ i‖²` (the Néron–Tate
-realization) + the functional-equation symmetry (a theorem) ⟹ RH. The positivity is `‖φ‖² ≥ 0`; the
-premise is the embedding's existence, NOT RH.
+realization) + the functional-equation symmetry (a theorem) ⟹ RH. The positivity is `‖φ‖² ≥ 0`. The
+embedding implies RH; it is not constructed. Such an embedding (into `ℝ`, say) exists exactly when every
+`arithHeight ρ ≥ 0`, so given the FE its existence is equivalent to RH.
 
 ## Honest disposition — the residual, sharpest form
 
@@ -90,11 +91,11 @@ theorem height_regulator_nonneg (a b d : ℝ) (hpsd : b * b ≤ a * d) :
 
 variable {ι : Type*}
 
-/-- **REAL — the height-metric embedding closes RH.** If there is a height-metric embedding `φ` (into a
+/-- **REAL — the height-metric embedding implies RH; it is not constructed.** If there is a height-metric embedding `φ` (into a
 normed space) realizing each ρ-cycle self-height as a squared norm, `arithHeight (ρ i) = ‖φ i‖²` (the
 Néron–Tate / Arakelov realization), AND the functional-equation symmetry holds (a theorem about ζ), then
-RH (`Re = ½` for all zeros). The positivity is `‖φ‖² ≥ 0` (self-relation); the premise is the embedding,
-NOT RH. Via `ArithmeticCastelnuovoSeveri.height_positivity_closes_RH`. -/
+RH (`Re = ½` for all zeros). The positivity is `‖φ‖² ≥ 0` (self-relation). No RH is assumed, but given the
+FE the embedding's existence is equivalent to RH. Via `ArithmeticCastelnuovoSeveri.height_positivity_closes_RH`. -/
 theorem height_norm_closes_RH {W : Type*} [NormedAddCommGroup W]
     (ρ : ι → ℂ) (φ : ι → W)
     (hemb : ∀ i, arithHeight (ρ i) = ‖φ i‖ ^ 2)
@@ -114,7 +115,7 @@ theorem height_norm_closes_RH {W : Type*} [NormedAddCommGroup W]
    lattice/Hilbert norm), the same self-relation `‖z‖² ≥ 0` (`x(x)=x`) that opened this RH arc. The
    residual folds back to the arc's opening move; the BSD-regulator covolume gives its lattice form.
 
-3. **RESIDUAL (the height-metric embedding — the named frontier, not a permanent gap).** Construct
+3. **RESIDUAL (the height-metric embedding — the named frontier; equivalent to RH given the FE, open).** Construct
    `φ` with `arithHeight ρ = ‖φ ρ‖²` for the actual ζ-zero ρ-cycles: the Néron–Tate / Arakelov height
    metric on `Spec ℤ ×_{𝔽₁} Spec ℤ` realizing the primitive ρ-cycle self-height as a squared norm (RET
    lever `𝕊 = K(𝔽₁)`, diagonal `x(x)=x`; the same height pairing `BSDRegulatorBridge` ships for the

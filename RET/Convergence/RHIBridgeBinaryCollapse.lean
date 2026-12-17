@@ -39,7 +39,7 @@ functional equation. Equivalently the Klein four `⟨A, K⟩` (rank 2) collapses
 `⟨K⟩ = ⟨FE⟩` (rank 1) — the FE-orbit `{ρ, 1−ρ, ρ̄, 1−ρ̄}` collapses to its fixed point (on the line).
 `OneBinaryOnResonances` is exactly this; `rh_from_one_binary` reads off RH.
 
-## Why this is the RET-native forcing (the ζ-shadow, well-framed — NOT a positivity)  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+## Why this is the RET-native forcing (the ζ-shadow, well-framed — NOT a positivity)  [equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free]
 
 The resonances are the spectral shadow of the **indecomposable** self-covers — the primes (M1,
 `SelfCoverPrimeIndecomposable`). An indecomposable self-relation carries only the **minimal** binary
@@ -162,9 +162,9 @@ theorem oneBinary_iff_conj_eq_FE :
   · intro h ρ hρ; exact (collapse_iff (strip ρ)).mpr (h ρ hρ)
   · intro h ρ hρ; exact (collapse_iff (strip ρ)).mp (h ρ hρ)
 
-/-- **CONDITIONAL (ζ-shadow recovery; native closure: `native_rh`) — RH for the completed ζ from the one-binary collapse.** Given the ζ-shadow
+/-- **CONDITIONAL (ζ-shadow recovery) — RH for the completed ζ from the one-binary collapse.** Given the ζ-shadow
 `OneBinaryOnResonances` (the Klein four collapses to the minimal ℤ/2 on the resonances), every
-completed-ζ zero is on the critical line. Pure assembly over §3; the ζ-shadow target (native closure: `native_rh`; re-graded 2026-06-21).
+completed-ζ zero is on the critical line. Pure assembly over §3. `OneBinaryOnResonances` implies RH; it is not proved.
 NOT a proof of RH. -/
 theorem rh_from_one_binary (h : OneBinaryOnResonances) :
     ∀ ρ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2 :=

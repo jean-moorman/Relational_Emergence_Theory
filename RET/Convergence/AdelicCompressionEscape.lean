@@ -33,7 +33,7 @@ module built the contraction compression and the abstract absorption mechanism. 
 (non-invariant, absorbing). The genuine adelic `K` combines the finite-place cover cokernel with such an
 archimedean cutoff; the cutoff is what makes the compression a strict contraction, and one-sidedness is
 the mechanism. Step 3 (resonance = ζ-zero, via the explicit formula as the compressed trace, and Weil
-positivity = the resonances back on the circle) remains the ζ-shadow content, now on the right object.  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+positivity = the resonances back on the circle) remains the ζ-shadow content, now on the right object. It implies RH and is not proved.
 
 ## REAL vs RESIDUAL
 

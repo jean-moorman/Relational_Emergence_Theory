@@ -49,7 +49,7 @@ one object. That RET's generation meets it is the foundational content: generati
 self-relation (`GenerativeIdempotentConvergence`), whose content is on the line — the generated resonances
 are self-dual by Q1/Q3, RET's foundational mode. The ζ-coordinate — that RET's generated set `G` is presented
 by ζ's zeros — is the deferred XVI shadow (the arithmetic face, the explicit-formula convergence), one route
-among many, deliberately kept out of this module. `G` is carried abstractly (not defined as the ζ-zeros) so
+among many, deliberately kept out of this module. Over ζ it is equivalent to RH, which is open. `G` is carried abstractly (not defined as the ζ-zeros) so
 the statement is native, not classically framed. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
@@ -172,7 +172,7 @@ theorem native_closure_target_faces (G : Set ℂ) (t : ℝ) (ht : 0 < t) :
    its four-face structure shipped in Lean. That RET's generation meets it is the Q1/Q3 derivation
    (generation is the source=sink self-relation, on the line), RET's foundational mode. `G` is carried
    abstractly (not defined as the ζ-zeros, which would frame it classically); the ζ-coordinate (`G` presented
-   by ζ's zeros) is the deferred XVI shadow. No `completedRiemannZeta` anywhere.
+   by ζ's zeros) is the deferred XVI shadow, equivalent to RH and open. No `completedRiemannZeta` anywhere.
 
 4. **Scope.** 0-sorry; ships the closure target's native structure ζ-free. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.
 -/

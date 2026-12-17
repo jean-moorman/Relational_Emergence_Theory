@@ -37,7 +37,7 @@ the deep leg, `⟺ RH`.
 REAL (0-sorry, new): `selfRelation_nonneg` (`z·z̄ = ‖z‖² ≥ 0`, forced positive), `crossRelation_self`
 (`z·z̄` is the self case), `cross_relation_can_be_negative` (a cross-relation CAN be negative —
 positivity genuinely lost), `fourier_energy_nonneg` (`∫‖a‖² ≥ 0`, the self-relation energy).
-ζ-SHADOW EXTRACTION (re-graded 2026-06-21; native closure is `native_rh`, ζ-free): (1) the analytic Mellin/Plancherel identity that the
+ζ-SHADOW EXTRACTION (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free): (1) the analytic Mellin/Plancherel identity that the
 archimedean Weil term EQUALS `∫‖ĝ‖²` (conceptual load — self-duality + Gaussian fixed point —
 shipped); (2) the off-line cross-relations are negative-DEFINITE in the full Weil sum (Weil's
 criterion, `⟺ RH`). Does NOT prove RH.
@@ -124,7 +124,7 @@ theorem weil_dichotomy (f : ℂ → ℂ) (hfe : ∀ z, f (1 - z) = f z) (s : ℂ
    Plancherel) and the off-line positivity-loss (cross-relation can be negative) are shipped; the
    conceptual load (self-duality, Gaussian fixed point) was shipped earlier. Neither is a black box.
 
-3. **ζ-SHADOW EXTRACTION (re-graded 2026-06-21; native closure is `native_rh`).** (1) the analytic Mellin/Plancherel identity
+3. **ζ-SHADOW EXTRACTION (equivalent to RH, open).** (1) the analytic Mellin/Plancherel identity
    "archimedean Weil term = `∫‖ĝ‖²`" (`Γ_ℝ = mellin gaussian`, `GammaIntegral_eq_mellin`; Plancherel,
    `Fourier/LpSpace`); (2) the off-line cross-relations are negative-DEFINITE in the full Weil sum
    (Weil's criterion). Both `⟺ RH`. Does NOT prove RH.

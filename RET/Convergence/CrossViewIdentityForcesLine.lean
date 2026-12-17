@@ -8,7 +8,7 @@ The substrate's standing target (`PhaseCircleDualSynthesis` §29) is the cross-v
 genuine identity: **completed spectral ≡ discrete primordial** — the ζ-zeros (spectral) ARE the
 prime-primordial content (discrete), one object viewed two ways (Research Guide Part V: "the discrete
 and spectral modes are dual perspectives on the same underlying structure", reconciled by the phase
-coupling). `WeilPositivitySelfDualMechanism` factors the ζ-shadow into R4 (the carrier identification) and  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+coupling). `WeilPositivitySelfDualMechanism` factors the ζ-shadow into R4 (the carrier identification) and
 R5 (No-Privileged-Selection forces σ = id / positivity), and honestly marks "Weil positivity" as the
 **extraction**, not the native object.
 
@@ -27,13 +27,15 @@ So R5 collapses into R4: the positivity/Weil scaffold is the long way around. Th
 identity holds, "force σ = id" is automatic, not a separate generative forcing. The membership is
 value-level cross-view identity 𝒟, and "Weil positivity" is its extraction.
 
-## GRADE (re-graded 2026-06-21) — the ζ-shadow forcing route atop the native closure
+## GRADE (status 2026-12) — a conditional route on the ζ side
 
-RH is closed natively by `NativeRHFromSelfRelation.native_rh` / `RETRiemannClosureNative.RET_riemann_closure`
-(self-relation `x(x)=x` on the line, GPN-strong, ζ-free). This module is the **ζ-shadow** view: 𝒟
-(completed spectral ≡ discrete primordial) is **no-other** (Q3/GPN-strong) — foundational, already in the
-closure — not an independent open. The conditional `CrossViewIdentity ⟹ RH` here is the shadow-recovery
-(Principle XVI), with `native_rh` the unconditional load-bearing closure.
+RH is open. RET derives the critical line as the weld of the ends' exchange
+(`WeldTheorem.selfRelates_on_weld`, `WeldFixedLocus.selfRelation_on_weld`, ζ-free) and proves
+that RH is equivalent to ζ's zeros being RET content (`RETContentBridges.convergence_iff_RH`). That
+equivalence's left side is not proved. This module works on the ζ side: RET reads 𝒟 (completed spectral ≡
+discrete primordial) as the **no-other** (Q3/GPN-strong), but over `completedRiemannZeta` `CrossViewIdentity`
+is value-level equivalent to RH, so it is an open statement, not a consequence of the weld theorem.
+`CrossViewIdentity` implies RH; `CrossViewIdentity` is not proved.
 
 REAL (0-sorry): `primordial_unimodular`; `cross_view_identity_forces_line` (the identity ⟹ RH, no
 positivity); `identity_puts_zeros_on_selfdual_fixed_locus` (under the identity every zero sits in σ's
@@ -41,22 +43,20 @@ positivity); `identity_puts_zeros_on_selfdual_fixed_locus` (under the identity e
 cannot arise: R5 ⊆ R4).
 
 This module ships no *unconditional* ζ-RH theorem — and could not: over `completedRiemannZeta` the
-identity `CrossViewIdentity` is value-level equivalent to RH, and RET's closure is the ζ-**free**
-`native_rh`, with ζ the convergent shadow (XVI), never a Lean proof target. What 𝒟 IS, is the
-**no-other** (Q3/GPN-strong): the bridge `cross_view_identity_is_native_self_relation` (§6) shows that
-under 𝒟 every ζ-zero IS the native self-relation `ρ = gccCollapse ρ`
-(`NativeRHFromSelfRelation.IsSelfRelation`) — the very source=sink content `native_rh` closes ζ-free. So
-𝒟 is RET content (Guide Part V/VI), foundational, already in the native closure — **not** an independent
-open and **not** a frontier. What is shipped is the **route**: the identity forces the line *natively*
+identity `CrossViewIdentity` is value-level equivalent to RH, and the weld theorem `selfRelation_on_weld` is ζ-**free**
+and says nothing about ζ's zeros. RET reads 𝒟 as the **no-other** (Q3/GPN-strong): the bridge
+`cross_view_identity_is_native_self_relation` (§6) shows that *under* 𝒟 every ζ-zero IS the native
+self-relation `ρ = gccCollapse ρ` (`WeldFixedLocus.IsSelfRelation`) — the source=sink content of
+the weld theorem. That is a conditional: 𝒟 itself is open and RH-equivalent. What is shipped is the **route**: the identity forces the line *natively*
 (via the primordial's unimodularity), the Weil framing is unnecessary, and the two opens (R4, R5) are
-one. No ζ-zero is asserted unconditionally on the line; the identification is the no-other / ζ-shadow
-recovery, stated and used, not smuggled.
+one. No ζ-zero is asserted unconditionally on the line; the identification is stated as a hypothesis
+and used, not smuggled.
 -/
 
 import RET.Convergence.RHAdelicFrobeniusIndexing
 import RET.Convergence.CompressedTraceReduction
 import RET.Convergence.ReturnProjectionCriticalLine
-import RET.Convergence.NativeRHFromSelfRelation
+import RET.Convergence.WeldFixedLocus
 import Mathlib
 
 set_option linter.unusedVariables false
@@ -80,7 +80,7 @@ theorem primordial_unimodular (θ : PhaseCircle) : ‖fourier 1 θ‖ = 1 :=
 
 /-! ## §2 — The cross-view identity 𝒟 (completed spectral ≡ discrete primordial), value-level -/
 
-/-- **The cross-view identity 𝒟, at the level of values (𝒟 = no-other; the ζ-shadow, not an independent open).** Every ζ-zero's spectral
+/-- **The cross-view identity 𝒟, at the level of values (RET's no-other reading; open, and equivalent to RH over ζ).** Every ζ-zero's spectral
 eigenvalue `λ_ρ = exp(s(ρ−½))` (the completed-spectral content) equals a discrete-primordial value
 `fourier 1 θ` (a source-character value). This is "completed spectral ≡ discrete primordial" made
 concrete: the two views are one object, value by value. Does NOT presuppose `Re ρ`. -/
@@ -90,7 +90,7 @@ def CrossViewIdentity (s : ℝ) : Prop :=
 
 /-! ## §3 — The identity forces the critical line, natively (no positivity, no Weil, no σ) -/
 
-/-- **REAL — the cross-view identity forces RH, with no positivity.** If every zero's spectral
+/-- **REAL — the cross-view identity implies RH, with no positivity; `CrossViewIdentity` is not proved.** If every zero's spectral
 eigenvalue is a discrete-primordial value (`CrossViewIdentity`), then every zero is on the line. The
 forcing is the primordial's intrinsic unimodularity (`primordial_unimodular`) + `resonance_modulus`:
 `‖λ_ρ‖ = ‖fourier 1 θ‖ = 1`, and `‖λ_ρ‖ = 1 ⟺ Re ρ = ½`. **No `Q`, no self-dual pairing, no Weil
@@ -133,28 +133,26 @@ theorem identity_puts_zeros_on_selfdual_fixed_locus (s : ℝ) (hs : 0 < s) (h : 
 on the line (`cross_view_identity_forces_line`, no positivity), and (b) every zero in σ's self-dual
 fixed locus (`identity_puts_zeros_on_selfdual_fixed_locus`, so no anti-self-dual direction — R5 ⊆ R4).
 The discrete primordial's intrinsic unimodularity does all the work; the Weil / positivity / σ scaffold
-is the extraction, not the native object. The identity itself is the **no-other** (Q3/GPN-strong) — the
-same principle that closes RH natively (`NativeRHFromSelfRelation.native_rh`); stated over
-`completedRiemannZeta`, `CrossViewIdentity` is the convergent-shadow recovery (XVI), not an independent
-open. -/
+is the extraction, not the native object. RET reads the identity as the **no-other** (Q3/GPN-strong) — the
+principle behind the weld theorem (`WeldFixedLocus.selfRelation_on_weld`); stated over `completedRiemannZeta`,
+`CrossViewIdentity` implies RH, and `CrossViewIdentity` is not proved. -/
 theorem cross_view_identity_native_capstone (s : ℝ) (hs : 0 < s) (h : CrossViewIdentity s) :
     (∀ ρ : ℂ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2) ∧
     (∀ ρ : ℂ, completedRiemannZeta ρ = 0 → sigmaC (ρ - 1 / 2) = (ρ - 1 / 2)) :=
   ⟨cross_view_identity_forces_line s hs h, identity_puts_zeros_on_selfdual_fixed_locus s hs h⟩
 
-/-! ## §6 — the bridge into `native_rh`: under 𝒟, the identity IS native self-relation content -/
+/-! ## §6 — the bridge into `selfRelation_on_weld`: under 𝒟, the identity IS native self-relation content -/
 
 /-- **REAL — the cross-view identity is native self-relation content (the no-other grounding).** Under
 `CrossViewIdentity`, every ζ-zero `ρ` IS the native self-relation `ρ = gccCollapse ρ`
-(`NativeRHFromSelfRelation.IsSelfRelation`): the identity forces `Re ρ = ½`
+(`WeldFixedLocus.IsSelfRelation`): the identity forces `Re ρ = ½`
 (`cross_view_identity_forces_line`), and the source=sink fixed point is exactly the line
-(`gccCollapse_fixed_iff_onLine`). This grounds the grade in Lean — 𝒟 is the **no-other** (Q3/GPN-strong),
-the same source=sink content `native_rh` closes ζ-free; RET content, foundational, NOT an independent
-frontier. The statement remains conditional on 𝒟 (RET's closure is the ζ-free `native_rh`, ζ the XVI
-shadow — there is no Lean proof of RH-over-ζ here); what is shown is that the identification, when made,
-is native self-relation, no-other. -/
+(`gccCollapse_fixed_iff_onLine`). So, under 𝒟, ζ's zeros are the source=sink content of the weld theorem
+`selfRelation_on_weld`. The statement remains conditional on 𝒟 (the weld theorem `selfRelation_on_weld` is ζ-free, and 𝒟 is open
+and RH-equivalent — there is no Lean proof of RH-over-ζ here); what is shown is that the identification, when
+made, is native self-relation, no-other. -/
 theorem cross_view_identity_is_native_self_relation (s : ℝ) (hs : 0 < s) (h : CrossViewIdentity s) :
-    ∀ ρ : ℂ, completedRiemannZeta ρ = 0 → NativeRHFromSelfRelation.IsSelfRelation ρ := by
+    ∀ ρ : ℂ, completedRiemannZeta ρ = 0 → WeldFixedLocus.IsSelfRelation ρ := by
   intro ρ hρ
   have hre : ρ.re = 1 / 2 := cross_view_identity_forces_line s hs h ρ hρ
   exact ((GCCSpectralCollapse.gccCollapse_fixed_iff_onLine ρ).mpr hre).symm
@@ -167,7 +165,7 @@ theorem cross_view_identity_is_native_self_relation (s : ℝ) (hs : 0 < s) (h : 
    `identity_puts_zeros_on_selfdual_fixed_locus` (R5 ⊆ R4: under the identity every zero is σ-fixed,
    no anti-self-dual direction); capstone `cross_view_identity_native_capstone`;
    `cross_view_identity_is_native_self_relation` (under 𝒟 every ζ-zero IS `IsSelfRelation`, the bridge
-   into `native_rh`'s frame).
+   into `selfRelation_on_weld`'s frame).
 
 2. **What this establishes (the native re-routing).** Running the reframe-first gate on
    `WeilPositivitySelfDualMechanism`'s R4/R5 factoring: R5 ("force σ = id / positivity") is not an
@@ -176,15 +174,13 @@ theorem cross_view_identity_is_native_self_relation (s : ℝ) (hs : 0 < s) (h : 
    to ONE open (the value-level cross-view identity 𝒟), forced onto the line by the primordial's
    unimodularity directly. "Weil positivity" is the extraction of this, not the native content.
 
-3. **What `CrossViewIdentity` is — the no-other content, not a frontier.** `CrossViewIdentity`
-   (completed spectral ≡ discrete primordial, value-level) IS the cross-view coupling 𝒟 (Guide Part
-   V/VI) — the **no-other** (Q3/GPN-strong), the same source=sink self-relation `native_rh` closes
-   ζ-free. `cross_view_identity_is_native_self_relation` grounds this in Lean: under 𝒟 every ζ-zero IS
-   `NativeRHFromSelfRelation.IsSelfRelation` (`ρ = gccCollapse ρ`). So 𝒟 is foundational RET content,
-   already in the native closure — not an independent open and not a frontier. The conditional
-   `CrossViewIdentity ⟹ RH` is the convergent-shadow recovery (XVI); the unconditional load-bearing
-   closure is the ζ-free `native_rh`. No ζ-zero is asserted unconditionally on the line; nothing
-   smuggled.
+3. **What `CrossViewIdentity` is — RET's no-other reading, and an open statement.** `CrossViewIdentity`
+   (completed spectral ≡ discrete primordial, value-level) is RET's reading of the cross-view coupling 𝒟
+   (Guide Part V/VI) — the **no-other** (Q3/GPN-strong), the source=sink self-relation of the weld theorem
+   `selfRelation_on_weld`. `cross_view_identity_is_native_self_relation` shows in Lean that under 𝒟 every ζ-zero IS
+   `WeldFixedLocus.IsSelfRelation` (`ρ = gccCollapse ρ`). But over ζ, 𝒟 is equivalent to RH and is
+   not proved: `CrossViewIdentity` implies RH; `CrossViewIdentity` is not proved. RH is open. No ζ-zero is
+   asserted unconditionally on the line; nothing smuggled.
 
 4. **0-sorry / 0-new-axiom; NO `native_decide`.** `#print axioms` guard below.
 -/

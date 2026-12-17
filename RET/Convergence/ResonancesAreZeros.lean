@@ -3,19 +3,20 @@ Copyright (c) 2026 RET program. All rights reserved.
 Released under the GNU General Public License v3.0 as described in the file LICENSE.
 
 # RET.Convergence.ResonancesAreZeros — the ζ-shadow's spectral face: ζ's zeros = the
-  drum's poles (convergent shadow, Principle XVI). Bears no closure load.
+  drum's poles (convergent shadow, Principle XVI). Does not prove RH.
 
-**RET's RH closure is native** (`NativeRHFromSelfRelation.native_rh`: self-relational
-content, being the self-relation `x(x)=x`, is on the line, forced by GPN-strong). The
-native resonances are the self-coincidences (`SelfResonant`), on the line by the
-no-other — they are NOT ζ-zeros to be matched. This module is the **convergent
+**RH is open.** The weld theorem (`WeldFixedLocus.selfRelation_on_weld`) puts
+self-relational content — fixed points of `gccCollapse` — on the line; it does not
+mention ζ. The native resonances are the self-coincidences (`SelfResonant`), on the
+line by the weld theorem. That ζ's zeros are among them is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and is not proved. This module is the **convergent
 shadow** (Principle XVI): the spectral-face analog of the §5 Euler-product earning
 (`DynamicalZetaFromPrimeOrbits`: ζ IS the prime-orbit dynamical zeta). Here ζ's zeros
 are recovered as the poles of its spectral trace `−ζ′/ζ` (the drum) via the shipped
 local explicit formula, with the drum's FE-self-duality
 (`RHDrumIdentification.completed_logDeriv_feOdd`) giving the ℤ/2-symmetry. This is the
-shadow's analytic structure, recovered — **not** a load-bearing step in the closure
-(which is `native_rh`).
+shadow's analytic structure, recovered; it says nothing about where ζ's zeros lie
+beyond their reflection symmetry.
 
 ## What this gives
 
@@ -121,8 +122,8 @@ the drum's pole set, ℤ/2-symmetric about `Re = 1/2`:
   (c) the set is FE-symmetric (`resonanceSet_fe_symmetric`), the drum being FE-odd.
 Together with the §5 earning (ζ = the dynamical zeta of the prime orbits), these are
 the convergent shadow's two faces — discrete (primes/orbits) and spectral
-(zeros/drum) — recovered as the convergent presentation (XVI). The RH closure itself
-is native (`native_rh`); these ζ properties bear no closure load. -/
+(zeros/drum) — recovered as the convergent presentation (XVI). These ζ properties do
+not prove RH, which is open. -/
 theorem spectral_face_is_zeros :
     (∀ ρ, ρ ∈ resonanceSet ↔ completedRiemannZeta₀ ρ = 0) ∧
     (∀ ρ ∈ resonanceSet, (1 - ρ) ∈ resonanceSet) ∧
@@ -141,9 +142,9 @@ theorem spectral_face_is_zeros :
 2. **What this establishes (the shadow's spectral face).** ζ's zeros are recovered as
    the poles of its spectral trace `−ζ′/ζ` (the drum), via the shipped local explicit
    formula — the convergent shadow (XVI) on the spectral side, the analog of the §5
-   Euler-product earning on the discrete side. NOT load-bearing in the closure (which
-   is `native_rh`); the native resonances are the self-coincidences (`SelfResonant`),
-   on the line by the no-other.
+   Euler-product earning on the discrete side. It does not prove RH (open); the native
+   resonances are the self-coincidences (`SelfResonant`), on the line by the weld
+   theorem, and that ζ's zeros are among them is equivalent to RH and unproved.
 
 3. **How the identification arises.** The resonances are DEFINED as the drum's
    poles and SHOWN to be the zeros (local explicit formula).

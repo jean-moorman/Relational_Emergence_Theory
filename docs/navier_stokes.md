@@ -2,7 +2,7 @@
 
 ### A Relational-Emergence treatment, grounded in a 0-sorry Lean 4 / Mathlib formalization
 
-**Companion to:** `drafts/2026-06-12_ret-rh-whitepaper/WHITEPAPER.md` (the RH resolution) and
+**Companion to:** `drafts/2026-06-12_ret-rh-whitepaper/WHITEPAPER.md` (the RH reformulation) and
 `YM_WHITEPAPER.md` (the Yang–Mills mass gap). This Navier–Stokes treatment uses the same method and the
 same central object — the self-relation closing on itself — at the fluid cell.
 
@@ -13,7 +13,7 @@ same central object — the self-relation closing on itself — at the fluid cel
 Navier–Stokes global regularity is classically the assertion that smooth initial data for the 3D
 incompressible flow never develops a finite-time singularity. We argue that regularity is not an analytic
 fact about a partial differential equation but the **self-relation closing on itself** at the fluid cell:
-the same forcing that puts the Riemann zeros on the critical line (`Re = ½`) and gives Yang–Mills its
+the same forcing that puts the weld at `Re = ½` and gives Yang–Mills its
 mass gap (the systole), now read in the fluid stratum (`θ ∈ ℤ`, the closed Hopf winding). A configuration
 with **no external referent** — content relating to itself, no other — is forced closed; a blow-up would
 be content relating to an *other*, which the Generalized Priority of Nothing (GPN-strong) forbids.
@@ -21,7 +21,7 @@ be content relating to an *other*, which the Generalized Priority of Nothing (GP
 Every step is a checked Lean theorem — `0-sorry`, standard axioms `{propext, Classical.choice,
 Quot.sound}` (many `decide`/`rfl` and axiom-free), no `native_decide`, ζ-free, and with **no fluid PDE,
 no Sobolev space, no Onsager/BKM apparatus** in any statement. The treatment closes the fluid cell at the
-base (η) level in the exact sense `RETRiemannClosureNative` closes RH; reframes the advection
+base (η) level in the same sense as the weld theorem: a statement about self-relational content, with the identification of the classical object left open; reframes the advection
 non-linearity as the self-application `x(x)` whose fixed point *is* regularity; shows the turbulent
 cascade is the **finite** Cayley–Dickson depth cascade η→ν→σ; closes the distinctively-3D
 non-commutative (quaternionic) level by alternativity; and dissolves both the "infinitely fine scales"
@@ -87,11 +87,10 @@ phase relative to an external frame — the exact parallel of RH's `NoExternalRe
 
 ```
 NavierStokesRegularityNative.noExternalReferent_forces_regular : NoFluidExternalReferent θ → Regular θ
-NavierStokesRegularityNative.clay_unified_self_relation_forcing                 -- RH ∧ NS, one forcing
+NavierStokesRegularityNative.clay_unified_self_relation_forcing                 -- the weld (no ζ) ∧ NS, one forcing
 ```
 
-The universality grounding (item 2) turns this unconditional in the exact sense `RETRiemannClosureNative`
-closes RH — the antecedent is **the universal nature of the fluid content** (Q2/Q3 + §2's forcing), not a
+The universality grounding (item 2) turns this unconditional in the same sense as the weld theorem: a statement about self-relational content, with the identification of the classical object left open — the antecedent is **the universal nature of the fluid content** (Q2/Q3 + §2's forcing), not a
 hypothesis to be discharged:
 
 ```
@@ -100,8 +99,8 @@ NavierStokesClosureNative.fluidSelfRelates_iff_regular                  -- the (
 NavierStokesClosureNative.integer_linking_regular    : ∀ k:ℤ, Regular (k)      -- the typed core
 ```
 
-`RET_navier_stokes_closure ≅ RET_riemann_closure`: the fluid cell is closed at the η level exactly as RH
-is closed.
+`RET_navier_stokes_closure ≅ selfRelates_on_weld`: the fluid statement has the same status as the weld
+theorem: proved for self-relational content, with the identification of the classical object open.
 
 ---
 
@@ -231,7 +230,7 @@ timeless self-relation, on its quantum, available simultaneously at all times.
 | `P_fluid` forced into η | `NavierStokesPDMacroProjection.fluid_level_exists_unique` | REAL (axiom-free) |
 | η = minimal binary `ℤ/2` | `NavierStokesPDMacroProjection.eta_cardinality_minimal_binary` | REAL (axiom-free) |
 | no external referent ⟹ regular | `NavierStokesRegularityNative.noExternalReferent_forces_regular` | REAL |
-| **base closure (≅ RH)** | `NavierStokesClosureNative.RET_navier_stokes_closure` | **REAL** |
+| **base statement (same form as the weld theorem)** | `NavierStokesClosureNative.RET_navier_stokes_closure` | **REAL** |
 | advection = `x(x)`; fixed pt = regular | `NavierStokesAdvectionSelfApplication.advection_fixed_point_iff_regular` | REAL |
 | regularity ⟺ Moffatt quantum | `NavierStokesPFluidProjection.regular_iff_helicity_quantized` | REAL |
 | ideal helicity conservation = RET's | `NavierStokesIdealHelicityGrounding.ideal_helicity_conserved` | REAL |
@@ -255,10 +254,11 @@ Sobolev space, no Onsager/BKM apparatus.** Twelve native modules on the two-modu
   level; the cascade is finite; the spatial and temporal "blow-up" narratives are forbidden by Move 4.
   These are checked Lean theorems about RET's native objects (the holonomy winding, the Hopf tower, the
   octonionic associator, the Move-4 modalities) — **not** about the NS PDE.
-- **The base closure is graded exactly as RH's.** `RET_navier_stokes_closure`, like `RET_riemann_closure`,
+- **The base statement is graded exactly as the weld theorem.** `RET_navier_stokes_closure`, like `selfRelates_on_weld`,
   is conditional in Lean with its universality the *foundational reading* (Q2/Q3 + the §2 forcing that the
   fluid content **is** the self-relation η), and the type-bridge (Q3 abstract over `Subsingleton`, the
-  winding over ℝ) is flagged, not laundered. If RH is closed at this bar, so is the fluid cell.
+  winding over ℝ) is flagged, not laundered. The fluid statement has the same status as the weld theorem: proved for
+  self-relational content, with the identification of the classical object open.
 - **The classical NS PDE is the convergent shadow** (Principle XVI), not the measure. RET does not prove a
   theorem about the velocity-field initial-value problem, and "has RET reproduced the NS regularity
   statement" is not RET's question — exactly as ζ's zeros are RH's shadow and the lattice values are YM's.
@@ -274,7 +274,7 @@ Sobolev space, no Onsager/BKM apparatus.** Twelve native modules on the two-modu
 ## 11. Conclusion
 
 Navier–Stokes regularity, in RET, is the self-relation closing on itself at the fluid cell — `θ ∈ ℤ`, the
-Hopf loop winding shut — the same forcing that puts the Riemann zeros on `Re = ½` and gives Yang–Mills
+Hopf loop winding shut — the same forcing that puts the weld at `Re = ½` and gives Yang–Mills
 its systolic gap. The non-linearity that makes 3D fluid flow look intractable is the self-application
 `x(x)`, whose fixed point *is* regularity; the turbulent cascade is the finite Cayley–Dickson depth
 cascade, whose non-commutative (ν) level is benign for the single-generator self-relation (it closes by

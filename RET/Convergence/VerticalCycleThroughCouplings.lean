@@ -32,8 +32,8 @@ radial=0` at #3 (`φ²>1`, off-line escapes).
 **No membership premise, location-blind.** No theorem takes a `completedRiemannZeta ρ = 0 → …`
 hypothesis or any bound on a zero's location; ζ and the zeros are never referenced. That generated
 content's conserved radial defect vanishes is not proved *here* — it is the native closure, shipped
-separately (`TheReturnRetractsToTheWeld.generated_selfRelates`, `RETRiemannClosureNative`); the
-classical ζ's zeros are its convergent shadow (XVI). 0-sorry / 0-new-axiom; NO `native_decide`.
+separately (`TheReturnRetractsToTheWeld.generated_selfRelates`, `WeldTheorem`). Whether the
+classical ζ's zeros are this content is equivalent to RH and open. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
 import RET.Convergence.InternalSelfRelationClosure
@@ -162,7 +162,7 @@ theorem vertical_extension_capstone :
    now at #3. No theorem takes a `completedRiemannZeta ρ = 0 → …` hypothesis or any bound on a zero;
    ζ and the zeros are never referenced; location-blind. That generated content's conserved radial
    defect vanishes is the native closure, shipped separately (`TheReturnRetractsToTheWeld`,
-   `RETRiemannClosureNative`); ζ is its convergent shadow (XVI).
+   `WeldTheorem`). Whether ζ's zeros are this content is equivalent to RH and open.
 
 4. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below (expect only
    `propext, Classical.choice, Quot.sound`).

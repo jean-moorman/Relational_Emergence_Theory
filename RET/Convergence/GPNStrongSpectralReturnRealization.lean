@@ -26,7 +26,7 @@ outC z = z ↔ z.re = ½`: the return loop's closure (where the `φ²` scaling f
 critical line**. And it coincides with the shipped loci — `outC z = z ↔ gccCollapse z = z` (the GCC
 ½-weld), `↔ zUnifier z = z` (the 𝒟 = macro-FE ∘ micro-conjugation = `X_BS∘X_DB` self-dual locus). The
 abstract return closure now carries the actual values, and its fixed locus is the on-line condition of the
-native-RH chain.
+weld-theorem chain.
 
 ## GRADE — REAL (0-sorry, standard trio)
 
@@ -39,9 +39,9 @@ Mathlib `goldenRatio` + shipped `GCCSpectralCollapse` + `RHConverterFixedPointAs
 **Honest scope.** This realizes the radial out/return with the actual `φ²` scaling and pins the closure to
 `½` = the critical line = GCC weld = 𝒟 self-dual locus. It does NOT prove RH (the closure being the line is
 the *fixed-point* fact, ζ-free); the arithmetic identification of the zeros with this locus is the separate
-open of the native-RH chain.
+open (equivalent to RH) of the weld-theorem chain.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import Mathlib.NumberTheory.Real.GoldenRatio
@@ -159,11 +159,11 @@ theorem spectral_return_loop (z : ℂ) :
 2. **What this folds in.** The abstract return loop now carries the actual spectral values: the out scales
    by `φ²` (the golden-ratio generative rate), out∘return = id concretely (φ²·φ⁻²=1), and the closure's
    fixed point is exactly the ½-weld — the critical line, GCC weld, and 𝒟 self-dual locus. This connects the
-   return flow to the native-RH chain (the closure = where the radial defect `Re−½` vanishes = on-line).
+   return flow to the weld-theorem chain (the closure = where the radial defect `Re−½` vanishes = on-line).
 
 3. **HONEST.** This is the *fixed-point* fact (the φ² scaling fixes exactly `Re=½`), ζ-free. It does NOT
-   prove RH: the arithmetic identification of ζ's zeros with this locus is the separate open of the native-RH
-   chain. The values folded in are real (φ², ½) and shipped (GCC weld, zUnifier 𝒟 locus).
+   prove RH: the arithmetic identification of ζ's zeros with this locus is the separate open (equivalent to RH) of the
+   weld-theorem chain. The values folded in are real (φ², ½) and shipped (GCC weld, zUnifier 𝒟 locus).
 
 4. **Scope.** 0-sorry. Authored in `Convergence` as a proposed extension; 0-new-axiom; NO `native_decide`.
 -/

@@ -1,13 +1,13 @@
 /-
 Copyright (c) 2026 RET program. GPL-3.0.
 
-# HodgeIndexWeilBound — the Weil bound from Hodge-index positivity (the RH closure prototype)
+# HodgeIndexWeilBound — the Weil bound from Hodge-index positivity (the prototype of the positivity route to RH)
 
 **RH-for-curves is PROVEN, and its proof is a positivity: the Hodge index theorem on `C × C`. This
-module ships that closure prototype natively — diagonal `Δ = x(x)=x` (`frob 1`), Frobenius `Γ = frob` —
+module ships that proof's prototype natively — diagonal `Δ = x(x)=x` (`frob 1`), Frobenius `Γ = frob` —
 deriving the Weil bound from the Hodge-index positivity, with NO RH-equivalent premise.**
 
-This is the first concrete rung toward *closing* RH (not flagging it open). The frame: RH-via-positivity
+This is the first concrete rung toward proving RH by positivity. RH over ℤ remains open. The frame: RH-via-positivity
 has a fully proven instance — Weil's RH for curves over finite fields — whose engine is the Hodge index
 theorem (the intersection form on a surface is Lorentzian; negative-definite on the primitive part).
 The Weil eigenvalue bound `|α| = √q` falls out of the reverse Cauchy–Schwarz forced by that signature.
@@ -43,20 +43,21 @@ form `|α|² = q` from the two ℤ/2-reflections: the **functional equation** `�
 `s ↦ 1−s`) and the **positivity** `α ↦ conj α` (Hodge/Rosati) — exactly the self-dual-axis structure of
 the additive RH (`Re = ½`), here on the multiplicative critical line `|α| = √q`.
 
-The closure path this opens: the Hodge-index positivity is *taken as hypothesis* here only because the
+The route this opens: the Hodge-index positivity is *taken as hypothesis* here only because the
 full Hodge index theorem is Mathlib-absent (a tooling gap, NOT a logical one — it is a proven theorem,
-independent of RH). Closing RH-for-ℤ is then the *arithmetic* Hodge index over `𝔽₁` on
-`Spec ℤ ×_{𝔽₁} Spec ℤ`, where RET's `𝕊 = K(𝔽₁)` is the lever. We measure closure by the capstone needing
-no RH input — which this conditional already satisfies (its premise is Hodge index, a theorem).
+independent of RH). For ℤ the analog is the *arithmetic* Hodge index over `𝔽₁` on
+`Spec ℤ ×_{𝔽₁} Spec ℤ`, where RET's `𝕊 = K(𝔽₁)` is the lever: it implies RH-for-ℤ; it is not proved. The
+function-field capstone here needs no RH input (its premise is the Hodge index, a theorem for curves).
 
 ## REAL vs RESIDUAL
 
 REAL (0-sorry): `cauchy_schwarz_pos` (the Hodge-index reverse-CS), `weil_trace_bound` (Hodge positivity
 ⟹ Weil bound), `eigenvalue_on_circle` + `fe_and_positivity_force_circle` (FE + positivity ⟹ `|α|²=q`),
 `diagonal_is_frob_one` (`Δ = frob 1`). RESIDUAL: the Hodge index theorem itself (classical, proven for
-curves, Mathlib-absent) — and its arithmetic/`𝔽₁` analog for `ℤ` (the closure target). Does NOT assume RH.
+curves, Mathlib-absent) — and its arithmetic/`𝔽₁` analog for `ℤ` (the target for RH-over-ℤ, unproved). Does NOT assume RH.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** RH over ℤ is open. `selfRelation_on_weld` concerns fixed points of `gccCollapse` and does not
+mention ζ, and the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges`) and unproved.
 -/
 
 import RET.Convergence.RHAdelicFrobeniusIndexing
@@ -121,7 +122,7 @@ theorem eigenvalue_on_circle (α : ℂ) (q : ℝ) (hα : α ≠ 0)
 that is, by the **functional equation**, `q/α` (multiplicative `s ↦ 1−s`), and, by **positivity**
 (Hodge/Rosati), `conj α`. When both hold, `q/α = conj α`, hence `‖α‖² = q` — the eigenvalue is on the
 self-dual axis `|α| = √q`. This is the multiplicative form of the additive RH self-dual axis (`Re = ½`),
-with positivity the closing leg. -/
+with positivity the leg that closes the bound. -/
 theorem fe_and_positivity_force_circle (α β : ℂ) (q : ℝ) (hα : α ≠ 0)
     (hFE : β = (q : ℂ) / α) (hpos : β = (starRingEnd ℂ) α) :
     Complex.normSq α = q :=
@@ -141,8 +142,9 @@ theorem diagonal_is_frob_one (θ : PhaseCircle) : frob 1 θ = θ := by
 /-- **REAL (assembled) — the Weil bound from Hodge-index positivity, with `Δ = x(x)=x = frob 1`.**
 (1) Hodge-index positivity ⟹ the Weil bound `tr² ≤ 4g²q`; (2) the FE reflection `α↦q/α` plus the
 positivity reflection `α↦conj α` ⟹ the eigenvalue circle `‖α‖² = q`; (3) the diagonal is `frob 1`. The
-function-field RH closure prototype, natively, with NO RH-equivalent premise (the only input is the
-classical, proven Hodge index theorem). The path to RH-for-ℤ is the arithmetic Hodge index over `𝔽₁`. -/
+prototype of the positivity route (function-field RH, Weil's theorem), natively, with NO RH-equivalent premise (the only input is the
+classical, proven Hodge index theorem). The analog for ℤ, the arithmetic Hodge index over `𝔽₁`,
+implies RH-for-ℤ; it is not proved. -/
 theorem hodge_index_weil_bound_capstone
     (g q tr : ℝ) (hg : 0 < g)
     (hodge : ∀ t : ℝ, 0 ≤ 2 * g * t ^ 2 + 2 * tr * t + 2 * g * q)
@@ -161,16 +163,16 @@ theorem hodge_index_weil_bound_capstone
    functional-equation reflection `α↦q/α` + the positivity reflection `α↦conj α` ⟹ `‖α‖²=q`, the
    multiplicative critical line); `diagonal_is_frob_one` (`Δ = x(x)=x = frob 1`); capstone.
 
-2. **What this establishes (closure-directed, not open-flagging).** RH-for-curves is proven, via the
-   Hodge index theorem; this rung ships that closure prototype with RET's native diagonal (`frob 1` =
+2. **What this establishes (toward a proof).** RH-for-curves is proven, via the
+   Hodge index theorem; this rung ships that proof's prototype with RET's native diagonal (`frob 1` =
    `x(x)=x`) and Frobenius (`frob`). The premise is the Hodge-index positivity — a *classical proven
    theorem* (Castelnuovo–Severi), NOT an RH-equivalent assumption. The geometric self-relation
    positivity is the shadow of the diagonal's negative self-intersection `Δ'² = -2g`.
 
-3. **RESIDUAL (the closure target, not an eternal gap).** Proving the Hodge index theorem in Lean
+3. **RESIDUAL (the proof target, unproved).** Proving the Hodge index theorem in Lean
    (Mathlib-absent; classical for curves) and, for RH-over-ℤ, its arithmetic analog over `𝔽₁` on
-   `Spec ℤ ×_{𝔽₁} Spec ℤ` (RET lever: `𝕊 = K(𝔽₁)`). Closure is measured by the capstone needing no RH
-   input — already satisfied here (premise = Hodge index, a theorem).
+   `Spec ℤ ×_{𝔽₁} Spec ℤ` (RET lever: `𝕊 = K(𝔽₁)`); that analog implies RH-over-ℤ and is not proved. The
+   function-field capstone needs no RH input (premise = Hodge index, a theorem for curves).
 
 4. 0-sorry, 0-new-axiom (audit below).
 -/

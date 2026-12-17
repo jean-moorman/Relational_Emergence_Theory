@@ -25,7 +25,7 @@ genuine `L²` element on the one-sided (Hardy) cutoff is governed precisely by `
 
 ## What this says — the boundary analysis, and why the eigenmode route is not owed
 
-re-graded 2026-06-27 (native closure: `NativeRHFromSelfRelation.native_rh`; ζ-free).
+Status: RH is open. The weld theorem `WeldFixedLocus.selfRelation_on_weld` is ζ-free and does not place ζ's zeros.
 
 The genuine `L²` resonance eigenmodes are exactly the `Re ρ < ½` ones (decaying, open-disk). So
 `ResonanceZeroParam` as stated — a genuine `L²` eigenmode for EVERY zero — is **too strong**: the actual
@@ -33,7 +33,7 @@ The genuine `L²` resonance eigenmodes are exactly the `Re ρ < ½` ones (decayi
 (continuous-spectrum edge). This is **not a residual to be closed** — it is precisely *why* the eigenvalue
 / Hilbert–Pólya route is **self-defeating and not owed**: the on-line zeros are **resonances of a
 contraction, not genuine eigenmodes** (`project_rh_adelic_compression`; `riemann-self-coincidence` §5/§8).
-RET's closure does not pass through eigenmode realization at all — it is `native_rh` (generated content =
+RET's closure does not pass through eigenmode realization at all — it is `selfRelation_on_weld` (generated content =
 self-relation = on the line by GPN-strong, ζ the convergent shadow / Principle XVI). The REAL content here
 is the contraction bound (no zero escapes to `Re ρ > ½`, the open disk on the dual side); the would-be
 "realize the boundary as genuine spectrum" is the classical import this module documents as a dead end,
@@ -44,9 +44,10 @@ not a target.
 REAL (0-sorry): `eigenfunction_forcing` (the eigenvalue `exp(s(ρ−½))` is the forced translation
 eigenvalue of `f_ρ = exp((ρ−½)·)`); `resonance_normSq`; `resonance_sqIntegrable_of_lt_half` (genuine
 one-sided `L²` eigenmode for `Re ρ < ½`); `resonance_not_sqIntegrable_at_half` (the critical line is the
-non-`L²` boundary). NOT a residual RET owes: realizing the boundary (`Re ρ = ½`) resonances as genuine
-eigenmodes is the Hilbert–Pólya route, which the `L²` analysis above shows is self-defeating on the line
-(the zeros are resonances of a contraction, not eigenmodes). Native closure: `native_rh`.
+non-`L²` boundary). Realizing the boundary (`Re ρ = ½`) resonances as genuine eigenmodes is the
+Hilbert–Pólya route, which the `L²` analysis above shows is self-defeating on the line (the zeros are
+resonances of a contraction, not eigenmodes). That rules out this route only: RH stays open, and the
+weld theorem `selfRelation_on_weld` does not mention ζ.
 -/
 
 import Mathlib.MeasureTheory.Integral.ExpDecay

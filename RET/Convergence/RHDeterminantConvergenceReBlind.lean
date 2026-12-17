@@ -27,27 +27,25 @@ and membership — `det = ξ`, i.e. the spectrum is the zeros — is the explici
 `−ζ'/ζ`, `RHDrumIdentification`), also unconditional as a meromorphic identity. Neither convergence nor
 membership is where RH lives.
 
-## Where the closure is — the forced positivity IS the self-relation (no-other), `native_rh`
+## Where RH lives — the spectral positivity (open, equivalent to RH)
 
 With convergence and membership forced/unconditional, the entire RH content is the **reality of the
 spectrum** = the **forced spectral positivity**: that the Weil explicit-formula functional equals the
 forced GNS self-pairing `‖φ‖²` (the single-square realization, `GNSSingleSquare.weilFormGNS`, positive by
-construction). A *genuine* forced positivity does not "fail off the line" — it **forecloses** off-the-line
-(a square is `≥ 0`, so no negative Weil values, so no off-line zeros). And `W = ‖φ‖²` — the Weil functional
-being a self-pairing (a square) — is precisely the **no-other / self-relation**: the content relating to
-itself, the source = sink condition `native_rh` closes ζ-free. It is NOT an independent frontier: by
-`CrossViewIdentityForcesLine` (R5 ⊆ R4) the discrete primordial is intrinsically unimodular (no
-anti-self-dual component), so the positivity `W = ‖φ‖²` is automatic, not a separate generative forcing.
-Generated content self-relates (GPN-strong), so its Weil functional IS the self-pairing — the native
-closure `native_rh`, recovered as the ζ-shadow positivity (XVI), not a wall.
+construction). If it did, positivity would foreclose off-the-line zeros (a square is `≥ 0`, so no negative
+Weil values). `GNSSingleSquare.weilFormGNS` is nonnegative on its own space; that ζ's Weil functional equals
+it is not proved, and it is equivalent to RH (Weil's criterion). RET's reading is that `W = ‖φ‖²` is the
+**no-other / self-relation**, the content relating to itself; the weld theorem (`selfRelation_on_weld`) proves
+the source = sink condition puts content at `Re = ½`, ζ-free, but does not show that ζ's Weil functional is
+such a self-pairing. `CrossViewIdentityForcesLine` (R5 ⊆ R4) reduces the positivity to the cross-view
+identity, which over ζ is likewise equivalent to RH and open.
 
 ## REAL vs RESIDUAL
 
 REAL (0-sorry): `summable_inv_normSq_of_height_growth` — the genus-1 determinant convergence is governed by
-the heights `|Im ρ|`, Re-blind, hence does not fail off the line; convergence is unconditional. The forced
-spectral positivity `W = ‖φ‖²` (the single-square realization) is the no-other / self-relation — generated
-content self-pairs — which forecloses off-the-line; it is the native closure `native_rh` (via R5 ⊆ R4,
-`CrossViewIdentityForcesLine`), NOT an independent open frontier.
+the heights `|Im ρ|`, Re-blind, hence does not fail off the line; convergence is unconditional. RESIDUAL (equivalent to RH, open):
+that ζ's Weil functional is the forced self-pairing `W = ‖φ‖²` (the single-square realization), which would
+foreclose off-the-line zeros. The weld theorem `selfRelation_on_weld` is ζ-free and does not supply it.
 -/
 
 import RET.Convergence.RHHadamardGenusOneConvergence
@@ -86,13 +84,13 @@ theorem summable_inv_normSq_of_height_growth (ρ : ℕ → ℂ) (c β : ℝ) (hc
    (`‖exp(s(ρ−½))‖ ≤ 1`), an exponential-compression artifact. At the Hadamard/entire-function level,
    convergence AND membership (`det = ξ`, the explicit-formula identity) are both unconditional.
 
-3. **Where the closure is — the positivity IS the self-relation (no-other).** The reality of the
+3. **Where RH lives — the positivity (open).** The reality of the
    spectrum = the forced spectral positivity (`W = ‖φ‖²`, the single-square realization on the forced
-   GNS). A genuine forced positivity forecloses off-the-line (a square is `≥ 0`), it does not fail off it.
-   `W = ‖φ‖²` — the Weil functional being a self-pairing — is the no-other / self-relation, the native
-   closure `native_rh`: by R5 ⊆ R4 (`CrossViewIdentityForcesLine`) the discrete primordial's unimodularity
-   makes the positivity automatic, not an independent frontier. Generated content self-relates
-   (GPN-strong), so its Weil functional IS the self-pairing — the ζ-shadow positivity (XVI), not a wall.
+   GNS). A genuine positivity would foreclose off-the-line zeros (a square is `≥ 0`).
+   That ζ's Weil functional is the self-pairing `W = ‖φ‖²` is not proved and is equivalent to RH (Weil's
+   criterion). RET reads it as the no-other / self-relation; the weld theorem `selfRelation_on_weld` is
+   ζ-free and does not supply it, and R5 ⊆ R4 (`CrossViewIdentityForcesLine`) reduces it to the cross-view
+   identity over ζ, which is equally open.
 
 4. **0-sorry / 0-new-axiom; NO `native_decide`.** `#print axioms` guard below.
 -/

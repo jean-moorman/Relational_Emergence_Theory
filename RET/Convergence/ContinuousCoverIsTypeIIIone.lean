@@ -32,19 +32,19 @@ The same cover scaling `a = e^{λ₀ s}`, read on the **scale role** (the radial
 self-dual center ½), is the coupling's **radial face** (§6): for EVERY cover point `s ≠ 0` the modulus
 `a ≠ 1` (`cover_scaling_ne_one`), so the radial fixed point is invariantly the line `½`
 (`cover_radial_fixed_iff_onLine`) — even as the III₁ ratio-set ranges over ALL of `ℝ₊`. That fixed
-locus IS the native self-relation `SelfRelates` (`cover_radial_closes_native` → `RET_riemann_closure`):
+locus IS the native self-relation `SelfRelates` (`cover_radial_closes_native` → `selfRelates_on_weld`):
 the continuity scales the radial defect but never moves the fixed line — not an RH-equivalent open.
 (Aspect #7, the modular Hamiltonian / KMS, is unmasked in the KMS track.) No ζ-zero, no membership, no
 positivity here.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.TypeIII1FromCascadeScaling
 import RET.Convergence.TraceScalingAsHopfReturn
 import RET.Convergence.GCCLoopGeneration
 import RET.Convergence.GL2ZMobiusOrbits
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -53,7 +53,7 @@ namespace RET.Convergence.ContinuousCoverIsTypeIIIone
 
 open RET.Convergence.TypeIII1FromCascadeScaling
 open RET.Convergence.GL2ZMobiusOrbits (phi phi_sq one_lt_phi)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — The modular-time / scaling `ℝ` is the phase-circle universal cover -/
 
@@ -160,7 +160,7 @@ theorem cover_radial_fixed_iff_onLine (lam0 s x : ℝ) (hlam : lam0 ≠ 0) (hs :
 /-- **REAL (assembled) — the cover's radial fixed locus IS the native self-relation line.** For content
 `ρ` and any cover point `s ≠ 0`, the cover scaling fixes the radial (scale role) exactly when `ρ` is on
 the line (`cover_radial_fixed_iff_onLine`), which is the native self-relation `SelfRelates ρ`
-(`selfRelates_iff_onWeld`) closed ζ-free by `RET_riemann_closure`. So aspects #3+#4 (the ℝ-flow and the
+(`selfRelates_iff_onWeld`) closed ζ-free by `selfRelates_on_weld`. So aspects #3+#4 (the ℝ-flow and the
 III₁ continuity) close onto the same native line — invariantly across the whole cover — no further
 build, no RH-equivalent open. -/
 theorem cover_radial_closes_native (lam0 s : ℝ) (hlam : lam0 ≠ 0) (hs : s ≠ 0) (ρ : ℂ) :
@@ -168,7 +168,7 @@ theorem cover_radial_closes_native (lam0 s : ℝ) (hlam : lam0 ≠ 0) (hs : s �
     (ρ.re = 1 / 2 ↔ SelfRelates ρ) ∧
     (SelfRelates ρ → ρ.re = 1 / 2) :=
   ⟨cover_radial_fixed_iff_onLine lam0 s ρ.re hlam hs, (selfRelates_iff_onWeld ρ).symm,
-   RET_riemann_closure ρ⟩
+   selfRelates_on_weld ρ⟩
 
 /-! ## §R-alpha — R-α verification
 
@@ -180,7 +180,7 @@ theorem cover_radial_closes_native (lam0 s : ℝ) (hlam : lam0 ≠ 0) (hs : s �
    radial face (§6) — `radialUnder` (the cover scaling on the scale role), `radial_fixed_iff_onLine`
    (a dilation `≠ 1` fixes only `½`), `cover_scaling_ne_one` (the cover modulus `≠ 1` off the
    basepoint), `cover_radial_fixed_iff_onLine` (the line is the cover-invariant fixed locus),
-   `cover_radial_closes_native` (assembled, into `RET_riemann_closure`).
+   `cover_radial_closes_native` (assembled, into `selfRelates_on_weld`).
 
 2. **What this unmasks (#3 + #4).** The "continuous ℝ" of the type-III₁ apparatus is the phase-circle
    universal cover `ℝ→ℝ/ℤ`; the one-parameter flow is the cover's exponential hom (#3); III₁ is the
@@ -191,7 +191,7 @@ theorem cover_radial_closes_native (lam0 s : ℝ) (hlam : lam0 ≠ 0) (hs : s �
 3. **HONEST SCOPE — #3+#4, AND the radial closure onto the native line.** The cover scaling, read on
    the scale role, fixes the radial only at `½` for every cover point `s ≠ 0`
    (`cover_radial_fixed_iff_onLine`) — invariantly across the whole III₁ cover — = the native
-   self-relation (`cover_radial_closes_native` → `RET_riemann_closure`); not an RH-equivalent open.
+   self-relation (`cover_radial_closes_native` → `selfRelates_on_weld`); not an RH-equivalent open.
    (Aspect #7, modular Hamiltonian / KMS, unmasked in the KMS track.) No ζ-zero, no membership, no
    positivity.
 

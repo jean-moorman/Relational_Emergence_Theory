@@ -3,7 +3,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # ResonanceNoOtherFromUndifferentiation — WHY the self-relation's resonances carry no external referent
 
-The crux of the RET-native ζ-shadow extraction (`ZetaZerosAsSelfResonances`) was: *why* does the self-relation's  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+The crux of the RET-native ζ-shadow extraction (`ZetaZerosAsSelfResonances`) was: *why* does the self-relation's
 spectral content (its self-resonances) carry no external referent? Previously the no-other property was
 supplied semantically. This module derives it from Q2/Q3 — the undifferentiation of the self-relation — and
 exhibits that it is NOT circular with `Re = ½`: it is grounded in a shipped philosophical primitive.
@@ -52,7 +52,8 @@ NOT in `Re = ½`. The implication `undifferentiated ⟹ Re = ½` is the genuine 
 The no-other property is now DERIVED from the self-relation's undifferentiation (Q2/Q3), not posited. The
 remaining open, native and live (Principle XVI, not a wall): that the zeros (the self-relation's resonances
 via the drum / its own zeta) are undifferentiated self-relational content — i.e. that `Subsingleton (SourceSink ρ)`
-holds at each resonance. That is Q2's undifferentiation applied to the resonances; its route is the
+holds at each resonance. For ζ's zeros this is equivalent to RH and is not proved. That is Q2's
+undifferentiation applied to the resonances; its route is the
 drum-pole / atom-coincidence identification, a convergence to pursue, not a barrier.
 -/
 
@@ -138,7 +139,7 @@ theorem selfRelation_no_distinguishing {α : Type} [Subsingleton α] :
    Q2/Q3 (undifferentiation), not in `Re = ½`; the implication to the weld is the genuine derived content.
    The remaining open (Principle XVI, not a wall): that the zeros — the self-relation's resonances (drum poles
    of its own zeta, ζ earned as the self-relation's zeta) — are undifferentiated self-relational content
-   (`Subsingleton (SourceSink ρ)` at each). That is Q2's undifferentiation applied to the resonances, a
+   (`Subsingleton (SourceSink ρ)` at each). For ζ's zeros this is equivalent to RH, and it is not proved. That is Q2's undifferentiation applied to the resonances, a
    convergence to pursue via the drum / atom-coincidence identification.
 
 4. **Scope.** 0-sorry advances no substantive floor by itself; authored in `Convergence` as a proposed

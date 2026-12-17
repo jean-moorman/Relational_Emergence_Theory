@@ -35,7 +35,7 @@ So this module **reaches** `SpectralIdentificationAndRH.SpectralIdentification` 
 inhabit it. Inhabiting it (deriving spectrum = the real zeros) would *be* a proof of Weil
 positivity = RH; doing it by defining the operator's spectrum to be the zeros is forbidden. The
 honest state: the prime-encoding operator is native and built; its
-spectral reality is the ζ-shadow positivity (native closure: `native_rh`; re-graded 2026-06-21).
+spectral reality is the ζ-shadow positivity (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free).
 
 ## R-α verification: see §R-alpha subsection at module bottom
 -/
@@ -93,7 +93,7 @@ operator, composition with the `p`-cover); `C_isometry` (norm-preserving on the 
 metric); `C_add` (additivity). The operator is built ENTIRELY from `frob p` / the prime-orbit
 dynamics — **no ζ-zero appears in any definition**.
 
-**The ζ-shadow extraction (native closure: `native_rh`; re-graded 2026-06-21 — no wall: the prior "WALL REACHED / RH frontier" framing was the classical import).** The spectral reality —
+**The ζ-shadow extraction (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free).** The spectral reality —
 that this operator's modular-flow spectrum realizes `{Im ρ : ζ(ρ)=0}` with the zeros on the
 critical line — is `SpectralIdentificationAndRH.SpectralIdentification`, which **no theorem in the
 substrate inhabits** (it is everywhere a `Prop` premise, a `Unit` marker, or a hypothesis). It is
@@ -102,7 +102,7 @@ Weil positivity, equivalent to RH** — so it cannot be "derived" without provin
 and deriving it by writing the zeros into the operator is what the floor forbids. The
 positive metric is genuinely native (it makes `C` isometric, the GNS flow unitary), but it forces
 reality of the **orbit/KMS** spectrum, not of the **cokernel** spectrum where the ζ-zeros live;
-the cokernel's reality is the ζ-shadow positivity.  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+the cokernel's reality is the ζ-shadow positivity.
 
 **Honest grade.** This ships the native prime-encoding operator (the Bost–Connes / Connes object,
 from RET's `frob`) and marks, precisely and at theorem level, the one irreducible: Weil

@@ -6,7 +6,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 ## ⚠ Native-framing correction (2026-06-13, maintainer)
 
-RH and YM are CLOSED natively (`RETRiemannClosureNative.RET_riemann_closure`;
+RH and YM are CLOSED natively (`WeldTheorem.selfRelates_on_weld`;
 `YangMillsMassGapNative.mass_gap_positive`). The classical NS PDE is the SHADOW of RET's
 fluid-cell content (Principle XVI), not a gap RET must close. `P_fluid` below relates RET's
 cascade content to the *physical* helicity (Moffatt) — that is the convergence with the

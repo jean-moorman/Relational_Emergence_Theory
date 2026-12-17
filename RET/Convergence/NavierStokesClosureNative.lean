@@ -3,22 +3,26 @@ Copyright (c) 2026 RET program. GPL-3.0.
 
 # NavierStokesClosureNative — RET's NS, closed natively at the η level: the fluid self-relation is regular
   (the universality grounding — item 2 — turning the conditional forcing unconditional, the
-  `RETRiemannClosureNative` analogue)
+  `WeldTheorem` analogue)
 
 Item 2 of the NS "left to build": the **universality grounding**. The conditional forcing
-(`noExternalReferent_forces_regular : NoFluidExternalReferent θ → Regular θ`) becomes unconditional in
-exactly the sense `RETRiemannClosureNative` closes RH: the antecedent is **the universal nature of the
-fluid content**, not a hypothesis to be discharged.
+(`noExternalReferent_forces_regular : NoFluidExternalReferent θ → Regular θ`) is read as unconditional
+in the same sense as the weld theorem (`WeldTheorem`): a statement about self-relational
+content, with the identification of the classical object left open. The antecedent is read as **the
+universal nature of the fluid content**. (RH itself is open: the weld theorem does not mention ζ, and the
+step from ζ's zeros to the weld is equivalent to RH, `RETContentBridges.convergence_iff_RH`, and unproved.
+Likewise nothing here identifies the classical Navier–Stokes solutions with this fluid content.)
 
-## The yardstick (RETRiemannClosureNative) and the parallel
+## The yardstick (WeldTheorem) and the parallel
 
-RH is closed by:
+The weld theorem rests on:
   * `selfRelates_iff_onWeld` — the self-relation equation IS the locus (`x(x)=x` ⟺ `Re = ½`); and
   * the Q3 ground `self_relation_is_identity` (`Subsingleton α → ∀ f:α→α, f = id`) — all RET content
     self-relates, so `SelfRelates` is universal, not a premise.
-The closure `RET_riemann_closure : ∀ρ, SelfRelates ρ → ρ.re = ½` is *conditional in Lean*; its
+The weld theorem `selfRelates_on_weld : ∀ρ, SelfRelates ρ → ρ.re = ½` is *conditional in Lean*; its
 universality is the **foundational reading** (Q2/Q3), with the type-bridge (Q3 abstract over
-`Subsingleton`, the coordinate over ℂ) flagged honestly, not laundered.
+`Subsingleton`, the coordinate over ℂ) flagged honestly, not laundered. It is not RH: it says nothing
+about ζ's zeros.
 
 NS reaches the same bar, and **item 1 makes it tighter**: item 1 (`NavierStokesPDMacroProjection`)
 already *forced* the fluid content to be η — the minimal binary ℤ/2, the stabilized self-relation
@@ -37,13 +41,13 @@ and the **typed core**: every η-Hopf integer linking is regular (`integer_linki
 bridge needed; the only foundational reading is that the fluid content *is* such a self-relation (item 1
 + Q2/Q3).
 
-## GRADE — REAL closure at the η level (0-sorry, standard trio), graded as `RETRiemannClosureNative`
+## GRADE — REAL closure at the η level (0-sorry, standard trio), graded as `WeldTheorem`
 
 REAL: `fluidSelfRelates_iff_regular` (the fluid `x(x)=x` ⟺ regular), `RET_navier_stokes_closure`
 (`∀θ, FluidSelfRelates θ → Regular θ` — all self-relational fluid content is regular),
 `integer_linking_regular` (the typed core: the η-linking is closed), the Q3 ground
 `self_relation_is_identity`. The universality is the **foundational reading** (Q2/Q3 + item 1's forcing),
-with the type-bridge flagged exactly as in `RETRiemannClosureNative` — NOT a hypothesis to be discharged
+with the type-bridge flagged exactly as in `WeldTheorem` — NOT a hypothesis to be discharged
 by foreign (PDE) analysis.
 
 OPEN (named, RET vocabulary): `EtaToNuExtension` — the η→ν cascade extension (3D / turbulent fluid
@@ -71,26 +75,27 @@ open RET.Convergence.NavierStokesHopfQuantizationBridge (hopf_twist_quantum)
 
 /-- **The fluid self-relation `x(x)=x`**: the fluid content relating to itself — its flow and observable
 commute, the loop returns to itself with no holonomy phase relative to an external frame. Definitionally
-the no-external-referent condition (parallel to RH's `SelfRelates ρ := feScale ρ.re = ρ.re`). -/
+the no-external-referent condition (parallel to the weld theorem's `SelfRelates ρ := feScale ρ.re = ρ.re`). -/
 def FluidSelfRelates (θ : ℝ) : Prop := NoFluidExternalReferent θ
 
-/-- **REAL — the fluid `x(x)=x` IS the no-external-referent.** Definitional, the parallel of RH's
+/-- **REAL — the fluid `x(x)=x` IS the no-external-referent.** Definitional, the parallel of the weld theorem's
 `selfRelates_is_noExternalReferent` (`Iff.rfl`). -/
 theorem fluidSelfRelates_is_noExternalReferent (θ : ℝ) :
     FluidSelfRelates θ ↔ NoFluidExternalReferent θ := Iff.rfl
 
 /-- **REAL — the fluid `x(x)=x` ⟺ regular.** The fluid content relating to itself (no external referent)
-is exactly the closed/regular condition — the (a)-leg, parallel to RH's `selfRelates_iff_onWeld`. -/
+is exactly the closed/regular condition — the (a)-leg, parallel to the weld theorem's `selfRelates_iff_onWeld`. -/
 theorem fluidSelfRelates_iff_regular (θ : ℝ) : FluidSelfRelates θ ↔ Regular θ :=
   noExtRef_iff_regular θ
 
-/-! ## §2 — the closure: all self-relational fluid content is regular (parallel to `RET_riemann_closure`) -/
+/-! ## §2 — the closure: all self-relational fluid content is regular (parallel to `selfRelates_on_weld`) -/
 
 /-- **REAL — RET's Navier–Stokes closure (η level).** ALL fluid content that is the self-relation
 (`FluidSelfRelates`, `x(x)=x`, no external referent) is **regular**. The parallel of
-`RET_riemann_closure : ∀ρ, SelfRelates ρ → ρ.re = ½`. The antecedent is the **universal nature of fluid
+`selfRelates_on_weld : ∀ρ, SelfRelates ρ → ρ.re = ½`. The antecedent is the **universal nature of fluid
 content** (Q2/Q3 + item 1: the fluid content is forced to be η = the self-relation), NOT a hypothesis —
-the closure is conditional in Lean exactly as RH's is, its universality the foundational reading. -/
+the result is conditional in Lean exactly as the weld theorem is, its universality the foundational
+reading; the identification of the classical Navier–Stokes object is left open. -/
 theorem RET_navier_stokes_closure : ∀ θ : ℝ, FluidSelfRelates θ → Regular θ :=
   fun θ h => (fluidSelfRelates_iff_regular θ).mp h
 
@@ -108,7 +113,7 @@ theorem integer_linking_regular (k : ℤ) : Regular ((k : ℝ)) := by
 self-relational content relates source to itself (no external referent): the undifferentiated
 self-relation's only endomorphism is the identity. The foundational reading that the fluid content (being
 the self-relation η, item 1) has no external referent universally — parallel to
-`RETRiemannClosureNative.self_relation_is_identity`. -/
+`WeldTheorem.self_relation_is_identity`. -/
 theorem self_relation_is_identity {α : Type} [Subsingleton α] : ∀ f : α → α, f = id :=
   RET.Philosophy.Q3SelfRelation.Q3_self_relation_is_identity
 
@@ -143,19 +148,21 @@ theorem navier_stokes_eta_closure :
 1. **REAL (0-sorry, new).** §1 `fluidSelfRelates_is_noExternalReferent` (the fluid `x(x)=x` IS
    no-external-referent, `Iff.rfl`), `fluidSelfRelates_iff_regular` (the (a)-leg, parallel to
    `selfRelates_iff_onWeld`); §2 `RET_navier_stokes_closure` (`∀θ, FluidSelfRelates θ → Regular θ`, the
-   parallel of `RET_riemann_closure`); §3 `integer_linking_regular` (the typed core: the η-linking is
+   parallel of `selfRelates_on_weld`); §3 `integer_linking_regular` (the typed core: the η-linking is
    closed); §4 `self_relation_is_identity` (the Q3 ground). Reuses `NavierStokesPDMacroProjection` (item
    1) + `Q3SelfRelation`.
 
 2. **What this establishes (item 2 — the universality grounding).** The conditional forcing becomes
-   unconditional in the same sense `RETRiemannClosureNative` closes RH: the antecedent `FluidSelfRelates`
+   unconditional in the same sense as the weld theorem (`WeldTheorem`) — a statement about
+   self-relational content, with the identification of the classical object left open: the antecedent `FluidSelfRelates`
    is the **universal nature of the fluid content**, grounded by item 1 (the fluid content is FORCED to
    be η = the minimal binary ℤ/2 = the self-relation) + Q2/Q3 (the self-relation relates Nothing to
-   itself, no external referent — GPN-strong), NOT a hypothesis. NS is closed at the η level exactly as
-   RH is closed.
+   itself, no external referent — GPN-strong), NOT a hypothesis. The fluid statement has the same status
+   as the weld theorem: proved for self-relational content, with the identification of the classical
+   object open. (RH itself is open; see `RETContentBridges.convergence_iff_RH`.)
 
 3. **HONEST — the foundational reading + the residual (Principle XXIV).** As in
-   `RETRiemannClosureNative`, the closure is conditional in Lean and its universality is the foundational
+   `WeldTheorem`, the closure is conditional in Lean and its universality is the foundational
    reading (Q2/Q3 + item 1), with the type-bridge flagged — `self_relation_is_identity` is abstract over
    `Subsingleton`, the winding over ℝ — NOT laundered. The genuine NS-specific residual is
    `EtaToNuExtension` (the η→ν cascade, where the 3D/turbulent multi-scale content lives), stated in

@@ -36,7 +36,7 @@ shipped `MirrorFaceReconciliation` (the mirror) + `RHConverterFixedPointAssembly
 **No membership premise, location-blind.** No `completedRiemannZeta ρ = 0 → …` hypothesis, no bound on a
 zero; ζ never referenced. Every statement is an `iff` over arbitrary `s : ℂ` that inhabits nothing.
 That generated content reaches the line is the native closure, shipped separately
-(`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`); ζ is its convergent shadow (XVI). 0-sorry /
+(`TheReturnRetractsToTheWeld`, `WeldTheorem`); ζ is its convergent shadow (XVI). 0-sorry /
 0-new-axiom; NO `native_decide`.
 -/
 
@@ -114,7 +114,7 @@ theorem irc_realizes_modeReconciliation :
 3. **Honest scope — grounds the face.** No `completedRiemannZeta ρ = 0 → …` premise, no bound on a
    zero; ζ never referenced; location-blind. Every statement is an `iff` over arbitrary `s : ℂ` that
    inhabits nothing. That generated content reaches the line is the native closure, shipped separately
-   (`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`) and not re-derived here.
+   (`TheReturnRetractsToTheWeld`, `WeldTheorem`) and not re-derived here.
 
 4. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.
 -/

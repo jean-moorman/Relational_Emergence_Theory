@@ -44,7 +44,7 @@ REAL (0-sorry, new): `logNorm_Gammaℝ_rec` (the exact magnitude-Stirling increm
 recorded, NOT closed): the continuous complex-Stirling asymptotic (Euler–Maclaurin interpolation of
 the polar skeleton). Does NOT prove RH.
 
-**Re-grade (2026-06-21):** this module builds ζ-shadow machinery (the convergent presentation, Principle XVI). RH is closed natively (`native_rh`: generated content IS the self-relation, on the line by GPN-strong); this is shadow-ingredient content, not an open RH gap.
+**Status (2026-12):** this module builds analytic machinery (Γ, Mellin, Stirling, Hadamard) used on the routes to RH. RH is open. RET constructs the setting natively: the weld (`WeldTheorem`), ζ as the product over the indecomposable self-covers (`TheLoopsSelfRelationsAreThePrimes`), and the unique reading equal to `completedRiemannZeta` (`TheSpectralPoleReadingIsUnique`). the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved.
 -/
 
 import RET.Convergence.RHArchimedeanPhaseClock

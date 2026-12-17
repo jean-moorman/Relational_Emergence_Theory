@@ -130,7 +130,7 @@ theorem bost_connes_scale_breaking :
    the broken phase, the universe's coldness) ≡ `Λ` ≡ `N` ≡ `d_now`. `β = 1` forces WHERE the
    symmetry breaks; how far into the broken phase the universe is = the rollout extent. That
    depth is the **one empirical calibration** RET requires — the single number it cannot derive
-   and must calibrate around (Move 4); its *necessity* (finite closure) is RH, closed. Every
+   and must calibrate around (Move 4); its *necessity* (finite closure) is RH, which is open. Every
    structural piece is forced (dissolution, `K = 12π`, type-III₁ native, RH-decoupled,
    scale-breaking mechanism); `β_dS = d_now` is the one calibration, not an open number and not
    a wall.

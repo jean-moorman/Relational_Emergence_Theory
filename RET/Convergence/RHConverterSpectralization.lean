@@ -19,7 +19,7 @@ The forward chain:
     the explicit-formula identification);
   · therefore the zeros come out real — on `½` (`converter_outputs_zero_on_half`).
 
-## What this establishes, and where the ζ-shadow moves to  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+## What this establishes, and where the ζ-shadow moves to  [equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free]
 
 REAL (0-sorry): `spectralization_outputs_real_resonance` (a unitary spectralization outputs only
 real-frequency resonances — Stone, the reality is the OUTPUT); `converter_outputs_zero_on_half` (a zero
@@ -29,9 +29,9 @@ The reality of the resonances is now the OUTPUT of the unitary spectralization (
 circle `U(1)`, `flowU2_isometry`). The single remaining piece is the IDENTIFICATION — that the
 converter's output IS the ζ-zeros (`heig`: the zero is realized as the spectralization's harmonic). That
 is the explicit-formula / trace-identity — the converter's defining action, the prime→zero
-spectralization. The forward order relocates the ζ-shadow piece (native closure: `native_rh`; re-graded 2026-06-21) from "the zeros are real" (RH) to "the
-spectralization produces the zeros" (the explicit formula), which is what a converter does by
-definition.
+spectralization. The forward order relocates the ζ-shadow piece from "the zeros are real" (RH) to "the
+spectralization produces the zeros" (the explicit formula). That identification is not proved: with
+the reality shipped, it implies RH, so it carries the whole of RH's difficulty.
 -/
 
 import RET.Convergence.ModularFlowSpectralFacts

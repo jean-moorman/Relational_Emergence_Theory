@@ -40,7 +40,8 @@ orbit-length spectrum.
 OPEN (stated, not smuggled): (i) the **full** multi-orbit absorption spectrum (all primitive orbits, not
 just the systole) — the full Selberg trace sum; (ii) the **arithmetic identification** that this native
 resonance spectrum coincides with `{ρ : ζ(ρ) = 0}` (the `spectrumEqualsZetaZeros` `Unit`). The on-circle
-LOCUS is forced; the SPECTRUM CONTENT (which resonances, and = ζ's zeros) is the ζ-shadow. No `riemannZeta` in  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+LOCUS is forced; the SPECTRUM CONTENT (which resonances, and = ζ's zeros) is open. The identification (ii)
+is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and unproved; RH is open. No `riemannZeta` in
 any theorem here. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
@@ -128,9 +129,9 @@ theorem systolic_trace_duality :
    trace duality (`sℓ ∈ 2πi·ℤ`). The on-circle LOCUS is forced separately (`Re = ½`, φ²≠1), so the native
    zeros sit at `{½ + i·height}`.
 
-3. **ζ-shadow extraction (re-graded 2026-06-21; native closure is `native_rh`).** RH is closed natively
-   (`NativeRHFromSelfRelation.native_rh`, ζ-free); the items below are the ζ-shadow apparatus (Principle XVI),
-   not the load-bearing open. (i) The full multi-orbit spectrum (all primitive orbits,
+3. **Open (ζ side).** RH is open: the weld theorem (`WeldFixedLocus.selfRelation_on_weld`) concerns fixed
+   points of `gccCollapse` and does not mention ζ, and the step from ζ's zeros to the weld is equivalent to
+   RH (`RETContentBridges.convergence_iff_RH`) and unproved. (i) The full multi-orbit spectrum (all primitive orbits,
    the full Selberg trace sum) — only the systolic orbit is built here. (ii) The arithmetic identification
    that this native resonance spectrum equals `{ζ = 0}` (`spectrumEqualsZetaZeros`, a `Unit`). The locus is
    forced; the spectrum content and the ζ-match are open. No `riemannZeta` in any theorem — this is RET's

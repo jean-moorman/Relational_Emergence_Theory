@@ -25,14 +25,14 @@ content per cell times the count is the drives' content (`drivesPerCell_mul_cont
 
 import RET.Foundations.GroundedRoutes.Correspondences.HorizonEntropyOneQuarter
 import RET.Foundations.GroundedRoutes.Correspondences.MacroMicroProjectionOffset
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import RET.Convergence.TheBareAmbientIsOneCell
 
 namespace RET.Foundations.GroundedRoutes.Correspondences.HolographicSaturationForced
 
 open RET.Foundations.GroundedRoutes.Correspondences.UniversalScaleAddressOneParameter (scaleAddress)
 open RET.Foundations.GroundedRoutes.Correspondences.MacroMicroProjectionOffset (scaleAddress_zero)
-open RET.Convergence.RETRiemannClosureNative (self_relation_is_identity)
+open RET.Convergence.WeldTheorem (self_relation_is_identity)
 open RET.Convergence.GranularAmbientViewAsPointing (transmit)
 open RET.Convergence.TheBareAmbientIsOneCell (nothing_is_one_cell)
 open RET.Convergence.TheAmbientsContentIsItsDrivesComposedWithTheirReturns (drivesK drivesPerCell)

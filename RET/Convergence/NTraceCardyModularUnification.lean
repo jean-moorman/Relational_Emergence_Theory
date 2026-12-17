@@ -8,7 +8,7 @@ a chain of bridges. **No CC residual** (re-graded 2026-06-27): the cell count `N
 its value derived from the one calibration `d_now` (the rollout depth — RET's single empirical input,
 the one number it cannot derive). The CLPW crossed-product modular trace is the operator-algebra MASK
 of the native cascade trace (`TypeIII1FromCascadeScaling`, already stripped); the old "= the RH
-residual / Weil-positivity" framing is retired (RH is closed, `native_rh`).
+residual / Weil-positivity" framing is retired: nothing here depends on RH, which is open.
 
 ## The recognition (why this is not a new bridge)
 
@@ -40,8 +40,9 @@ one and the same object. `N` is forced structure, its value derived from the one
 (the rollout depth — the single empirical input RET cannot derive, Move 4). The "CLPW type-II-observer
 / crossed-product modular trace" is the **operator-algebra MASK** of this native cascade trace, already
 stripped (`TypeIII1FromCascadeScaling`). The prior "= the RH residual (`𝒟` modular-S self-duality
-positivity / Weil-positivity / `x(x)=x` off-axis)" framing is **retired** — RH is closed (`native_rh`);
-there is no RH residual to equate. The CC problem is dissolved
+positivity / Weil-positivity / `x(x)=x` off-axis)" framing is **retired**: this module's identities do
+not depend on RH, which is open (the weld theorem `selfRelation_on_weld` does not mention ζ, and the step from ζ's
+zeros to the weld is equivalent to RH and unproved). The CC problem is dissolved
 (`CosmologicalConstantCategoryDissolution`); what remains is not a gap but the one calibration.
 -/
 
@@ -115,7 +116,7 @@ theorem cc_residual_is_single_identification (Nh : ℝ → ℝ) (lam0 s n : ℝ)
 3. **NO RESIDUAL (re-graded 2026-06-27).** `IsHorizonTrace` (cosmological `N` = the cascade trace) is
    the native identity, not a gap — the CLPW crossed-product modular trace is its operator-algebra
    mask (stripped, `TypeIII1FromCascadeScaling`). The prior "= the RH residual (Weil positivity /
-   `x(x)=x`)" framing is retired: RH is closed (`native_rh`). The CC problem is dissolved
+   `x(x)=x`)" framing is retired: nothing here depends on RH, which is open. The CC problem is dissolved
    (`CosmologicalConstantCategoryDissolution`); `N` is forced structure whose value is derived from
    the one empirical calibration `d_now` (the rollout depth, Move 4). This module does NOT derive
 

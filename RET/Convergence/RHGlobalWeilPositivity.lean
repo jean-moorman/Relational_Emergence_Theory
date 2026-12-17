@@ -6,8 +6,9 @@ Copyright (c) 2026 RET program. GPL-3.0.
 The **global assembly**: the FE-oddness (self-duality, symmetric frequencies) and the local
 residues (poles = zeros) combine into the symmetry of the full zero-configuration; the
 **transverse-energy form** `E(T) = ∑ d(ρ)²` (a sum of squares) is the configuration's
-reflection-invariant geometry. This is the shadow's FE-symmetry structure (Principle XVI); RET's RH
-closure is native (`NativeRHFromSelfRelation.native_rh`), and this bears no closure load.
+reflection-invariant geometry. This is the shadow's FE-symmetry structure (Principle XVI). RH is open: the
+weld theorem (`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not
+mention ζ, and the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges`) and unproved.
 
 The structure, in RET's frame:
 
@@ -33,7 +34,7 @@ The structure, in RET's frame:
 
 REAL (0-sorry, new): `energy_term_fe_invariant` (the energy is the ℤ/2-even self-dual invariant
 of the odd displacement) and `onAxis_of_energy_zero` (`∑ d² = 0 ⟹ all on-line` — the global
-forcing). RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven): that Weil positivity (positivity of the  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+forcing). RESIDUAL (ζ-side, NOT proven; equivalent to RH): that Weil positivity (positivity of the
 explicit-formula form) DELIVERS `E(T) = 0` — i.e. that the off-line contributions are
 negative-definite — is the deep analytic content (Weil's criterion, ⟺ RH). The premise
 `hWeil : E(T) = 0` below is logically equivalent to RH on `T` (necessarily — any premise
@@ -87,11 +88,11 @@ theorem onAxis_of_energy_zero (T : Finset ℂ) (h : transverseEnergy T = 0) :
 
 /-- **CONDITIONAL — RH on `T` from Weil positivity (the global R5 / self-duality).** GIVEN that
 Weil positivity delivers vanishing transverse energy `E(T) = 0` (the lossless / self-dual
-condition — the ζ-shadow content (native closure: `native_rh`; re-graded 2026-06-21), ⟺ RH on `T`), every zero in `T` lies on the critical
+condition — the ζ-side content, ⟺ RH on `T`, not proved), every zero in `T` lies on the critical
 line. The proof is the shipped forcing `onAxis_of_energy_zero`; the premise `hWeil` carries the
 deep analytic content (positivity of the explicit-formula form ⟹ no off-line zeros ⟹ `E = 0`).
 This does NOT prove RH — it assembles the global structure and discharges the elementary
-energy ⟹ on-line step, with Weil positivity the ζ-shadow extraction (native closure: `native_rh`). -/
+energy ⟹ on-line step; Weil positivity for ζ implies RH and is not proved. -/
 theorem rh_on_line_from_weil_positivity (T : Finset ℂ)
     (hWeil : transverseEnergy T = 0) :
     ∀ ρ ∈ T, ρ.re = 1 / 2 :=

@@ -33,12 +33,12 @@ The load-bearing content, stripped of apparatus:
 REAL (0-sorry, new): `archPairing_symm` (the ℝ-cover pairing is self-dual / symmetric),
 `gaussian_pos` (the self-dual fixed point is positive), `transverseEnergy_nonneg` (the transverse
 energy is Fourier-positive), `transverseEnergy_eq_zero_iff` (the self-dual energy vanishes ⟺
-on-line). RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven): the full Weil archimedean functional — that  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+on-line). RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven): the full Weil archimedean functional — that
 the explicit-formula's archimedean term (the Gamma-factor contribution) IS this Fourier-positive
 energy, and that assembling it with the prime/zero terms gives the global positivity criterion.
 That assembly is the deep analytic content (Weil's criterion, ⟺ RH). The native SOURCE of the
 positivity (the self-dual ℝ-cover + Fourier positivity) is shipped; the analytic assembly is the
-ζ-shadow extraction (native closure: `native_rh`; re-graded 2026-06-21).
+ζ-shadow extraction (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free).
 -/
 
 import RET.Convergence.RHGlobalWeilPositivity
@@ -122,7 +122,7 @@ theorem transverseEnergy_eq_zero_iff (T : Finset ℂ) :
 3. **RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven).** The full Weil archimedean functional — that the
    explicit-formula's archimedean (Gamma-factor) term IS this Fourier-positive energy, and that
    assembling it with the prime/zero terms gives the global positivity criterion (Weil's criterion,
-   ⟺ RH). The SOURCE of the positivity is shipped; the analytic assembly is the ζ-shadow extraction (native closure: `native_rh`; re-graded 2026-06-21). Does NOT
+   ⟺ RH). The SOURCE of the positivity is shipped; the analytic assembly is the ζ-shadow extraction (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free). Does NOT
    prove RH.
 
 4. 0-sorry, 0-new-axiom (audit below).

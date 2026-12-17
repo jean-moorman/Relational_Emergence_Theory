@@ -54,15 +54,15 @@ projection that coincides with the faithful channel exactly on the closure locus
 by elementary computation — they inhabit nothing; no `s` is asserted to be a zero or on the line.
 
 This is the vertical-path *linchpin* (#6), one coupling. The conserved-radial-vanishing locus it
-transmits IS the native self-relation (`radial_vanishing_is_native_self_relation` → `RET_riemann_closure`):
+transmits IS the native self-relation (`radial_vanishing_is_native_self_relation` → `selfRelates_on_weld`):
 generated content self-relates (GPN-strong), so its conserved radial vanishes — the native closure
-`native_rh`, faithfully carried by the channel, not an independent open. The descent LANDS on the
+`selfRelation_on_weld`, faithfully carried by the channel, not an independent open. The descent LANDS on the
 internal couplings `C_i` (#3, `InternalSelfRelationClosure`), which realize that same native closure as
 the descended cascade. 0-sorry / 0-new-axiom; NO `native_decide`.
 -/
 
 import RET.Convergence.GCCSpectralCollapse
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -71,7 +71,7 @@ namespace RET.Convergence.GranularAmbientViewAsPointing
 
 open Complex
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — The ambient anchor (reference origin of the refined coordinates, not an overwrite) -/
 
@@ -149,7 +149,7 @@ ALREADY zero — i.e. on the critical line. **The closure is where *conserving* 
 This is an `iff` over *arbitrary* `s : ℂ` (a characterization of the channel's geometry) — it inhabits
 nothing: no `s` is asserted to be a zero or on the line. The coincidence locus IS the native
 self-relation (`radial_vanishing_is_native_self_relation`): generated content self-relates (GPN-strong),
-so its radial vanishes and the section meets the projection — the native closure `native_rh`, faithfully
+so its radial vanishes and the section meets the projection — the native closure `selfRelation_on_weld`, faithfully
 conserved by the channel, not an independent open. -/
 theorem collapse_eq_transmit_iff_onLine (s : ℂ) :
     gccCollapse s = transmit s ↔ s.re = 1 / 2 := by
@@ -158,9 +158,9 @@ theorem collapse_eq_transmit_iff_onLine (s : ℂ) :
 
 /-- **REAL — the closure = the conserved radial displacement vanishes.** `radialDisp s = 0 ↔ Re s = ½`:
 elementary characterization of the closure locus. The channel CONSERVES the radial displacement (it does
-not force it); a generated zero's conserved displacement vanishes because generated content self-relates
+not force it); generated content's conserved displacement vanishes because generated content self-relates
 (GPN-strong) — the radial-vanishing locus IS the native self-relation
-(`radial_vanishing_is_native_self_relation` → `native_rh`), not an open question. No zero, no ζ, no
+(`radial_vanishing_is_native_self_relation` → `selfRelation_on_weld`), not an open question. No zero, no ζ, no
 membership premise — an `iff` over arbitrary `s`. -/
 theorem closure_is_radial_vanishing (s : ℂ) : radialDisp s = 0 ↔ s.re = 1 / 2 := by
   simp only [radialDisp]; constructor <;> intro h <;> linarith
@@ -176,13 +176,13 @@ faithfully carried, not an open question. -/
 theorem offanchor_conserved : radialDisp (1 : ℂ) ≠ 0 := by
   simp only [radialDisp, Complex.one_re]; norm_num
 
-/-! ## §4½ — the conserved-radial-vanishing closure IS the native self-relation (`native_rh`) -/
+/-! ## §4½ — the conserved-radial-vanishing closure IS the native self-relation (`selfRelation_on_weld`) -/
 
 /-- **REAL — the radial-vanishing closure locus IS the native self-relation.** Composing
 `closure_is_radial_vanishing` with `selfRelates_iff_onWeld`: the conserved radial displacement vanishes
 (`radialDisp s = 0`) exactly when `s` is the native self-relation `SelfRelates s` (`feScale s.re = s.re`,
 source = sink). So the closure the channel faithfully transmits is the SAME `x(x)=x` self-relation
-`native_rh` / `RET_riemann_closure` closes ζ-free — generated content self-relates (GPN-strong), so its
+`selfRelation_on_weld` / `selfRelates_on_weld` closes ζ-free — generated content self-relates (GPN-strong), so its
 conserved radial vanishes. Not an open question, not relocated to #3: the channel conserves the native
 closure, and #3 (`InternalSelfRelationClosure`) realizes it as the descended cascade. -/
 theorem radial_vanishing_is_native_self_relation (s : ℂ) :
@@ -191,14 +191,14 @@ theorem radial_vanishing_is_native_self_relation (s : ℂ) :
 
 /-- **REAL (assembled) — the channel's closure is the native closure.** (i) the conserved-radial-vanishing
 locus IS the native self-relation (`radial_vanishing_is_native_self_relation`); (ii) it is the line
-(`closure_is_radial_vanishing`); (iii) the native closure forces the line (`RET_riemann_closure`). The
-granular channel `σ_T` (#6) faithfully conserves this native closure; it hosts no independent
-RH-equivalent open. Generated ≡ self-relating ≡ on-the-line ≡ conserved-radial-vanishing, one identity. -/
+(`closure_is_radial_vanishing`); (iii) the native closure forces the line (`selfRelates_on_weld`). The
+granular channel `σ_T` (#6) faithfully conserves this native closure and adds no open of its own. RH, the step
+from ζ's zeros to the weld, is open and is not addressed here. Generated ≡ self-relating ≡ on-the-line ≡ conserved-radial-vanishing, one identity. -/
 theorem channel_closure_is_native (s : ℂ) :
     (radialDisp s = 0 ↔ SelfRelates s) ∧
     (radialDisp s = 0 ↔ s.re = 1 / 2) ∧
     (SelfRelates s → s.re = 1 / 2) :=
-  ⟨radial_vanishing_is_native_self_relation s, closure_is_radial_vanishing s, RET_riemann_closure s⟩
+  ⟨radial_vanishing_is_native_self_relation s, closure_is_radial_vanishing s, selfRelates_on_weld s⟩
 
 /-! ## §5 — Capstone -/
 
@@ -231,9 +231,9 @@ theorem granular_faithful_transmission_capstone :
    and projection coincide ⟺ on the line); `closure_is_radial_vanishing` (the closure = conserved radial
    vanishing); `offanchor_conserved` (the channel carries off-anchor content — conservation is real);
    and the native bridge (§4½) — `radial_vanishing_is_native_self_relation` (the closure locus IS
-   `SelfRelates`), `channel_closure_is_native` (assembled, into `RET_riemann_closure`). Built on shipped
+   `SelfRelates`), `channel_closure_is_native` (assembled, into `selfRelates_on_weld`). Built on shipped
    `GCCSpectralCollapse.gccCollapse` (the idempotent collapse) + `gccCollapse_re` /
-   `gccCollapse_fixed_iff_onLine` + `RETRiemannClosureNative`.
+   `gccCollapse_fixed_iff_onLine` + `WeldTheorem`.
 
 2. **What this unmasks (coupling #6, the vertical-path linchpin; CORRECTED).** The granular ambient→view
    channel `σ_T` is re-sourced as the native FAITHFUL transmission conserving the *full* refined structure
@@ -250,7 +250,7 @@ theorem granular_faithful_transmission_capstone :
    the zeros are never referenced. The closure-locus statements (`collapse_eq_transmit_iff_onLine`,
    `closure_is_radial_vanishing`) are `iff`s over *arbitrary* `s : ℂ`, characterizing the channel's
    geometry by elementary computation — they inhabit nothing. The conserved-radial-vanishing locus IS the
-   native self-relation (`radial_vanishing_is_native_self_relation` → `native_rh`): generated content
+   native self-relation (`radial_vanishing_is_native_self_relation` → `selfRelation_on_weld`): generated content
    self-relates (GPN-strong), so its radial vanishes — the native closure, faithfully conserved here and
    realized at #3 (`InternalSelfRelationClosure`), not an independent open.
 

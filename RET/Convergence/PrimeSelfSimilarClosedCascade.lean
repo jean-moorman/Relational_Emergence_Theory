@@ -168,7 +168,7 @@ So the closed cascade's spectral content — already on the unit circle = the cr
 (`ClosedCascadeAbsorptionSpectrum`) — is a subset of the circle **closed under `λ ↦ λ^p` for every
 prime `p`**, the discrete×spectral duality `𝒟` re-seated on the post-return isometric object. This
 is a structural constraint; the membership (the zeros' presence in the
-spectrum = Weil positivity = RH) is the ζ-shadow (native closure: `native_rh`; re-graded 2026-06-21). -/
+spectrum = Weil positivity = RH) is the ζ-shadow, and it is open. -/
 theorem discrete_face_self_similar_on_closed_cascade (p : ℕ) (hp : 1 < p) (θ : ℝ) (n : ℤ) :
     (∀ g : PhaseL2, ‖primePullback p hp g‖ = ‖g‖) ∧
     (closedFlow θ (primePullback p hp (fourierBasis n))
@@ -195,9 +195,9 @@ theorem discrete_face_self_similar_on_closed_cascade (p : ℕ) (hp : 1 < p) (θ 
    `ZerosInClosedCascadeAbsorptionSpectrum` (the ζ-zeros LIE in the absorption spectrum). No ζ-zero
    appears in any definition here; the spectrum is the prime-orbit data. The membership is the
    cross-view identity 𝒟 (completed spectral ≡ discrete primordial; `CrossViewIdentityForcesLine`),
-   the ζ-shadow content (native closure is `native_rh`; re-graded 2026-06-21) — forced onto the line *natively* by the
-   primordial's unimodularity (no positivity / no Weil; "Weil positivity = RH" is the extraction, not
-   the wall). A structural constraint on the spectrum's shape is NOT that identity.
+   the ζ-shadow content. If that identity held, the primordial's unimodularity would put the zeros on
+   the line with no positivity / no Weil; but the identity over ζ is equivalent to RH and is not proved
+   (the weld theorem `selfRelation_on_weld` is ζ-free and does not supply it). A structural constraint on the spectrum's shape is NOT that identity.
 
 4. **0-sorry / 0-new-axiom; NO `native_decide`.** `#print axioms` guard below.
 -/

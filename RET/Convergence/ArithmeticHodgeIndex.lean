@@ -6,10 +6,11 @@ Copyright (c) 2026 RET program. GPL-3.0.
 **Native real-linear-algebra content: the diagonal form `∑ cᵢ² · disp(ρ i)` (`disp ρ = Re ρ − ½`) is
 negative-semidefinite ⟺ the one-sided bound `disp ≤ 0`, and the FE reflection `ρ ↦ 1 − conj ρ` flips
 `disp` (`disp_fe_odd`). This is the FE-symmetry geometry of the shadow's zero-configuration (the
-Arakelov / arithmetic-Hodge-index reading is the classical extraction). RET's RH closure is native
-(`NativeRHFromSelfRelation.native_rh`); this bears no closure load.**
+Arakelov / arithmetic-Hodge-index reading is the classical extraction). RH is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ, and
+the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges`) and unproved.**
 
-This is the genuine closure step, structured exactly as the function-field RH proof closes (rung i):
+This is the conditional step toward RH, structured exactly as the function-field RH proof runs (rung i):
 Hodge index gives the *one-sided* Weil bound `|α| ≤ √q`, and the functional equation `α ↦ q/α` upgrades
 it to the exact `|α| = √q`. Arithmetically (rung ii's bridge `α = q^s`): the bound is `Re ρ ≤ ½` for
 every zero, and the functional equation `ρ ↦ 1 − conj ρ` (the self-dual reflection of rung ii, which
@@ -28,23 +29,23 @@ Structure:
     −disp ρ` (the ℤ/2-odd transverse coordinate, `ADSOperatorGradeRHChain.offAxis_antiInvariant`).
   * **`bound_and_fe_imp_RH`** — bound + FE symmetry ⟹ RH: if `disp ρ ≤ 0` for all zeros and each zero's
     FE-partner `1 − conj ρ` is also a zero, then `disp = 0` (the partner forces `disp ≥ 0` too), i.e.
-    `Re = ½`. This is the `|α| ≤ √q` + `α ↦ q/α` ⟹ `|α| = √q` closure, arithmetically.
+    `Re = ½`. This is the `|α| ≤ √q` + `α ↦ q/α` ⟹ `|α| = √q` step, arithmetically.
   * **`RH_iff_arithmetic_hodge_index`** — given the FE symmetry, RH ⟺ the arithmetic Hodge index.
 
 ## The honest disposition
 
-The premise of the closure direction is the arithmetic Hodge index (`∀ c, primForm ≤ 0`) — the one-sided
-geometric positivity, which is NOT RH (it is the closed left half-plane bound `Re ≤ ½`, strictly weaker
-than `Re = ½`). The FE symmetry is a proven structural fact about ζ (zeros closed under `s ↦ 1−s` and
-conjugation). RH is the conclusion. So this closes RH-over-ℤ *modulo the arithmetic Hodge index over
-𝔽₁* — exactly as RH-for-curves is closed modulo the (proven) Hodge index theorem. The remaining content
-is proving that arithmetic positivity (the Connes–Consani frontier; RET lever `𝕊 = K(𝔽₁)`). We measure
-closure by the capstone needing no RH input — satisfied: its premises are the Hodge index and the FE.
+The premise of the backward direction is the arithmetic Hodge index (`∀ c, primForm ≤ 0`) — the one-sided
+geometric positivity, the closed left half-plane bound `Re ≤ ½`. On its own it is weaker than `Re = ½`,
+but the FE symmetry is a proven structural fact about ζ (zeros closed under `s ↦ 1−s` and conjugation),
+and given it the bound is EQUIVALENT to RH (`RH_iff_arithmetic_hodge_index`). So the arithmetic Hodge
+index over 𝔽₁ implies RH; it is not proved, and proving it is as hard as RH. This mirrors RH-for-curves,
+where the corresponding Hodge index theorem is proven. The remaining content is proving that arithmetic
+positivity (the Connes–Consani frontier; RET lever `𝕊 = K(𝔽₁)`).
 
 ## REAL vs RESIDUAL
 
 REAL (0-sorry): `disp_fe_odd`, `disp_eq_zero_iff`, `primForm_negSemidef_iff_bound` (Hodge index ⟺
-bound), `bound_and_fe_imp_RH` (the closure), `RH_iff_arithmetic_hodge_index` (the equivalence). RESIDUAL:
+bound), `bound_and_fe_imp_RH` (bound + FE ⟹ line), `RH_iff_arithmetic_hodge_index` (the equivalence). RESIDUAL:
 proving the arithmetic Hodge index `∀ c, primForm ρ c ≤ 0` for the actual ζ-zeros (the arithmetic
 positivity over 𝔽₁). Does NOT assume RH.
 -/
@@ -100,7 +101,7 @@ theorem primForm_negSemidef_iff_bound (ρ : ι → ℂ) :
     intro i _
     exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (h i)
 
-/-! ## §3 — The closure: Hodge index + functional equation ⟹ RH -/
+/-! ## §3 — The conditional: Hodge index + functional equation ⟹ RH -/
 
 /-- **REAL — the bound + FE symmetry force the critical line.** If every zero satisfies the one-sided
 bound `disp ≤ 0` AND each zero's FE-partner `1 − conj ρ` is also a zero, then every zero has `Re = ½`:
@@ -121,7 +122,8 @@ theorem bound_and_fe_imp_RH (ρ : ι → ℂ)
 symmetry of the zeros (a theorem about ζ — closure under `s ↦ 1 − s` and conjugation), the Riemann
 Hypothesis (`∀ zero, Re = ½`) is equivalent to the arithmetic Hodge index (the arithmetic Weil form
 negative-semidefinite). Forward: RH ⟹ `disp = 0 ≤ 0` ⟹ Hodge. Backward: Hodge ⟹ the one-sided bound,
-and the FE upgrades it to RH. No RH assumed in the closure (backward) direction. -/
+and the FE upgrades it to RH. No RH assumed in the backward direction; given the FE its premise is
+equivalent to RH. -/
 theorem RH_iff_arithmetic_hodge_index (ρ : ι → ℂ)
     (hfe : ∀ i, ∃ j, ρ j = 1 - (starRingEnd ℂ) (ρ i)) :
     (∀ i, (ρ i).re = 1 / 2) ↔ (∀ (s : Finset ι) (c : ι → ℝ), primForm ρ s c ≤ 0) := by
@@ -134,12 +136,12 @@ theorem RH_iff_arithmetic_hodge_index (ρ : ι → ℂ)
 
 /-! ## §4 — Capstone -/
 
-/-- **REAL (assembled) — the arithmetic Hodge index closes RH.** Given the functional-equation symmetry
+/-- **REAL (assembled) — the arithmetic Hodge index implies RH; it is not proved.** Given the functional-equation symmetry
 of the ζ-zeros (a theorem), the arithmetic Hodge index over 𝔽₁ — the (infinite-rank) arithmetic Weil
 form on the primitive part being negative-semidefinite — is EQUIVALENT to RH (all zeros on `Re = ½`).
-The premise on the Hodge side is the arithmetic positivity, NOT RH; the closure direction assumes no RH.
-This is the genuine closure step, modulo the arithmetic Hodge index (the Connes–Consani frontier; RET
-lever `𝕊 = K(𝔽₁)`), structured exactly as RH-for-curves closes modulo the proven Hodge index theorem. -/
+The backward direction assumes no RH, but its premise (the arithmetic positivity) is, given the FE,
+equivalent to RH. The arithmetic Hodge index (the Connes–Consani frontier; RET lever `𝕊 = K(𝔽₁)`) is
+unproved; for curves the corresponding Hodge index theorem is proven. -/
 theorem arithmetic_hodge_index_closes_RH (ρ : ι → ℂ)
     (hfe : ∀ i, ∃ j, ρ j = 1 - (starRingEnd ℂ) (ρ i)) :
     ((∀ (s : Finset ι) (c : ι → ℝ), primForm ρ s c ≤ 0) → (∀ i, (ρ i).re = 1 / 2)) ∧
@@ -155,14 +157,14 @@ theorem arithmetic_hodge_index_closes_RH (ρ : ι → ℂ)
    the one-sided bound `Re ≤ ½`, proven unconditionally); `bound_and_fe_imp_RH` (bound + FE ⟹ RH);
    `RH_iff_arithmetic_hodge_index` (RH ⟺ arithmetic Hodge index, given FE); capstone.
 
-2. **What this establishes (the closure step).** RH-over-ℤ = the arithmetic Hodge index over 𝔽₁: the
+2. **What this establishes (a reformulation, not a proof).** RH-over-ℤ = the arithmetic Hodge index over 𝔽₁: the
    (infinite-rank) arithmetic Weil form negative-semidefinite ⟺ RH (given the FE symmetry). The premise
-   is the arithmetic positivity — the one-sided bound `Re ≤ ½`, strictly weaker than RH — and the FE
-   upgrades it to the exact line, exactly as `|α| ≤ √q` + `α ↦ q/α` ⟹ `|α| = √q` for curves. No RH is
-   assumed; the closure direction's only inputs are the Hodge index (premise) and the FE symmetry (a
-   theorem about ζ).
+   is the arithmetic positivity — the one-sided bound `Re ≤ ½`, weaker than RH on its own but equivalent
+   to it given the FE — and the FE upgrades it to the exact line, exactly as `|α| ≤ √q` + `α ↦ q/α` ⟹
+   `|α| = √q` for curves. No RH is assumed; the backward direction's only inputs are the Hodge index
+   (premise, unproved) and the FE symmetry (a theorem about ζ).
 
-3. **RESIDUAL (the arithmetic positivity — the Connes–Consani frontier, not a permanent gap).** Proving
+3. **RESIDUAL (the arithmetic positivity — the Connes–Consani frontier; equivalent to RH, open).** Proving
    `∀ c, primForm ρ c ≤ 0` for the actual ζ-zeros — the arithmetic Hodge index over 𝔽₁ on
    `Spec ℤ ×_{𝔽₁} Spec ℤ` (RET lever `𝕊 = K(𝔽₁)`, diagonal `x(x)=x`). For curves this positivity is the
    proven Hodge index theorem; the arithmetic analog is the genuine remaining mathematics. Does NOT

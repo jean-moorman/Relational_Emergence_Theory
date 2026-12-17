@@ -26,7 +26,7 @@ declared a wall, not relabelled canonical.
     `undifferentiated` field (Q2: every resonance's source/sink role is undifferentiated — built in from
     the start, not imposed afterward).
   * `resonances_onLine` / `resonances_selfCoincident`: **the native self-zeta's resonances lie on the
-    weld** — forced by Q2/Q3 from the construction (the closure, for the native object).
+    weld** — forced by Q2/Q3 from the construction (the weld theorem, for the native object).
   * `selfZeta_trace_formula`: the native zeta's dynamical-zeta log is the orbit sum over its prime
     channels (the cascade Selberg trace — shipped `cascade_zeta_orbit_sum`).
   * `selfZeta_eq_euler_over_primes`: over prime channels the native zeta is the log Euler product (`= log
@@ -34,16 +34,24 @@ declared a wall, not relabelled canonical.
   * `nativeLineZeta`: a concrete inhabitant — the native self-zeta whose resonance set is the critical
     line itself (non-vacuous; the self-relation's own self-frequencies).
 
-## The ζ-coordinate is the XVI convergent shadow (deferred end-stage presentation)
+**Note (2026-12) — not evidence about ζ.** A `CompleteSelfZeta`'s resonance set is a free field, and the
+`undifferentiated` field requires every member to be self-coincident; `nativeLineZeta` takes the set to be
+`{ρ | ρ.re = 1/2}` outright. So `resonances_onLine` follows from the definition, and nothing here ties these
+resonances to the zeros of `riemannZeta` or of the reading `TheSpectralPoleReadingIsUnique.spectralPoleReading`.
+Do not cite this module as evidence about ζ's zeros.
 
-The native closure stands on its own: the self-relation's resonances are on the weld, by Q2/Q3, with no
-`completedRiemannZeta` anywhere. The classical ζ-coordinate (the zeros of `completedRiemannZeta`) is one
-convergent presentation of this content by Principle XVI — the arithmetic face of the same self-relation
-whose Euler product over the prime channels is shipped. It is the deferred end-stage shadow, not a
-separate obligation and not a measure RET's derivation must satisfy. This module keeps it out entirely.
+## The ζ-coordinate: the identification is open
+
+The weld theorem for the native object stands on its own: the self-relation's resonances are on the weld,
+by Q2/Q3, with no `completedRiemannZeta` anywhere. RET conjectures that the zeros of `completedRiemannZeta`
+are this content (Principle XVI) — the arithmetic face of the same self-relation whose Euler product over
+the prime channels is shipped. That identification is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and is not proved; this module keeps ζ out entirely.
 0-sorry / 0-new-axiom; NO `native_decide`.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** RH is open. `selfRelation_on_weld` concerns fixed points of `gccCollapse` and does not mention ζ,
+and the step from ζ's zeros to the weld is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and
+unproved.
 -/
 
 import RET.Convergence.ResonanceNoOtherFromUndifferentiation
@@ -122,14 +130,14 @@ structure CompleteSelfZeta where
 
 /-- **REAL — the native self-zeta's resonances lie on the weld.** Every resonance of the complete self-zeta
 has `Re ρ = ½` — forced by Q2/Q3 from the construction (its role is undifferentiated, so source = sink).
-This is RET's RH **for the native object**: the self-relation's resonances are on the line, by what they
-are. -/
+This is the weld theorem **for the native object**: the self-relation's resonances are on the line, by
+what they are (the `undifferentiated` field). It says nothing about ζ's zeros. -/
 theorem resonances_onLine (Z : CompleteSelfZeta) (ρ : ℂ) (h : Z.resonance ρ) : ρ.re = 1 / 2 :=
   undifferentiated_forces_weld ρ (Z.undifferentiated ρ h)
 
 /-- **REAL — every resonance is self-coincident.** Each resonance is fixed by the source↔sink reflection
 (`selfReflect ρ = ρ`): the self-relation's resonances coincide with themselves under the reflection (no
-other), the geometric form of the closure. -/
+other), the geometric form of the weld theorem. -/
 theorem resonances_selfCoincident (Z : CompleteSelfZeta) (ρ : ℂ) (h : Z.resonance ρ) :
     selfReflect ρ = ρ :=
   (selfReflect_fixed_iff_onLine ρ).mpr (resonances_onLine Z ρ h)
@@ -169,13 +177,13 @@ noncomputable def nativeLineZeta : CompleteSelfZeta where
 theorem nativeLineZeta_resonances_onLine (ρ : ℂ) (h : nativeLineZeta.resonance ρ) : ρ.re = 1 / 2 :=
   resonances_onLine nativeLineZeta ρ h
 
-/-! ## §6 — the native closure, packaged (ζ-free) -/
+/-! ## §6 — the weld theorem for the native object, packaged (ζ-free) -/
 
 /-- **The package (ζ-free).** The complete self-zeta is built (native, prime channels + full resonance
 set, undifferentiated from the start); its resonances are on the weld (Q2/Q3); they are self-coincident
 under the source↔sink reflection; the trace formula ties them to the channels; and the convergent-region
-identity to the Euler product is shipped (§4). The classical ζ-coordinate is the deferred XVI shadow,
-absent here. -/
+identity to the Euler product is shipped (§4). The classical ζ-coordinate is absent here; identifying ζ's
+zeros with these resonances is equivalent to RH and open. -/
 theorem native_self_zeta_closure (Z : CompleteSelfZeta) :
     (∀ ρ, Z.resonance ρ → ρ.re = 1 / 2) ∧
     (∀ ρ, Z.resonance ρ → selfReflect ρ = ρ) :=
@@ -188,19 +196,19 @@ theorem native_self_zeta_closure (Z : CompleteSelfZeta) :
    line); §2 `q3_reflection_is_identity` (Q3: undifferentiation ⟹ self-map = id) + `undifferentiated_self_coincident`
    (undifferentiated role ⟹ self-coincident); §3 `CompleteSelfZeta` (the complete native object, Q2 built
    in via `undifferentiated`) + `resonances_onLine` / `resonances_selfCoincident` (the native resonances on
-   the weld — the closure for the native object); §4 `selfZeta_trace_formula` (the cascade Selberg trace,
+   the weld — the weld theorem for the native object); §4 `selfZeta_trace_formula` (the cascade Selberg trace,
    reused) + `selfZeta_eq_euler_over_primes` (the convergent-region Euler product, reused); §5 `nativeLineZeta`
    (a concrete non-vacuous inhabitant whose resonances are the line).
 
 2. **What this builds (the requested work).** The complete self-zeta as a native object, with the resonance
    structure undifferentiated by Q2/Q3 from the start, plus the trace formula. The native object's
-   resonances are forced on the weld by construction — RET's RH for its own object, ζ-free.
+   resonances are forced on the weld by construction — the weld theorem for RET's own object, ζ-free.
 
-3. **The ζ-coordinate is the XVI shadow (ζ-free closure).** The native closure stands on its own — the
-   self-relation's resonances are on the weld by Q2/Q3, with no `completedRiemannZeta` anywhere. The
-   classical ζ-coordinate is one convergent presentation (Principle XVI) of this content, the arithmetic
-   face of the same self-relation whose Euler product over the prime channels is shipped; it is the deferred
-   end-stage shadow, not a separate obligation. This module keeps it out entirely.
+3. **The ζ-coordinate is open.** The weld theorem for the native object stands on its own — the
+   self-relation's resonances are on the weld by Q2/Q3, with no `completedRiemannZeta` anywhere. RET
+   conjectures that the classical ζ-coordinate is one convergent presentation (Principle XVI) of this
+   content; that identification is equivalent to RH (`RETContentBridges.convergence_iff_RH`) and is not
+   proved. This module keeps ζ out entirely.
 
 4. **Scope.** 0-sorry; builds the native self-zeta + trace formula + the on-line forcing, ζ-free. 0-new-axiom; NO `native_decide`. Audit below.
 -/

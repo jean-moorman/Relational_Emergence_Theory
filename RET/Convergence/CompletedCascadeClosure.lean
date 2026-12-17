@@ -31,7 +31,8 @@ R5 (absorption) is NO LONGER a separate obstruction: the completed (FE-coupled) 
 absorption — every spectral point with its FE-partner is forced onto the line. What remains open is R4
 (membership): that the ζ-zeros AND their FE-partners are genuinely spectral points (satisfy the
 contraction). On the completed, non-absorbing cascade, R4 is the single remaining frontier. This module
-does NOT supply R4; it forecloses R5 by coupling the poles, and relocates to the membership (the ζ-shadow; native closure: `native_rh`, re-graded 2026-06-21).
+does NOT supply R4; it forecloses R5 by coupling the poles, and relocates to the membership (the ζ-shadow), which is equivalent to RH and open; the weld theorem
+`selfRelation_on_weld` is ζ-free.
 -/
 
 import RET.Convergence.ReturnProjectionCriticalLine

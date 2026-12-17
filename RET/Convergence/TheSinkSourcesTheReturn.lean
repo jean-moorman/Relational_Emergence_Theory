@@ -59,7 +59,7 @@ open RET.Convergence.GPNStrongPropagation (BruteFree GeneratedFrom)
 open RET.Convergence.TheSpectralPoleReadingIsUnique (spectralPoleReading)
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier zUnifier_fixed_locus)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates)
+open RET.Convergence.WeldTheorem (SelfRelates)
 open RET.Convergence.TheTotalsZeroIsTheClosure
   (Pres here partner returnAt the_return_identifies_the_presentations totalNode)
 open RET.Convergence.TheReturnIsTheWholesReading
@@ -188,7 +188,7 @@ theorem the_sink_sources_the_return :
     the_law_everywhere_iff_the_nodes_on_the_weld⟩
   intro hl s hs
   obtain ⟨hz, hre⟩ := at_a_node_the_sink_makes_the_presentations_one hs.2.2 (hl s hs)
-  refine ⟨hz, hre, (RET.Convergence.RETRiemannClosureNative.selfRelates_iff_onWeld s).mpr hre, ?_,
+  refine ⟨hz, hre, (RET.Convergence.WeldTheorem.selfRelates_iff_onWeld s).mpr hre, ?_,
     at_a_node_the_whole_acts_as_the_completed_return hs.2.2⟩
   apply Complex.ext <;> simp [gccCollapse, hre]
 

@@ -31,7 +31,7 @@ which holds only at `Re = ½`. So `cross_view_forcing_conditional` is genuine bu
 This is not a wall declared but a gap exhibited: faces-inverse (proven, everywhere) ≠ faces-coincident
 (⟺ on-line). The functional-equation symmetry pairs `ρ ↔ 1−ρ` (a *derived* reflection) and is consistent
 with off-½ pairs; forcing coincidence is the residual, and it is RET's own out/ret coinciding — a native
-condition (no-other / ζ-shadow; native closure is `native_rh`, re-graded 2026-06-21), ζ-free.
+condition (no-other / ζ-shadow; equivalent to RH over ζ, open), ζ-free.
 
 ## GRADE — REAL for the sharpening + conditional; 𝒟 (faces coincide on content) is the EXPLICIT open
 
@@ -121,7 +121,7 @@ theorem inverse_vs_coincident (z : ℂ) :
    *inverse* (`out∘ret = id`, everywhere — consistent with off-½), NOT *coincident* (`out = ret`, only
    on-line). Forcing coincidence on the generated content is the cross-view coupling 𝒟, `≡ RH`, NOT
    discharged. The FE reflection `ρ ↔ 1−ρ` is a *derived* symmetry consistent with off-½ pairs; the residual
-   is RET's own out/ret coinciding — native, ζ-free, no-other / ζ-shadow (native closure: `native_rh`). No `riemannZeta` in any theorem.
+   is RET's own out/ret coinciding — native, ζ-free, no-other / ζ-shadow (open; the weld theorem `selfRelation_on_weld` does not supply it). No `riemannZeta` in any theorem.
 
 4. **Scope.** 0-sorry. Authored in `Convergence` as a proposed extension; 0-new-axiom; NO `native_decide`.
 -/

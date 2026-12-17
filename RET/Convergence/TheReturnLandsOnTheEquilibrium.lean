@@ -59,7 +59,7 @@ import RET.Convergence.TheProductReadsTheBody
 import RET.Convergence.ReturnFaceIsTheSymmetrization
 import RET.Convergence.GenerativeLinearityForcing
 import RET.Convergence.IdempotentLawForcesTheFaceMultiplier
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import RET.Convergence.GPNStrongIntegerBase
 import RET.Foundations.GroundedRoutes.Correspondences.GenerationWeldReflection
 import Mathlib
@@ -91,7 +91,7 @@ open RET.Convergence.GPNStrongIntegerBase (degree degree_fwd)
 open RET.Convergence.JitterbugHalfSystolePassage (Equilibrium equilibrium_iff)
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 
 /-! ## §1 — the stage space and the end-exchange -/
 

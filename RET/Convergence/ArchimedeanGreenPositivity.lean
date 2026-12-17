@@ -8,9 +8,10 @@ Fourier coefficients are non-negative (the circle-Laplacian Green's function has
 so the height pairing of a divisor is `∑ₙ cₙ‖Ŝₙ‖² ≥ 0` — a manifest sum of squares (Bochner positivity =
 the self-relation `‖z‖² ≥ 0`), native to RET's phase-circle Fourier (`GNSModularData`,
 `RHArchimedeanSelfDuality`'s positive Gaussian). This ships the archimedean Green's positivity natively;
-RET's RH closure is native (`NativeRHFromSelfRelation.native_rh`), and this positivity is the shadow's
-archimedean geometry (the Arakelov height-metric reading is the classical extraction), bearing no
-closure load.**
+this positivity is the shadow's archimedean geometry (the Arakelov height-metric reading is the classical
+extraction).** RH is open: the weld theorem (`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points
+of `gccCollapse` and does not mention ζ, and the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved.
 
 The prior rung (`ArithmeticHeightPositivity`) reduced RH to the height-metric embedding
 `arithHeight ρ = ‖φ ρ‖²`. This module builds the archimedean local height — the leg of that embedding

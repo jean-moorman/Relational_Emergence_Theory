@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 RET program. GPL-3.0.
 
-# ZetaZerosAsSelfResonances — the ζ-shadow, translated out of classical vocabulary into RET-native form  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+# ZetaZerosAsSelfResonances — the ζ-shadow, translated out of classical vocabulary into RET-native form  [equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free]
 
 The classical phrasing — "ζ's zeros, the analytic continuation of the Euler-product content into the critical
 strip, are RET content on the weld" — is soaked in imported framing. Translated natively (Principle XXIV):
@@ -41,8 +41,8 @@ The chain, with the shipped parts assembled and the crux isolated:
 ## GRADE — REAL assembly + the crux stated natively (0-sorry, standard trio)
 
 `swap_is_FE` (the source↔sink swap is the FE reflection); `selfResonance_is_on_weld` (no external referent →
-Re = ½); `RH_of_selfResonance` (the no-other/weld route discharges RH on ζ's zeros); `selfResonance_iff_RH`
-(the ζ-shadow identification = RH in native vocabulary, atop `native_rh`). 0-sorry / 0-new-axiom; NO `native_decide`.
+Re = ½); `RH_of_selfResonance` (the crux implies RH on ζ's zeros; the crux is not proved); `selfResonance_iff_RH`
+(the ζ-shadow identification = RH in native vocabulary; the weld theorem `selfRelation_on_weld` itself is ζ-free). 0-sorry / 0-new-axiom; NO `native_decide`.
 
 This does NOT prove RH. `selfResonance_iff_RH` is an honest `↔`: the crux `ZerosAreSelfResonances` is
 RH-strength, stated in RET's own vocabulary (no external referent / self-resonance), NOT parked as an external
@@ -102,9 +102,10 @@ theorem RH_of_selfResonance (h : ZerosAreSelfResonances) :
   fun ρ hz => selfResonance_is_on_weld ρ (h ρ hz)
 
 /-- **REAL (honest) — the ζ-shadow identification, in RET's own vocabulary.** `ZerosAreSelfResonances ↔ RH`:
-on `completedRiemannZeta`, "the zeros are self-resonances (no external referent)" is RH — the convergent
-shadow (XVI) of the native closure (`NativeRHFromSelfRelation.native_rh`), stated as the no-other of the
-self-relation's spectral content, not as an external criterion, not the eigenvalue route. -/
+on `completedRiemannZeta`, "the zeros are self-resonances (no external referent)" is RH, and it is not
+proved. It is stated as the no-other of the self-relation's spectral content, not as an external criterion,
+not the eigenvalue route; the weld theorem (`WeldFixedLocus.selfRelation_on_weld`) is ζ-free and does not
+supply it. -/
 theorem selfResonance_iff_RH :
     ZerosAreSelfResonances ↔ (∀ ρ : ℂ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2) := by
   constructor
@@ -129,7 +130,7 @@ theorem zeta_is_self_relation_zeta {ι : Type*} (S : Finset ι) (q : ι → ℕ)
 
 1. **REAL (0-sorry).** `swap_is_FE` (the source↔sink swap is the FE reflection, reused); `selfResonance_is_on_weld`
    (no external referent → `Re = ½`, via `generatedContent_is_RETContent` + `retContent_iff_onLine`);
-   `RH_of_selfResonance` (the crux discharges RH through the no-other/weld route); `selfResonance_iff_RH` (the
+   `RH_of_selfResonance` (the crux implies RH through the no-other/weld route; the crux is not proved); `selfResonance_iff_RH` (the
    crux is exactly RH in native vocabulary); `zeta_is_self_relation_zeta` (ζ is the self-relation's zeta over
    its channels, reused).
 
@@ -140,8 +141,8 @@ theorem zeta_is_self_relation_zeta {ι : Type*} (S : Finset ι) (q : ι → ℕ)
    contend.
 
 3. **NOT a closure; NOT the eigenvalue route; NOT parked.** `selfResonance_iff_RH` is an honest `↔`: the crux
-   `ZerosAreSelfResonances` is RH-strength. It is stated natively (no external referent), discharged through
-   the GPN-strong no-other property of generated content + the GCC weld — NOT eigenvalue reality (the
+   `ZerosAreSelfResonances` is RH-strength. It is stated natively (no external referent), to be discharged
+   (not yet) through the GPN-strong no-other property of generated content + the GCC weld — NOT eigenvalue reality (the
    self-defeating route; the metric `φ² ≠ 2` is presentation-relative, no obstruction). The remaining
    derivation is the no-other property of the self-relation's spectral content (its resonances = the drum
    poles of its own zeta), a derivation TARGET inside RET — not a continuation, not a parked external premise.

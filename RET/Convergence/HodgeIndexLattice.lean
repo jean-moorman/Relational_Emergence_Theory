@@ -4,10 +4,10 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # HodgeIndexLattice — the intersection lattice ⟨F₁,F₂,Δ,Γ⟩ and Hodge-index ⟺ Weil bound
 
 **Building the actual intersection lattice on `C × C` natively (diagonal `Δ = x(x)=x = frob 1`,
-Frobenius `Γ = frob`), and pinning the closure target: the Hodge-index negative-definiteness on the
+Frobenius `Γ = frob`), and pinning the proof target: the Hodge-index negative-definiteness on the
 primitive (diagonal–Frobenius) plane is EXACTLY the Weil bound `tr² < 4g²q`.**
 
-Rung (i) toward closing RH. The previous rung (`HodgeIndexWeilBound`) derived the Weil bound from a
+Rung (i) toward proving RH. The previous rung (`HodgeIndexWeilBound`) derived the Weil bound from a
 Hodge-index *positivity hypothesis*. This module constructs the lattice that hypothesis lives on and
 shows precisely what it is.
 
@@ -29,11 +29,11 @@ verified (`inter_*`). The fibers form a **hyperbolic plane** (`F₁+F₂` is a p
 `Δ' = Δ-F₁-F₂`, `Γ' = Γ-qF₁-F₂` is orthogonal to the fibers (`primitive_orth_F₁/F₂`), with
 `Δ'² = -2g`, `Γ'² = -2gq`, `Δ'·Γ' = -tr` (`primitive_self_int`).
 
-**The closure target, pinned (`primitive_negDef_iff_weil`):** the intersection form is negative-definite
+**The proof target, pinned (`primitive_negDef_iff_weil`):** the intersection form is negative-definite
 on the primitive (Δ–Γ) plane ⟺ `tr² < 4g²q`. The left side is the **Hodge index theorem** for this
 sublattice (a classical, proven geometric positivity); the right side is the **Weil bound** (RH for the
 curve). The equivalence is proven *unconditionally* (assuming neither) — so it is non-circular: it shows
-that closing RH-for-this-curve = proving the primitive form negative-definite, and `lorentzian_of_weil`
+that proving RH-for-this-curve (Weil's theorem) in Lean = proving the primitive form negative-definite, and `lorentzian_of_weil`
 gives the Lorentzian signature `(1,3)` (one positive fiber direction `+` neg-def primitive plane) once
 the bound holds. RET-native lever for RH-over-ℤ: lift to the arithmetic surface `Spec ℤ ×_{𝔽₁} Spec ℤ`
 (`𝕊 = K(𝔽₁)`), where the diagonal is again `x(x)=x`.
@@ -43,7 +43,7 @@ the bound holds. RET-native lever for RH-over-ℤ: lift to the arithmetic surfac
 REAL (0-sorry): the lattice (`interForm` + all Gram entries), `hyperbolic_pos`, `primitive_orth_*`,
 `primitive_self_int`, `hodge_iff_weil`, `primitive_negDef_iff_weil` (Hodge index ⟺ Weil bound),
 `lorentzian_of_weil` (the signature given the bound), `prior_hodge_is_lattice` (link to the prior rung).
-RESIDUAL (the closure target): proving the primitive form negative-definite — the Hodge index theorem
+RESIDUAL (the proof target): proving the primitive form negative-definite — the Hodge index theorem
 (classical for curves; Mathlib-absent), and its arithmetic/`𝔽₁` analog for `ℤ`. Does NOT assume RH.
 -/
 
@@ -109,7 +109,7 @@ theorem primitive_self_int (g q tr x y : ℝ) :
       = -2 * g * x ^ 2 - 2 * tr * x * y - 2 * g * q * y ^ 2 := by
   unfold interForm; ring
 
-/-! ## §5 — Hodge index ⟺ Weil bound (the closure target, pinned) -/
+/-! ## §5 — Hodge index ⟺ Weil bound (the proof target, pinned) -/
 
 /-- The quadratic-form core: `-2g·x² - 2tr·x·y - 2gq·y²` is negative-definite ⟺ `tr² < 4g²q`. Proven
 unconditionally (neither direction assumed). -/
@@ -136,7 +136,7 @@ theorem hodge_iff_weil (g q tr : ℝ) (hg : 0 < g) :
 
 /-- **REAL — Hodge index ⟺ Weil bound, on the lattice.** The intersection form is negative-definite on
 the primitive (diagonal–Frobenius) plane ⟺ `tr² < 4g²q`. LHS = the Hodge index theorem for this
-sublattice (classical geometric positivity); RHS = the Weil bound (RH for the curve). The closure target,
+sublattice (classical geometric positivity); RHS = the Weil bound (RH for the curve). The proof target,
 made exact. -/
 theorem primitive_negDef_iff_weil (g q tr : ℝ) (hg : 0 < g) :
     (∀ x y : ℝ, (x, y) ≠ (0, 0) →
@@ -181,7 +181,7 @@ theorem diagonal_is_frob_one (θ : PhaseCircle) : frob 1 θ = θ :=
 (1) the lattice is built (Gram entries verified, the fibers a hyperbolic plane with positive vector);
 (2) the primitive (diagonal–Frobenius) plane is orthogonal to the fibers with `Δ'²=-2g`, `Γ'²=-2gq`,
 `Δ'·Γ'=-tr`; (3) the form is negative-definite there ⟺ `tr² < 4g²q` (Hodge index ⟺ Weil bound, proven
-unconditionally); (4) the diagonal is `x(x)=x = frob 1`. The closure target is now exact: prove the
+unconditionally); (4) the diagonal is `x(x)=x = frob 1`. The proof target is now exact: prove the
 primitive form negative-definite (the Hodge index theorem), lifted over `𝔽₁` for RH-over-ℤ. -/
 theorem hodge_lattice_capstone (g q tr : ℝ) (hg : 0 < g) :
     (interForm g q tr 1 1 0 0  1 1 0 0 = 2) ∧
@@ -204,13 +204,13 @@ theorem hodge_lattice_capstone (g q tr : ℝ) (hg : 0 < g) :
    given the bound); `prior_hodge_is_lattice` (the prior rung's hypothesis = the lattice form);
    `diagonal_is_frob_one` (`Δ = x(x)=x = frob 1`).
 
-2. **What this establishes (closure-directed).** The actual intersection lattice of the function-field
+2. **What this establishes (toward a proof).** The actual intersection lattice of the function-field
    RH proof is built natively, with `Δ = x(x)=x = frob 1` and `Γ = frob`. The Hodge index theorem for
    this sublattice is shown to be EXACTLY the Weil bound — so RH-for-the-curve = the primitive form
    being negative-definite, a definite geometric-positivity target (not an eternal gap). The equivalence
    assumes neither direction (non-circular).
 
-3. **RESIDUAL (the closure target, not a permanent gap).** Proving the primitive form negative-definite
+3. **RESIDUAL (the proof target, not a permanent gap).** Proving the primitive form negative-definite
    — the Hodge index theorem (classical for curves, Mathlib-absent) — and its arithmetic analog over
    `𝔽₁` on `Spec ℤ ×_{𝔽₁} Spec ℤ` (RET lever: `𝕊 = K(𝔽₁)`, diagonal `= x(x)=x`). Does NOT assume RH.
 

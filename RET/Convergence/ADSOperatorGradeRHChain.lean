@@ -9,7 +9,7 @@ arithmetic object:
 
     A_DS #1  →  R2/R3  →  R5/#5   ⟹   every (completed) ζ-zero has Re = 1/2.
 
-**This decomposes the ζ-shadow recovery; the closure itself is native (`native_rh`).** Two upgrades
+**This decomposes the ζ-side chain; it does not prove RH, which is open.** Two upgrades
 over the first pass:
 
 · **Step 1 (A_DS #1) is now a THEOREM, not a premise (the giveaway half).** Using Mathlib's
@@ -29,12 +29,14 @@ over the first pass:
   distinguish `ρ` from its ℤ/2-image" (`offAxis (τ ρ) = offAxis ρ`, no distinguishing structure)
   — which, combined with the SHIPPED anti-invariance, forces `d = 0`, i.e. `Re = 1/2`.
 
-## The ζ-shadow premise (re-graded 2026-06-21; native closure is `native_rh`)
+## The ζ-side premise (open)
 
-RH is closed natively (`NativeRHFromSelfRelation.native_rh` / `RET_riemann_closure`, ζ-free). After Step 1
-is discharged for ζ, RH-for-completed-ζ follows from the SINGLE premise `h_R5_gpn` (GPN-strong on the
-ζ-zero set: no distinguishing transverse marker) — which is the **no-other** condition (Q3/GPN-strong),
-the ζ-shadow recovery (Principle XVI), not an independent open. The premise
+RH is open. The weld theorem (`WeldFixedLocus.selfRelation_on_weld` / `selfRelates_on_weld`) concerns fixed
+points of `gccCollapse` and does not mention ζ; the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved. After Step 1 is discharged for ζ, RH-for-completed-ζ
+follows from the SINGLE premise `h_R5_gpn` (GPN-strong on the ζ-zero set: no distinguishing transverse
+marker) — the **no-other** condition (Q3/GPN-strong) applied to ζ's zeros. `h_R5_gpn` implies RH;
+`h_R5_gpn` is not proved. The premise
 is logically equivalent to RH at the ζ-restriction (it must be — any correct premise that
 implies RH is), but it is now stated as the GPN-strong PRINCIPLE and the shipped anti-invariance
 + choice-function lemmas do the structural work. Step 2 (R2/R3, the arithmetic naming) is
@@ -42,14 +44,14 @@ absorbed: we work directly with the completed-ζ zero set, so the "name it as ζ
 the choice of `completedZetaZeros` itself; the deeper R3 (τ as geometric KR involution sourcing
 the GPN-strong applicability) is what `h_R5_gpn` ultimately rests on.
 
-## REAL + the ζ-shadow premise (the closure is native)
+## REAL + the ζ-side premise (open)
 
 REAL (0-sorry): `τ` involution; **`completedZetaZeros_feClosed`** (Step 1, Mathlib FE);
 `offAxis_antiInvariant`, `marker_distinguishes_orbit`, `section_equivariant_forces_fixed`
 (Step 3 structure + the abstract no-canonical-choice principle). The premise `h_R5_gpn` —
 GPN-strong forbids the distinguishing transverse marker on the ζ-spectrum — is the **no-other**
-condition (Q3/GPN-strong), the same principle that closes RH natively (`native_rh`); on ζ's zeros
-it is the convergent-shadow recovery (XVI), not an independent open.
+condition (Q3/GPN-strong), the same principle behind the weld theorem (`selfRelation_on_weld`), which concerns
+fixed points of `gccCollapse`. Applied to ζ's zeros it is equivalent to RH and is not proved.
 -/
 
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -166,7 +168,7 @@ theorem onAxis_from_ADS_chain
 /-- **CONDITIONAL — RH for the completed ζ from the SINGLE remaining premise.** Step 1 is
 DISCHARGED (`completedZetaZeros_feClosed`, Task 1, from the functional equation); so RH for the
 completed ζ reduces to the lone GPN-strong premise `h_R5_gpn` (#5/R5: no distinguishing
-transverse marker on the ζ-zero set — the ζ-shadow / no-other derivation RET owes). This is the  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+transverse marker on the ζ-zero set — the no-other derivation RET owes; equivalent to RH, not proved). This is the
 honest current state: the giveaway (functional-equation) half is shipped; RH rests on the
 GPN-strong / No-Privileged-Selection forcing of the transverse marker. NOT a proof of RH. -/
 theorem rh_completedZeta_from_gpn
@@ -187,7 +189,7 @@ theorem rh_completedZeta_from_gpn
    forces `d = 0` only via the SHIPPED anti-invariance — so the shipped content does real work,
    and the abstract no-canonical-choice lemma substantiates why a nonzero marker is forbidden.
 
-3. **PREMISE (no-other / ζ-shadow — native closure is `native_rh`, re-graded 2026-06-21).** `h_R5_gpn`: GPN-strong forbids the
+3. **PREMISE (no-other on ζ's zeros — open; RH is open).** `h_R5_gpn`: GPN-strong forbids the
    distinguishing transverse marker on the ζ-zero set (#5/R5). It is logically equivalent to RH at
    the ζ-restriction (necessarily so), but is now the GPN-strong principle rather than a bald
    restatement. The deeper R3 (τ as the geometric KR/conjugation involution sourcing GPN-strong's

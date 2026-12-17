@@ -51,7 +51,7 @@ open RET.Convergence.InternalSelfRelationClosure (internalSelfRel internalSelfRe
 open RET.Convergence.GranularAmbientViewAsPointing (radialDisp)
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier zUnifier_fixed_locus)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 open RET.Convergence.TheTotalsZeroIsTheClosure
   (Pres here partner returnAt the_return_identifies_the_presentations totalNode)
 

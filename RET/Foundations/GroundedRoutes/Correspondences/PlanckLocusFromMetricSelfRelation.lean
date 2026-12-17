@@ -10,7 +10,10 @@ Released under the GNU General Public License v3.0 as described in the file LICE
 `GravityAsSelfRelationalMetric` established gravity = the self-relational metric `metric s = scaleAddress s`
 (the density / local measure of extent), with the density structure derivable and the depth `N` the one
 calibration. This module locates the **Planck self-coupling locus** the scale-bridge needed: where the metric
-**self-relates** — the same `x(x)=x` engine that closes RH (`Re=½`), NS (`θ∈ℤ`), and YM (the systole).
+**self-relates** — the same `x(x)=x` engine that gives the native fixed loci for RH (the weld theorem,
+`Re=½`), NS (`θ∈ℤ`), and YM (the systole). (RH is open: the weld theorem does not mention ζ, and the step
+from ζ's zeros to the weld is equivalent to RH, `RETContentBridges.convergence_iff_RH`, and unproved; the NS
+and YM classical identifications are likewise open.)
 
 ## The metric self-relates at the identity scale (Planck)
 

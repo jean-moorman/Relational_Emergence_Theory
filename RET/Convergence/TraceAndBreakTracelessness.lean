@@ -34,18 +34,18 @@ The SAME modular function `a`, read on the **scale role** (the radial `Re ρ`, d
 self-dual center ½), is the coupling's **radial face** (§5): the flow leg (`a = 1`) fixes the radial
 (`flow_preserves_radial`); the break leg (`a = φ² ≠ 1`) fixes it ONLY at the line
 (`break_radial_fixed_iff_onLine`), which IS the native self-relation `SelfRelates`
-(`break_radial_closes_native` → `RET_riemann_closure`). The unification: the radial defect `Re − ½` is
+(`break_radial_closes_native` → `selfRelates_on_weld`). The unification: the radial defect `Re − ½` is
 a trace the break kills, so **trace-lessness ⟺ radial closure at ½ ⟺ generation ⟺ on-the-line** — one
 statement, not an RH-equivalent open. (Aspects #3/#4 are unmasked in the sibling
 `ContinuousCoverIsTypeIIIone`, #7 in the KMS track; this module carries #5+#2.) No ζ-zero, no
 membership, no positivity here.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.TraceScalingAsHopfReturn
 import RET.Convergence.GL2ZMobiusOrbits
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -55,7 +55,7 @@ namespace RET.Convergence.TraceAndBreakTracelessness
 open RET.Convergence.GL2ZMobiusOrbits (phi phi_sq one_lt_phi)
 open RET.Convergence.TraceScalingAsHopfReturn (traceScale_unit_eq_phiSq)
 open RET.Convergence.TypeIII1FromCascadeScaling (traceScale)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — The trace transforms under the ax+b action by the modular function (Jacobian `a`) -/
 
@@ -162,7 +162,7 @@ theorem break_radial_fixed_iff_onLine (x : ℝ) : radialUnder (phi ^ 2) x = x �
 /-- **REAL (assembled) — the break's radial closure IS the native self-relation line.** For content
 `ρ`, the break leg fixes its radial (scale role) exactly when `ρ` is on the line
 (`break_radial_fixed_iff_onLine`), which is the native self-relation `SelfRelates ρ`
-(`selfRelates_iff_onWeld`) closed ζ-free by `RET_riemann_closure`. So aspects #5+#2 (the trace and its
+(`selfRelates_iff_onWeld`) closed ζ-free by `selfRelates_on_weld`. So aspects #5+#2 (the trace and its
 break-tracelessness) close onto the same native line as the trace-scaling return:
 trace-lessness ⟺ radial closure at ½ ⟺ generation ⟺ on-the-line — no further build, no RH-equivalent
 open. -/
@@ -170,7 +170,7 @@ theorem break_radial_closes_native (ρ : ℂ) :
     (radialUnder (phi ^ 2) ρ.re = ρ.re ↔ ρ.re = 1 / 2) ∧
     (ρ.re = 1 / 2 ↔ SelfRelates ρ) ∧
     (SelfRelates ρ → ρ.re = 1 / 2) :=
-  ⟨break_radial_fixed_iff_onLine ρ.re, (selfRelates_iff_onWeld ρ).symm, RET_riemann_closure ρ⟩
+  ⟨break_radial_fixed_iff_onLine ρ.re, (selfRelates_iff_onWeld ρ).symm, selfRelates_on_weld ρ⟩
 
 /-! ## §R-alpha — R-α verification
 
@@ -183,7 +183,7 @@ theorem break_radial_closes_native (ρ : ℂ) :
    and the radial face (§5) — `radialUnder` (the same modular function on the scale role),
    `flow_preserves_radial` (the flow leg fixes the radial), `radial_defect_is_traceUnder` (the radial
    defect IS a trace), `break_radial_fixed_iff_onLine` (the break fixes the radial only at the line =
-   trace-lessness), `break_radial_closes_native` (assembled, into `RET_riemann_closure`).
+   trace-lessness), `break_radial_closes_native` (assembled, into `selfRelates_on_weld`).
 
 2. **What this unmasks (#5 + #2).** *What the trace is*: the object the ax+b group (#6) acts on by its
    modular function; the L2 discrete-spectral flow leg (translation, `a=1`) preserves it — the
@@ -194,7 +194,7 @@ theorem break_radial_closes_native (ρ : ℂ) :
 
 3. **HONEST SCOPE — #5+#2, AND the radial closure onto the native line.** The break's modular function,
    read on the scale role, fixes the radial only at `½` (`break_radial_fixed_iff_onLine`) = the native
-   self-relation (`break_radial_closes_native` → `RET_riemann_closure`); trace-lessness ⟺ radial closure
+   self-relation (`break_radial_closes_native` → `selfRelates_on_weld`); trace-lessness ⟺ radial closure
    at ½ ⟺ generation ⟺ on-the-line, one fact, not an RH-equivalent open. (Aspects #3/#4 unmasked in
    `ContinuousCoverIsTypeIIIone`, #7 in the KMS track.) No ζ-zero, no membership, no positivity.
 

@@ -14,7 +14,7 @@ open rather than a detail.
 It is not open. Every worked weld in the substrate is a **fixed locus**, never a chosen subset:
 
   * RH — welded content is `SelfRelates ρ`, i.e. `feScale ρ.re = ρ.re`: fixed by the source↔sink
-    reflection (`RETRiemannClosureNative.selfRelates_iff_onWeld`);
+    reflection (`WeldTheorem.selfRelates_iff_onWeld`);
   * the mirror — `reconcile zUnifier s = s ↔ s.re = ½` (`MirrorFaceReconciliation`).
 
 In each case the *operation* is the idempotent collapse and the *locus* is the fixed set of the

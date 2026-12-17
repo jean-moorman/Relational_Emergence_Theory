@@ -37,19 +37,24 @@ theorem zeta_FE_is_self_relation_reflection (s : ℂ) : (1 - s).re = feScale s.r
 theorem zeta_RETContent_on_line (ρ : ℂ) (hz : completedRiemannZeta ρ = 0) (h : IsRETContent ρ) :
     ρ.re = 1 / 2 := (retContent_iff_onLine ρ).mp h
 
-/-- **The convergence (Principle XVI): ζ's zeros are RET content.** ζ exhibited as RET's self-relational
-content — the second (analytic) route meeting the first. -/
+/-- **The conjectured convergence (Principle XVI): ζ's zeros are RET content.** The statement that ζ is
+exhibited as RET's self-relational content — the second (analytic) route meeting the first. This is a
+definition of the target, not a theorem: it is equivalent to RH (`convergence_iff_RH`) and is not proved. -/
 def ZetaZerosAreRETContent : Prop := ∀ ρ : ℂ, completedRiemannZeta ρ = 0 → IsRETContent ρ
 
-/-- **REAL — the convergence closes RH.** If ζ's zeros are RET content, every zero is on the line. -/
+/-- **REAL — the convergence implies RH; `ZetaZerosAreRETContent` is not proved.** If ζ's zeros are RET
+content, every zero is on the line. -/
 theorem RH_of_convergence (h : ZetaZerosAreRETContent) :
     ∀ ρ : ℂ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2 :=
   fun ρ hz => zeta_RETContent_on_line ρ hz (h ρ hz)
 
 /-- **REAL — the convergence is exactly RH (honest).** `ZetaZerosAreRETContent ↔ RH`: connecting ζ's zeros
 to `IsRETContent` at the membership level IS RH (since `IsRETContent ⟺ on-line`). The structural connection
-(`zeta_FE_is_self_relation_reflection`) is proved; the membership is the convergence/exhibition, no more no
-less than RH. -/
+(`zeta_FE_is_self_relation_reflection`) is proved; the membership is not proved, and proving it is no more
+and no less than proving RH. RH is open. The same step, stated on RET's own reading of ζ
+(`TheSpectralPoleReadingIsUnique.spectralPoleReading`, equal to `completedRiemannZeta`): each zero of the reading is
+fixed by the ends' exchange `s ↦ 1 − s̄`, not merely paired by it
+(`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`). -/
 theorem convergence_iff_RH :
     ZetaZerosAreRETContent ↔ (∀ ρ : ℂ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2) := by
   constructor

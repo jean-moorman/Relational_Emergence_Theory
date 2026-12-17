@@ -26,7 +26,7 @@ increment. Source and sink interlock; that interlock is the seed of the synthesi
 
 This is the M3 SCAFFOLD: the dual-view setup and the source–sink coupling on the phase circle, 0-sorry. The
 full synthesis — both views *converging* at phase 5 (the critical line) on the *completed* spectral content,
-i.e. the completed spectral ≡ the discrete primordial — is the ζ-shadow object (RH embodied), not built here.  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+i.e. the completed spectral ≡ the discrete primordial — is the ζ-shadow object (RH embodied), not built here.
 What is built is that the two views live on one phase circle and are genuinely interdependent, the structural
 prerequisite the synthesis runs on.
 -/

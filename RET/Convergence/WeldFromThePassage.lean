@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 RET program. GPL-3.0.
 
-# RETRiemannClosureFromThePassage — the native Riemann closure with no hypothesis: everything the
+# WeldFromThePassage — the weld theorem from the passage, with no hypothesis and with no
+  statement about ζ: everything the
   passage deposits at Nothing's sink has its source and sink roles reconciled, on the ruler and on the
   circle; every distinction on it is the passage count's; and each passage closes where its return
   undoes its forward advance, in four presentations of one depth
@@ -19,7 +20,7 @@ circle's reversal, the ends' exchange descended to the circle, without being the
 
 ## §2 — capstone
 
-`the_native_riemann_closure` takes no premise. It states: every content at the sink is reconciled on the
+`the_weld_from_the_passage` takes no premise. It states: every content at the sink is reconciled on the
 ruler (fixed by the ends' exchange, at `½`) and on the circle (fixed by the reversal, at the half-turn);
 each passage's deposit lands at the depth ruler's, the cells', the scale ruler's and the circle's locus;
 GPN-strong at the source; the content is exactly the passage count, inhabited and carrying distinctions,
@@ -30,15 +31,18 @@ within-rung residue read on the circle, and the ends' exchange descends to the c
 registers close at the same points; and the carry erases nothing.
 
 No domain term occurs in any statement. 0-sorry, no `native_decide`.
+
+RH is open: nothing here mentions ζ, and the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved.
 -/
 
 import RET.Convergence.TheSinksDistinctionsAreTheGenerators
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib
 
 set_option linter.unusedVariables false
 
-namespace RET.Convergence.RETRiemannClosureFromThePassage
+namespace RET.Convergence.WeldFromThePassage
 
 open RET.Philosophy.Q1ImpossibilityOfAbsenceTyped
   (DistinguishingStructure Privation Predication GPNStrong_typed)
@@ -76,7 +80,7 @@ theorem every_content_at_the_sink_is_reconciled (x : SinkContent) :
 
 /-! ## §2 — capstone -/
 
-/-- **F (capstone) — THE NATIVE RIEMANN CLOSURE, WITH NO HYPOTHESIS.**
+/-- **F (capstone) — THE WELD THEOREM FROM THE PASSAGE, WITH NO HYPOTHESIS AND WITH NO STATEMENT ABOUT ζ.**
 
 (i) Every content the passage deposits at Nothing's sink is reconciled on the ruler — fixed by the ends'
 exchange, at `½` — and on the circle — fixed by the reversal, and not the bedrock's image.
@@ -92,7 +96,7 @@ unseen by the circle, the carried count advances by `1`, and the scale reading i
 circle's reversal, which fixes exactly `0` and the half-turn.
 (vii) Along the traversal the two registers close at the same points.
 (viii) The carry erases nothing. -/
-theorem the_native_riemann_closure :
+theorem the_weld_from_the_passage :
     (∀ x : SinkContent, (feScale x.pos = x.pos ∧ x.pos = 1 / 2) ∧ (-x.ph = x.ph ∧ x.ph ≠ 0)) ∧
     (∀ n : ℕ,
       (residue 1 (depth (2 * n + 1)) = 1 / 2 ∧
@@ -129,6 +133,6 @@ theorem the_native_riemann_closure :
 /-! ## Axiom footprint -/
 
 #print axioms every_content_at_the_sink_is_reconciled
-#print axioms the_native_riemann_closure
+#print axioms the_weld_from_the_passage
 
-end RET.Convergence.RETRiemannClosureFromThePassage
+end RET.Convergence.WeldFromThePassage

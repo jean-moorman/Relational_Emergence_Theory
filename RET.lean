@@ -468,7 +468,8 @@ import RET.Foundations.GroundedRoutes.Correspondences.CosmologicalMagnitudeFromM
 import RET.Foundations.GroundedRoutes.Correspondences.RETProjectionArchitecture
 -- The THIRD face: the running is the null/bridge projection — the flow connecting the macro/micro faces.
 import RET.Foundations.GroundedRoutes.Correspondences.NullBridgeProjection
--- The three Clay closures (RH/YM/NS) as three faces of one self-relation, one per projection.
+-- Three native fixed-locus theorems (RH/YM/NS forms) as three faces of one self-relation, one per projection;
+-- the three classical problems remain open.
 import RET.Foundations.GroundedRoutes.Correspondences.ClayResultsAsProjections
 -- The empirical constants as projection-face readings: α (null/bridge), mixings (micro), dark energy (macro).
 -- Second route to the macro/micro dual: it IS the RH source=sink reflection, recentered (XVI; grounds RH=bridge face).
@@ -1024,7 +1025,7 @@ import RET.Convergence.LambdaFactorFTauConstraints
 -- found: Y_us/τ-parametrization IS defined (WS17 §253, in Lean); N is OOM-FORCED not DESI-fitted. The
 -- remaining open = c_Λ at the σ-non-trivial (BC/KMS, type-III₁) pole = the absolute scale N, whose native
 -- derivation is not yet worked out; type-III₁/continuous-ℝ is the stripped mask of the native trace-scaling
--- L3→L2 return (TypeIII1FromCascadeScaling), not a gap, and RH is closed natively (RET_riemann_closure).
+-- L3→L2 return (TypeIII1FromCascadeScaling), not a gap. RH is open (the weld theorem selfRelates_on_weld is ζ-free).
 import RET.Convergence.DeSitterClusterUnification
 -- Runs the (K,σ,μ)→c probe at the σ-FLOWING/BC-KMS pole (analog of CrossConstantCascadeProbe, which
 -- fired at the σ-trivial pole giving cardinalities {2,24,240}). Here c=ENTROPY: the σ-flowing cascade
@@ -1032,7 +1033,7 @@ import RET.Convergence.DeSitterClusterUnification
 -- μ-leg composes at the {Λ,T_H,S_BH} cluster into c_Λ=3π/S (probe_c_lambda) — one quantity S yielding
 -- the τ-flow, entropy S=N/4, and N together. FIRES the σ-flowing pole STRUCTURALLY; the ABSOLUTE S
 -- (2logφ iterated to the horizon ~10^122) is OUR not-yet-worked-out scale derivation; type-III₁ is the
--- stripped mask of the native trace-scaling (TypeIII1FromCascadeScaling), not a gap; RH closed. No Λ number.
+-- stripped mask of the native trace-scaling (TypeIII1FromCascadeScaling), not a gap. RH is open. No Λ number.
 import RET.Convergence.SigmaFlowingClusterCProbe
 -- Sources the type-III₁ "continuous-ℝ content" NATIVELY (dissolving the C*→vN completion certificate
 -- via reframe-first): by Connes–Takesaki, III₁ = (tracial core) ⋊_θ ℝ, and RET ships all three —
@@ -1094,9 +1095,9 @@ import RET.Convergence.DynamicalZetaFromPrimeOrbits
 -- W2 (R4.a closure): the resonances of the flow (poles of the drum −ζ′/ζ) ARE the ζ-zeros, ℤ/2-symmetric —
 -- 𝒟's spectral face, M5 DERIVED from the shipped drum (local explicit formula + FE-oddness), not assumed.
 import RET.Convergence.ResonancesAreZeros
--- W3 (R4.a closure): RH reduces to the resonance-unitarity wire, whose halves are now shipped/derived native
--- objects — W2 (resonances = zeros) + positivity (weilFormGNS_nonneg, the self-adjointness source, the
--- classically-hard half) + R5. M5/M6 re-based as recognition of 𝒟; residual = the trace-formula realization.
+-- W3 (R4.a): RH reduces to the resonance-unitarity wire. W2 (resonances = zeros) and weilFormGNS_nonneg
+-- (‖·‖² ≥ 0 on PhaseL2) are shipped; identifying that positivity with ζ's Weil functional is open and is
+-- equivalent to RH, so the wire implies RH and is not proved. R5 as before. M5/M6 re-based as recognition of 𝒟; residual = the trace-formula realization.
 -- Global pole=zero (lifts W2 off the factored-form hypothesis via ζ's analytic order): EVERY isolated ζ-zero is
 -- a genuine drum pole, logDeriv Λ₀ s = m/(s−ρ)+regular on a punctured nbhd (m = analyticOrderNatAt ≥ 1). The
 -- per-zero frequency face is now a theorem about ζ, not a hypothesis — the local term of the explicit formula,

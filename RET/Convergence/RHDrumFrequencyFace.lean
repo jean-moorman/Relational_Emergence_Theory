@@ -2,8 +2,8 @@
 Copyright (c) 2026 RET program. GPL-3.0.
 
 # RHDrumFrequencyFace — the drum's quantitative frequency face: −ζ'/ζ poles = zeros
-  (the spectral-face convergent shadow, Principle XVI, atop the native closure
-  `NativeRHFromSelfRelation.native_rh`; bears no closure load)
+  (the spectral-face convergent shadow, Principle XVI; RH is open, and the weld theorem
+  `WeldFixedLocus.selfRelation_on_weld` is ζ-free)
 
 **The drum `−ζ'/ζ = logDeriv ζ` has a simple pole exactly at each ζ-zero, with residue = the zero's
 multiplicity — for the ACTUAL `riemannZeta`. The local mechanism (`RHLocalExplicitFormula`) is wired to ζ

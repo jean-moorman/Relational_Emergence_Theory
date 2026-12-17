@@ -71,7 +71,7 @@ open RET.Convergence.TheThreeLivesWithinTheRung (span bridge_span the_legs_meet_
 open RET.Convergence.GCCSpectralCollapse (gccCollapse)
 open RET.Convergence.RHConverterFixedPointAssembly (zUnifier zUnifier_fixed_locus)
 open RET.Convergence.ReturnFaceIsTheSymmetrization (gccCollapse_invariant Weld)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld)
 open RET.Philosophy.PriorityFromInitiality (Sink terminalMap)
 open RET.Neuro.PlasticRegisterIsForced
   (sink_subsingleton_forces_injective lossy_sink_carries_a_distinguishing_structure)

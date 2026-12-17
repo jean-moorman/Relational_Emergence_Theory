@@ -2,7 +2,7 @@
 Copyright (c) 2026 RET program. GPL-3.0.
 
 # GPNStrongCrossViewWiring — out/ret ARE the cross-view 𝒟 faces; the absorption spectrum is 𝒟's
-  resonance face; the ζ-shadow is the cross-view identity (ζ-free)  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+  resonance face; the ζ-shadow is the cross-view identity (ζ-free)  [over ζ equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free]
 
 The return flow's out/return are not *like* the cross-view coupling 𝒟 = X_BS ∘ X_DB — they **are** its two
 faces. `CrossViewMagnitude` names them: `X_DB` is "discrete, expanding `ρ`", `X_BS` is "spectral,
@@ -157,7 +157,7 @@ theorem crossViewIdentityNative_forces_line (s : ℝ) (hs : 0 < s) (Generated : 
    native (ζ-free) cross-view identity forces the line. The "full spectrum / Selberg sum" is dissolved into
    the cross-view 𝒟 relating the out/return faces — no external sum.
 
-3. **ζ-shadow / no-other (re-graded 2026-06-21; native closure is `native_rh`).** `CrossViewIdentityNative` *holding for the generated content* — that the
+3. **ζ-shadow / no-other (equivalent to RH over ζ, open).** `CrossViewIdentityNative` *holding for the generated content* — that the
    spectral (X_BS) face coincides with the on-circle face ON the content (the two faces coincide there) — is
    the cross-view coupling 𝒟, `≡ RH`, NOT discharged (`CrossViewIdentityForcesLine`). The locus is forced; the
    content-membership is open. The shipped `CrossViewIdentity` (with `ζ(·)=0`) is the ζ-extraction. No

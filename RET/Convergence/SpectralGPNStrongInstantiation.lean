@@ -4,7 +4,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # SpectralGPNStrongInstantiation — the spectral instantiation of GPN-strong:
   source=sink self-relation ⟺ the spectral form `ρ = gccCollapse ρ` ⟺ on the critical line
 
-This module makes the one load-bearing step of `NativeRHFromSelfRelation` explicit: the *spectral
+This module makes the one load-bearing step of `WeldFixedLocus` explicit: the *spectral
 instantiation* of GPN-strong — "all generated content is the self-relation" ⟹ the spectral form
 `ρ = gccCollapse ρ`. It is reduced here to shipped RET content, and its antecedent is discharged on the
 return's image in `TheReturnRetractsToTheWeld` (see GRADE below).
@@ -110,7 +110,7 @@ Separately and untouched: that the weld's content **is** the classical ζ's zero
 convergent shadow (Principle XVI) and a different claim again.
 
 (Referenced by name rather than imported — `TheReturnRetractsToTheWeld` is downstream of this module
-through `RETRiemannClosureNative`, so importing it would cycle.)
+through `WeldTheorem`, so importing it would cycle.)
 
 **No `completedRiemannZeta`, no `ζ(ρ)=0`, no operator, no metric.** ζ is the deferred end-stage shadow
 (Principle XVI). 0-sorry / 0-new-axiom; NO `native_decide`.

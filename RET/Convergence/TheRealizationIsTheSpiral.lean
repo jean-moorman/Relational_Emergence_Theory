@@ -4,7 +4,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # TheRealizationIsTheSpiral — the collapse's realization by `gccCollapse` keeps the isometric
   coordinate and the section's by `transmit` moves nothing, while the return loop's winding is purely
   isometric; the spiral is their sum, its two contributions land in disjoint coordinates, and the
-  discharge of the RH antecedent holds at every winding
+  discharge of the weld theorem's antecedent (for generated content, ζ-free) holds at every winding
 
 ## Re-founded 2026-10-06 — the realization is the carry: the rung, its scale view, and the winding
 
@@ -136,7 +136,7 @@ open RET.Convergence.IdempotentLawForcesTheFaceMultiplier
   (Realizes RadiallyBlind rad rad_gccF rad_granularF rad_integrationF rad_bedrock
    collapseWitness collapseWitness_re collapseWitness_im collapseWitness_radialDisp)
 open RET.Convergence.SpectralGPNStrongInstantiation (NoExternalReferent spectral_instantiation)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 open RET.Convergence.GeneratedTermsAreRealizedOnTheWeld (GeneratedTerm)
 
 variable {α : Type}
@@ -583,7 +583,7 @@ theorem spiral_generated_content_has_no_external_referent
 theorem spiral_generated_content_is_on_the_weld
     (c : ℝ) {q : GenF α} (h : GeneratedTerm q) (g : GenC α) :
     (spiral c q g).re = 1 / 2 :=
-  RET_riemann_closure _ (spiral_generated_content_has_no_external_referent c h g).2.2
+  selfRelates_on_weld _ (spiral_generated_content_has_no_external_referent c h g).2.2
 
 /-! ## §8 — false variants, refuted -/
 

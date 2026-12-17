@@ -18,9 +18,9 @@ splits into a CONTRACTION (modulus `e^{−λs}`, the real part) and a ROTATION
 Ships 0-sorry REAL content: the spiral contraction/rotation split at `λ = ½`,
 the functional-equation reflection as a ℤ/2 involution, and `Re = ½` as its
 unique real fixed point. The deeper Hilbert–Pólya spectral identification (the
-rotation generator's spectrum = the ζ-zeros) is NOT a hard open and is NOT
-asserted here as a Unit: it is the convergent shadow (Principle XVI) of RET's
-native closure `native_rh` — recovered, never attested.
+rotation generator's spectrum = the ζ-zeros) is NOT asserted here as a Unit.
+It is open: placing the ζ-zeros on the line this way is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`); the weld theorem `selfRelation_on_weld` is ζ-free.
 -/
 
 import RET.Convergence.GenerativeContractionFlow
@@ -80,14 +80,13 @@ theorem spiral_contracts_at_half (s : ℝ) (z : ℂ) (hs : 0 < s) (hz : z ≠ 0)
   GenerativeContractionFlow.spiral_strictContraction_of_lambda_pos (1 / 2) 0 s z
     (by norm_num) hs hz
 
-/-! ## §3 — Package (the native ½-forcing; the spectral identification is the ζ-shadow of `native_rh`) -/
+/-! ## §3 — Package (the native ½-forcing; the spectral identification is open) -/
 
 /-- **REAL — the native ½-forcing.** `Re = ½` is FORCED as the unique real fixed point of the
 functional-equation ℤ/2 reflection (Move-5), and the spiral splits the contraction (rate ½, the line)
 from the rotation (free `ω`, the spectrum). The deeper Hilbert–Pólya spectral identification (the
-rotation generator's spectrum = the ζ-zeros) is NOT a hard open and is NOT asserted here: it is the
-convergent shadow (Principle XVI) of RET's native closure `native_rh` — recovered, never a Unit
-attestation. -/
+rotation generator's spectrum = the ζ-zeros) is NOT asserted here, and it is open: it is equivalent
+to RH (`RETContentBridges.convergence_iff_RH`), while the weld theorem `selfRelation_on_weld` is ζ-free. -/
 theorem critical_line_half_forced :
     (∀ s : ℂ, funcEqReflection (funcEqReflection s) = s) ∧
     (∀ x : ℝ, (1 - x = x) ↔ x = 1 / 2) ∧
@@ -103,7 +102,7 @@ theorem critical_line_half_forced :
    the spiral splits contraction (rate ½) from rotation (free `ω` = spectrum).
    Composes `GenerativeContractionFlow.spiral_modulus` (0-sorry).
 2. The deeper spectral identification (rotation-generator spectrum = ζ-zeros) is
-   the convergent shadow (XVI) of `native_rh`, recovered — no Unit attestation. the ½-forcing is the Move-5 ℤ/2 already shipped. 0-new-axiom.
+   the convergent shadow (XVI) of `selfRelation_on_weld`, recovered — no Unit attestation. the ½-forcing is the Move-5 ℤ/2 already shipped. 0-new-axiom.
 -/
 
 end RET.Convergence.HilbertPolyaSpiralCriticalLine

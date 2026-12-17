@@ -50,7 +50,7 @@ open RET.Convergence.TheChannelsReadOneCoordinate (channelRead channelNode chann
 open RET.Convergence.HarmonicResonanceIsTheReturn (Closed closed_iff_lattice nothing_between)
 open RET.Convergence.TheClosureCycleActsOnThePlane
   (SamePresented planeLegSwitch switch_fixes_the_content_iff switch_fixes_the_content_iff_selfRelates)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates)
+open RET.Convergence.WeldTheorem (SelfRelates)
 
 /-! ## §1 — a channel's discrete elements -/
 

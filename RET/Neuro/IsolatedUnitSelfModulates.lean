@@ -8,7 +8,7 @@ Copyright (c) 2026 RET program. GPL-3.0.
 **There is no unmodulated unit.** Removing the other does not remove the relation: by Q3 the only
 candidate relatum left is the unit itself, so isolation *forces* self-relation rather than
 abolishing it — the same move that puts self-relational content on the weld with no external
-referent (`RETRiemannClosureNative`). An isolated unit is therefore the **purest** case of
+referent (`WeldTheorem`). An isolated unit is therefore the **purest** case of
 modulation, not a case with none. Whatever the gate machinery says, it says it hardest here.
 
 **What it says.** A unit carries its own group element. That element shifts the deck by exactly

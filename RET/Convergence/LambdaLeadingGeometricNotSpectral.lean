@@ -10,8 +10,9 @@ is the *coarse/geometric* horizon quantity (the area), insensitive to the modula
 so `c_Λ` does NOT require the prime-encoding (RH); and **(a) is not a residual** (re-graded
 2026-06-27) — the horizon size `N` is forced structure (`N = φ^{2d}·N₀`, the Cardy bridge =
 `𝒟`) whose value is the **one empirical calibration** `d_now` (the rollout depth, Move 4 — the
-single number RET cannot derive). RH is closed (`native_rh`); the CC problem is dissolved
-(`CosmologicalConstantCategoryDissolution`). Neither (a) nor (b) is an open gate.
+single number RET cannot derive). RH is open, and (b) is not needed for the leading factor; the CC
+problem is dissolved (`CosmologicalConstantCategoryDissolution`). Neither (a) nor (b) is an open gate
+for `c_Λ`.
 
 ## The decoupling (residual (b) → resolved: c_Λ does not need RH)
 
@@ -42,8 +43,8 @@ identification.
 ## Net
 
 The two items are distinct and correctly typed:
-  · (b) spectral identification (RH) — DECOUPLED from `c_Λ` (it is subleading `δ`), and closed
-    natively (`native_rh`); not a gate for `c_Λ`;
+  · (b) spectral identification (RH) — DECOUPLED from `c_Λ` (it is subleading `δ`); RH itself is
+    open, and it is not a gate for `c_Λ`;
   · (a) the horizon size `N` — forced structure (`N = φ^{2d}·N₀`, Cardy bridge = `𝒟`) whose value
     is the one calibration `d_now`; not a residual.
 So `c_Λ` is the single coarse number `N`, fixed by the one calibration `d_now`, NOT by RH.
@@ -110,7 +111,7 @@ theorem lambda_correction_eq (L δ : ℝ) (hL : 0 < L) (hS : 0 < Real.pi * L ^ 2
 /-- **REAL (assembled) — `c_Λ` decoupled from RH; the one input is the horizon size.** The
 leading cosmological-constant factor is geometric (`lambda_at_zero_correction`: `Λ₀ = 3/L²`,
 determined by `L` alone), and the spectral correction is subleading
-(`lambda_correction_eq`: `O(δ/L⁴)`). So the spectral identification (≡ RH, closed natively) is
+(`lambda_correction_eq`: `O(δ/L⁴)`). So the spectral identification (≡ RH, which is open) is
 NOT a gate for `c_Λ` — it controls only the subleading `δ`. The one input is the horizon size
 `L` (= `N`): by the native type-III₁ scale-invariance + Move 4 its value is the one empirical
 calibration `d_now` (the rollout depth — RET's single non-derived input), not a residual to
@@ -129,7 +130,7 @@ theorem lambda_geometric_rh_decoupled (L δ : ℝ) (hL : 0 < L) (hS : 0 < Real.p
    the horizon geometry `L` alone, independent of the modular spectrum.
 
 2. **What this establishes (RH decoupled; item (a) is the one calibration).** (b) The
-   spectral identification (≡ RH, closed natively) is DECOUPLED from `c_Λ`: it controls only the
+   spectral identification (≡ RH, which is open) is DECOUPLED from `c_Λ`: it controls only the
    subleading `δ` (Bekenstein–Hawking universality — the area law is insensitive to the
    microscopic spectrum). So `c_Λ` is NOT RH-hard. (a) The one input is the horizon size `N`
    (= `L`): the native, scale-invariant type-III₁ structure (`TypeIII1FromCascadeScaling`) plus

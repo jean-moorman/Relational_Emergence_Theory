@@ -29,7 +29,7 @@ source↔sink reflection. An average destroys nothing. So:
     register that crosses *discriminably*.
   * **radial — carried as identification.** Every magnitude is welded to `½`
     (`collapse_identifies_all_radial`), which is not a null value but the source = sink locus
-    `RETRiemannClosureNative.RET_riemann_closure` puts all self-relational content on. The magnitude
+    `WeldTheorem.selfRelates_on_weld` puts all self-relational content on. The magnitude
     crosses as the level's *registration with its ambient*, not as a value the ambient could tell
     apart — and the ambient is prior to the very distinction that would be needed to tell it apart
     (GPN-strong).

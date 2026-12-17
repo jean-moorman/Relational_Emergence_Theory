@@ -23,6 +23,12 @@ Here both are inverted, on a continuous orbit-length domain:
     is then DERIVED from that self-coincidence via the structural iff
     `selfReflect_fixed_iff_onLine` (`nativeZero_onWeld`) — not asserted by `rfl` on a hardcoded real part.
 
+**Note (2026-12) — not evidence about ζ.** The real part `½` is in the definition
+`nativeZero ℓ n := 1/2 + nativeResonance ℓ n`; the reflection computation and `selfReflect_fixed_iff_onLine`
+recover it, so the landing on the weld is definitional in substance even though it is not proved by `rfl`. The
+height is derived; the real part is not. Nothing here ties `nativeZero` to the zeros of `riemannZeta` or of the
+reading `TheSpectralPoleReadingIsUnique.spectralPoleReading`.
+
 The construction specializes correctly: for the systolic orbit `ℓ = 2 log φ`, the derived resonance is
 exactly the shipped systolic resonance lattice (`nativeResonance_systole`:
 `nativeResonance (2 log φ) n = systolicResonance n`, spacing `π/log φ`).

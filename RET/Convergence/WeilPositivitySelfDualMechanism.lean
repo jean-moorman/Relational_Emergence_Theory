@@ -4,9 +4,10 @@ Copyright (c) 2026 RET program. GPL-3.0.
 # WeilPositivitySelfDualMechanism
 
 The MECHANISM `positivity ⟺ self-dual fixed locus` — a real theorem of general linear algebra (any
-real involution). It is the σ-geometry / coherence rendering of the FE; RET's RH closure is native
-(`NativeRHFromSelfRelation.native_rh`), with `completedRiemannZeta`'s zeros the convergent shadow
-(Principle XVI). This module is NOT a forcing route and parks no RH-grade open.
+real involution). It is the σ-geometry / coherence rendering of the FE. RH is open: the weld theorem
+(`WeldFixedLocus.selfRelation_on_weld`) concerns fixed points of `gccCollapse` and does not mention ζ, and
+the step from `completedRiemannZeta`'s zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved. This module is NOT a forcing route and parks no RH-grade open.
 
 ## The intuition, made precise
 
@@ -35,13 +36,14 @@ forced, hence (given the spectral identification) RH. This converts RH from "ari
 "forced structural target: positivity = coherence of the self-relation." The mechanism below is the
 checked skeleton this argument targets.
 
-## REAL — the mechanism; the closure is native (`native_rh`), positivity is the shadow's geometry
+## REAL — the mechanism; positivity is the shadow's geometry (RH is open)
 
 REAL (0-sorry, general linear algebra): `positivity_iff_self_dual`, `Q_on_fixed_locus`,
 `Q_anti_self_dual` — the positivity⟺fixed-locus mechanism, for any linear involution.
 
-The line is forced **natively** by GPN-strong (`native_rh`: a radial displacement off ½ is a relation
-to an external referent, which Q1 forbids) — not by this positivity criterion. The self-dual/positivity
+The weld theorem (`selfRelation_on_weld`) puts self-relational content on the line by GPN-strong (a radial
+displacement off ½ is a relation to an external referent, which Q1 forbids); it does not mention ζ, and
+this positivity criterion does not prove RH either. The self-dual/positivity
 structure here is the geometry of the FE in strip coordinates, on which `completedRiemannZeta`'s zeros
 (the convergent shadow, XVI) sit; the RET reading is "positivity = coherence of the self-relation,"
 -/
@@ -94,7 +96,7 @@ theorem positivity_iff_self_dual (σ : E →ₗ[ℝ] E) (hinv : ∀ x, σ (σ x)
 statement that all spectral content lies on the duality's fixed locus; on the locus it is the genuine
 norm `‖x‖²`, off it (anti-self-dual) it is `−‖x‖²`. The RET reframe (candidate): No-Privileged-Selection
 forbids the anti-self-dual (negative-norm, "privileged") direction, forcing `σ = id` — positivity, hence
-RH. R4 + R5 are the ζ-shadow extraction (no-other / Principle XVI; native closure is `native_rh`, re-graded 2026-06-21). -/
+RH. R4 + R5 (the no-other applied to ζ's zeros) imply RH and are not proved; RH is open. -/
 theorem weil_positivity_mechanism (σ : E →ₗ[ℝ] E) (hinv : ∀ x, σ (σ x) = x) :
     ((∀ x, 0 ≤ Q σ x) ↔ (∀ x, σ x = x)) ∧
     (∀ x, σ x = x → Q σ x = ‖x‖ ^ 2) ∧
@@ -116,9 +118,9 @@ theorem weil_positivity_mechanism (σ : E →ₗ[ℝ] E) (hinv : ∀ x, σ (σ x
    "privileged selection" forbidden by Principle XI, so No-Privileged-Selection forces `σ = id`
    (positivity). This makes the *forcing argument's structure* precise.
 
-3. **The closure is native (`native_rh`); this is the σ-geometry shadow.** The line is forced by
-   GPN-strong (`native_rh`: a radial displacement off ½ is a relation to an external referent, which Q1
-   forbids) — not by this positivity criterion. The self-dual/positivity rendering is the FE's geometry
+3. **RH is open; this is the σ-geometry shadow.** The weld theorem (`selfRelation_on_weld`) puts self-relational
+   content on the line by GPN-strong (a radial displacement off ½ is a relation to an external referent,
+   which Q1 forbids); it does not mention ζ, and this positivity criterion does not prove RH. The self-dual/positivity rendering is the FE's geometry
    in strip coordinates, on which `completedRiemannZeta`'s zeros (the convergent shadow, XVI) sit; the
    RET reading "positivity = coherence of the self-relation" is entailed by the no-other.
 

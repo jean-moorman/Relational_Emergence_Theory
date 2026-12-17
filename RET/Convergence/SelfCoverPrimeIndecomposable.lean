@@ -41,7 +41,7 @@ the M2/M5-coin's single independent input (M1).
 
 ## R-α verification: see §R-alpha subsection at module bottom
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is a native construction: the indecomposable self-covers are the primes, and `TheLoopsSelfRelationsAreThePrimes` proves their product is `riemannZeta` on `Re s > 1`. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved.
 -/
 
 import RET.Convergence.RHAdelicFrobeniusIndexing

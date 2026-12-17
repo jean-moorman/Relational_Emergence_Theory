@@ -32,8 +32,8 @@ primitivity. This is the one indecomposability both faces instantiate.
 **The seam (do NOT conflate):** the two minima are `log 2` and `2 log φ` — DISTINCT reals on
 DISTINCT faces (arithmetic prime-number flow vs geometric prime-geodesic flow). They share
 only the ROLE (least ⟹ primitive). Their being faces of ONE self-relational flow is `𝒟` / the
-explicit-formula convergence = M5 — the **no-other** (Q3/GPN-strong) / ζ-shadow (native closure is
-`native_rh`; re-graded 2026-06-21), NOT an independent open. This module ships the shared
+explicit-formula convergence = M5 — the **no-other** (Q3/GPN-strong) / ζ-shadow, which is RH-grade and
+open (the weld theorem `selfRelation_on_weld` is ζ-free and does not supply it). This module ships the shared
 *skeleton* (the principle + both instantiations), isolating exactly what is generic (the
 principle) from the single-flow identification (no-other / the ζ-shadow).
 

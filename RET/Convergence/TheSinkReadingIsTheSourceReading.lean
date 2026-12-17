@@ -139,7 +139,7 @@ open RET.Convergence.GranularAmbientViewAsPointing
   (radialDisp transmit transmit_faithful collapse_overwrites_radial)
 open RET.Convergence.ReturnFaceIsTheSymmetrization
   (IsReturnFace returnFace_maps_into_weld gccCollapse_is_the_returnFace)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates)
+open RET.Convergence.WeldTheorem (SelfRelates)
 open RET.Convergence.GPNStrongFullCouplingLaws (GenF GenF.mk gccF granularF integrationF)
 open RET.Convergence.IdempotentLawForcesTheFaceMultiplier
   (Realizes rad rad_gccF rad_integrationF collapseWitness collapseWitness_re collapseWitness_im)

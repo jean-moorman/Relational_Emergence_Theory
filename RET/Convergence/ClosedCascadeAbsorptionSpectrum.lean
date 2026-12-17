@@ -78,10 +78,11 @@ theorem zero_absorption_on_line (θ : ℝ) (s : ℝ) (hs : 0 < s) (ρ : ℂ)
     ρ.re = 1 / 2 :=
   approx_eigenvalue_homogeneous_critical (closedFlow_isometric θ) s hs ρ h
 
-/-! ## §3 — The membership (the ζ-shadow recovery; native closure is `native_rh`) and RH from it
+/-! ## §3 — The membership (open) and RH from it
 
-Re-graded 2026-06-21: RH is closed natively (`NativeRHFromSelfRelation.native_rh` / `RET_riemann_closure`,
-ζ-free). The "membership" here is the ζ-shadow view (Principle XVI), not the load-bearing open. -/
+RH is open: the weld theorem (`WeldFixedLocus.selfRelation_on_weld` / `selfRelates_on_weld`) concerns fixed
+points of `gccCollapse` and does not mention ζ, and the step from ζ's zeros to the weld is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and unproved. The membership here implies RH; it is not proved. -/
 
 /-- The absorption-spectrum membership on the closed cascade: every ζ-zero is an approximate eigenvalue
 (absorption-spectrum point) of the closed cascade flow, `λ_ρ = exp(s(ρ−½))`. The spectral identification,

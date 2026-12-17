@@ -28,7 +28,8 @@ single input `S`.
 horizon entropy / the value of `Λ`. The value of `Λ` is the **one empirical calibration**
 `d_now` (the rollout extent — the single number RET cannot derive, Move 4); its *necessity*
 (finite closure — "what terminates the IRC iteration at finite depth", why `Λ > 0` but tiny)
-is RH, closed (`native_rh`), not an open derivation. What is delivered: the REDUCTION of the
+is, in this reading, RH, which is open (the weld theorem `selfRelation_on_weld` is ζ-free and does not
+supply it). What is delivered: the REDUCTION of the
 entire scale-setting to this one number `S`, with the depth-law and the per-pass contraction
 forced — `N` fixed structurally, calibrated by `d_now`. No CC residual.
 
@@ -106,7 +107,7 @@ theorem scale_setting_reduced_to_entropy (S kappa : ℝ) (hk : 0 < kappa) (hS : 
 3. **The one calibration (re-graded 2026-06-27, NO residual).** `S` (= `3π/Λ`) is the one
    empirical calibration `d_now` (the rollout extent — the single number RET cannot derive,
    Move 4); the IRC TERMINATION's *necessity* (finite closure, why `Λ > 0` but tiny) is RH,
-   closed, not an open derivation. NOT claimed: a numerical `Λ/S/N`. Delivered: the reduction
+   which is open. NOT claimed: a numerical `Λ/S/N`. Delivered: the reduction
    of all scale-setting to this single number, with the depth-law and `κ` forced — `N` fixed
    structurally, calibrated by `d_now`.
 

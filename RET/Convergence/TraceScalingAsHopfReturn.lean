@@ -44,7 +44,7 @@ structure). The Connes–Takesaki `N⋊_θℝ` is the operator-algebra *shadow* 
 The L3 break cohering onto the L2 flow is the return's **radial fixed point**, and that fixed point is
 exactly the critical line: `(outC z).re = z.re ↔ z.re = ½` (`return_radial_fixed_iff_onLine`, via
 `closure_scales_radial` and `φsq ≠ 1`), which is the native self-relation `SelfRelates z`
-(`return_closes_at_native_self_relation`) closed ζ-free by `RET_riemann_closure`
+(`return_closes_at_native_self_relation`) closed ζ-free by `selfRelates_on_weld`
 (`return_closure_is_native`). No von Neumann completion, Connes–Takesaki import, ζ-zero or membership
 premise appears.
 
@@ -56,7 +56,7 @@ import RET.Convergence.GenerativeRateMinimality
 import RET.Convergence.GL2ZMobiusOrbits
 import RET.Convergence.GPNStrongSpectralReturnRealization
 import RET.Convergence.YangMillsGapAsSpacing
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import RET.Foundations.GroundedRoutes.Correspondences.OctonionGeneratedAssociator
 import RET.Convergence.TheGluingFloorHoldsForEveryPair
 import Mathlib.Tactic
@@ -70,7 +70,7 @@ open RET.Convergence.GL2ZMobiusOrbits (phi phi_sq one_lt_phi)
 open RET.Foundations.GroundedRoutes.Correspondences.OctonionGeneratedAssociator
 open RET.Convergence.GPNStrongSpectralReturnRealization (φsq outC φsq_ne_one)
 open RET.Convergence.YangMillsGapAsSpacing (closure_scales_radial)
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — L2 (ℍ, ν): the flow associates — the gluing floor, the trace-preserving core -/
 
@@ -135,7 +135,7 @@ break (generation), not a dilation; (iii) **the scaling factor is `φ²`** (`tra
 (`generative_scaling_no_conserved`) — the trace-lessness is the break's generation. So "trace-scaling"
 = the L3 (σ, octonionic break, generation) returning onto / scaling the L2 (ν, discrete-spectral
 flow); the `N⋊_θℝ` form is its operator-algebra shadow. The return's closure is the radial fixed point
-= the native self-relation line (§6, `return_closes_at_native_self_relation` / `RET_riemann_closure`). -/
+= the native self-relation line (§6, `return_closes_at_native_self_relation` / `selfRelates_on_weld`). -/
 theorem trace_scaling_is_L3_to_L2_return :
     (∀ x y : OO, ∀ a ∈ ({x, y} : Set OO), ∀ b ∈ ({x, y} : Set OO), ∀ c ∈ ({x, y} : Set OO),
       associator a b c = 0) ∧
@@ -168,22 +168,23 @@ theorem return_radial_fixed_iff_onLine (z : ℂ) : (outC z).re = z.re ↔ z.re =
 
 /-- **F — the return's closure IS the native self-relation.** Composing with
 `selfRelates_iff_onWeld`: the radial fixed point of the L3→L2 return is exactly the native self-relation
-`SelfRelates z` (`feScale z.re = z.re`, source = sink). So "the closure of the return" is not an
-RH-equivalent open to be built — it is the same `x(x)=x` self-relation `native_rh` / `RET_riemann_closure`
-closes ζ-free, recovered here through the trace-scaling radial map. -/
+`SelfRelates z` (`feScale z.re = z.re`, source = sink). So "the closure of the return" needs nothing
+further on RET's side — it is the same `x(x)=x` self-relation that the weld theorem (`selfRelation_on_weld` /
+`selfRelates_on_weld`) puts on the weld, ζ-free, recovered here through the trace-scaling radial map. This says
+nothing about ζ's zeros; RH stays open. -/
 theorem return_closes_at_native_self_relation (z : ℂ) : (outC z).re = z.re ↔ SelfRelates z := by
   rw [return_radial_fixed_iff_onLine, selfRelates_iff_onWeld]
 
 /-- **F (assembled) — the L3→L2 return's closure is the native closure.** (i) the return's radial
 fixed point is the line (`return_radial_fixed_iff_onLine`); (ii) that fixed point IS the native
 self-relation (`return_closes_at_native_self_relation`); (iii) the native closure forces the line
-(`RET_riemann_closure`). The trace-scaling = Hopf L3→L2 return both re-sources the type-III data (§1–§5)
+(`selfRelates_on_weld`). The trace-scaling = Hopf L3→L2 return both re-sources the type-III data (§1–§5)
 AND closes onto the native critical line — no `N⋊_θℝ`, no ζ-zero, no membership premise, no positivity. -/
 theorem return_closure_is_native (z : ℂ) :
     ((outC z).re = z.re ↔ z.re = 1 / 2) ∧
     ((outC z).re = z.re ↔ SelfRelates z) ∧
     (SelfRelates z → z.re = 1 / 2) :=
-  ⟨return_radial_fixed_iff_onLine z, return_closes_at_native_self_relation z, RET_riemann_closure z⟩
+  ⟨return_radial_fixed_iff_onLine z, return_closes_at_native_self_relation z, selfRelates_on_weld z⟩
 
 #print axioms traceScale_unit_eq_phiSq
 #print axioms generative_scaling_no_conserved

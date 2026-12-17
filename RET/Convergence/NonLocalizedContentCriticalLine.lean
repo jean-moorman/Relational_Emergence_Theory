@@ -28,11 +28,11 @@ closedness route (`‖λ‖ = 1`) are the two faces of the same locus: positivit
 ## What this is, honestly
 
 This is the **7→1 return read on the spectrum**: the genuine content has *returned closed* (invariant =
-non-leaking = on the circle). The reduction `resonance_invariant_implies_RH` is 0-sorry. The ζ-shadow premise (native closure: `native_rh`; re-graded 2026-06-21) is
+non-leaking = on the circle). The reduction `resonance_invariant_implies_RH` is 0-sorry. The ζ-shadow premise (`ResonanceZeroParamInvariant`, which implies RH and is not proved) is
 reshaped — not "the zeros are eigenvectors (membership)" but **"the genuine spectral content is invariant /
-non-localized"**, i.e. the return is total / the cutoff is not privileged. That is what the 7→1 return and
-GPN-strong's Priority-to-Localization deliver; it is the structural input, stated exactly, NOT assumed as a
-location and NOT smuggled. `Re ρ = ½` is derived from the invariance, never built in.
+non-localized"**, i.e. the return is total / the cutoff is not privileged. RET reads the 7→1 return and
+GPN-strong's Priority-to-Localization as delivering it; that is not proved for ζ's zeros. It is the structural
+input, stated exactly, NOT assumed as a location and NOT smuggled. `Re ρ = ½` is derived from the invariance, never built in.
 -/
 
 import RET.Convergence.AdelicCompressionEscape
@@ -109,14 +109,15 @@ theorem resonance_invariant_implies_RH (s : ℝ) (hs : 0 < s)
 2. **The native reading (7→1 / GPN-strong).** The genuine content has *returned closed*: invariant under the
    flow = non-leaking = on the circle. The escape (`oneSided_escape`) that would break this is realized ONLY
    through the localized cutoff `bump = 1_{[0,1]}`, which "Priority to Localization and Extension" (GPN-strong)
-   forbids as primitive. So the genuine content is invariant, and the critical line follows from closedness.
+   forbids as primitive. On that reading the genuine content is invariant, and the critical line follows from
+   closedness; that ζ's zeros are such invariant content is the open premise (item 3).
    This is the same locus the contraction+FE route of `CompressedTraceReduction` reaches — positivity-closure
    and self-duality meeting at `½` (Principle XVI over-determination), here via the single closedness face.
 
-3. **The ζ-shadow premise, reshaped (NOT a residual, NOT smuggled).** What `resonance_invariant_implies_RH`  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+3. **The ζ-shadow premise, reshaped (open, NOT smuggled).** What `resonance_invariant_implies_RH`
    assumes is `ResonanceZeroParamInvariant`: the zeros are genuine eigenmodes on an **invariant** cokernel.
    The content is the *invariance* (total return / non-localization), not the location — `Re ρ` is derived,
-   never presupposed. The forced object to build is the invariant (returned-closed) cokernel carrying the
+   never presupposed. The premise implies RH and is not proved. The forced object to build is the invariant (returned-closed) cokernel carrying the
    zeros; GPN-strong forbids the localized cutoff that is the only thing breaking invariance.
 
 4. **0-sorry / 0-new-axiom; NO `native_decide`.** `#print axioms` guard below.

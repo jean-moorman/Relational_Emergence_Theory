@@ -4,8 +4,9 @@ Released under the GNU General Public License v3.0 as described in the file LICE
 
 # RET.Convergence.GlobalExplicitFormulaPoleZero — the global pole=zero: every
   ζ-zero IS a drum pole, lifted off the factored-form hypothesis via ζ's analytic
-  order. (The spectral-face convergent shadow, Principle XVI, atop the native
-  closure `NativeRHFromSelfRelation.native_rh`; bears no closure load.)
+  order. (The spectral-face convergent shadow, Principle XVI. RH is open: the weld
+  theorem `WeldFixedLocus.selfRelation_on_weld` does not mention ζ, and the step from
+  ζ's zeros to the weld is equivalent to RH (`RETContentBridges`) and unproved.)
 
 W2 (`ResonancesAreZeros`) shipped the resonance = drum-pole identification at a
 zero *given the factored form* `(z−ρ)^m·h`. This module **discharges that
@@ -38,11 +39,12 @@ supplies for every `ρ` once `Λ₀ ≢ 0`. No RH-content lives here.
 
 The per-zero pole is the *local* term of the Riemann–Weil explicit formula. The
 *sum* over all zeros (Hadamard-product convergence, the order-1 growth of `Λ₀`) is
-the global explicit formula proper; combined with the shipped positivity
-(`weilFormGNS_nonneg`) and the off-line cross-relation negativity
-(`RHWeilTermSelfRelation`/`RHCrossRelationDefiniteness`) it closes RH via Weil's
-criterion. That summation is the next realization step — RET deriving its own
-order-1 trace — not an external import.
+the global explicit formula proper. Weil's criterion turns positivity of ζ's Weil
+functional into RH; that positivity is equivalent to RH and is not proved. The
+shipped `weilFormGNS_nonneg` is `‖·‖² ≥ 0` on `PhaseL2`, and identifying it (with the
+off-line cross-relation negativity, `RHWeilTermSelfRelation`/`RHCrossRelationDefiniteness`)
+with ζ's Weil functional is the open step. The summation is the next realization
+step — RET deriving its own order-1 trace — not an external import.
 
 ## R-α verification: see §R-alpha subsection at module bottom
 -/
@@ -168,9 +170,10 @@ theorem resonanceSet_poles_global (ρ : ℂ) (hρ : ρ ∈ resonanceSet)
 
 4. **RESIDUAL (named — the summation, NOT a wall).** The per-zero pole is the local
    term of the explicit formula. The sum over all zeros (Hadamard / order-1 growth
-   of `Λ₀`) is the global explicit formula proper; with the shipped positivity
-   (`weilFormGNS_nonneg`) + off-line cross-relation negativity it closes RH via
-   Weil's criterion. Realization (RET's order-1 trace), not import.
+   of `Λ₀`) is the global explicit formula proper. Via Weil's criterion, positivity
+   of ζ's Weil functional implies RH; it is not proved (the shipped
+   `weilFormGNS_nonneg` + off-line cross-relation negativity are not yet identified
+   with ζ's functional). Realization (RET's order-1 trace), not import.
 
 5. **0-sorry / 0-new-axiom; NO `native_decide`.** Via `Differentiable.analyticAt`,
    `AnalyticAt.analyticOrderNatAt_eq_iff`, `analyticOrderAt_eq_top`/`_ne_zero`,

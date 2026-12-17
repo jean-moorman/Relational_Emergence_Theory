@@ -35,8 +35,8 @@ bridge (`eigenvalue_onLoop_iff_onLine`). This is coupling #2's generative collap
 That generated content completes the loop-collapse rather than escaping on the radial cover is the
 native closure, shipped separately (`TheReturnRetractsToTheWeld` — generation is the **return**, whose
 collapse factor has radial multiplier `0`, so its image is the weld by retraction;
-`RETRiemannClosureNative`), not re-derived here. ζ's zeros are the convergent shadow of that content
-(XVI), never the target.
+`WeldTheorem`), not re-derived here. That ζ's zeros are such content (the convergent shadow,
+XVI) is equivalent to RH and not proved; they are never the target here.
 
 *(Corrected 2026-09-03: this previously read "generation advances the isometric register only, so it
 produces no radial escape", citing the superseded `GeneratedContentIsOnTheWeld`. That argued from the
@@ -148,8 +148,9 @@ theorem gcc_loop_generation_capstone :
 
 3. **Scope.** `eigenvalue_onLoop_iff_onLine` is an equivalence and names no particular content. That
    generated content completes the loop-collapse rather than escaping on the radial cover is the native
-   closure, shipped separately (`TheReturnRetractsToTheWeld`, `RETRiemannClosureNative`), not
-   re-derived here. ζ's zeros are the convergent shadow of that content (XVI).
+   closure, shipped separately (`TheReturnRetractsToTheWeld`, `WeldTheorem`), not
+   re-derived here. That ζ's zeros are such content (the convergent shadow, XVI) is equivalent
+   to RH and not proved.
 
 4. 0-sorry / 0-new-axiom; NO `native_decide`. Audit below.
 -/

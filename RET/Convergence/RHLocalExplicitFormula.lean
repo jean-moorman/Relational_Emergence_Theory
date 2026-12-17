@@ -123,7 +123,7 @@ theorem drum_faces_meet_locally {f h : ℂ → ℂ} {ρ : ℂ} {m : ℕ} (hm : 0
    length face (primes, `Re>1`) and frequency face (zeros, the strip poles) meet, with no
    operator-algebra apparatus — just `logDeriv(fg) = logDeriv f + logDeriv g`.
 
-3. **RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven).** Assembling the local poles over ALL zeros into  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+3. **RESIDUAL (ζ-shadow / no-other (XVI), NOT separately proven).** Assembling the local poles over ALL zeros into
    the global explicit formula (Hadamard product / sum over zeros) and Weil positivity. Wiring the
    ζ-specific factorization (ζ's zeros have finite analytic `order` — Mathlib) into these gives the
    fully ζ-instantiated statement; the local form, the genuine meeting-point, is shipped. Does NOT

@@ -8,7 +8,7 @@ i-bridge: reality is preserved across the Wick rotation.
 trace-scaling `e^{sλ}` (real time) are one analytic family, the Wick rotation, and the i-bridge
 `z = iλ` is that rotation. The single fact behind all three faces — unitary flow, scaling flow, and
 the content's position — is the *reality of `λ`* (the self-adjointness of the generator). This module
-builds that reality-preservation, 0-sorry, and isolates the exact ζ-shadow step: that the ζ-zeros' i-bridge  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+builds that reality-preservation, 0-sorry, and isolates the exact ζ-side step: that the ζ-zeros' i-bridge
 frequencies are real (= the self-adjoint generator's spectrum).**
 
 ## The Wick family and the three faces of `Im λ = 0`
@@ -27,18 +27,19 @@ of the time:
 So self-adjointness (`Im λ = 0`) ⟹ unitary modular flow ⟹ on the critical line ⟹ real scaling — and
 the implication runs the other way too. The reality is the conserved datum of the Wick rotation.
 
-## The continuation to the ζ-zeros (where it closes, and where it doesn't)
+## The continuation to the ζ-zeros (what it gives, and what it doesn't)
 
 For a ζ-zero `ρ`, the i-bridge frequency is `zeroFreq ρ = −i·(ρ − ½)`, with `Im (zeroFreq ρ) = ½ − Re ρ`
 (`zeroFreq_im`). So **`zeroFreq ρ` is real ⟺ `ρ` is on the critical line.** If every zero's frequency is
 real — i.e. the zeros ARE the (real) spectrum of the self-adjoint modular generator — then RH follows
 (`rh_from_real_frequencies`), because reality is preserved across the Wick rotation by the above.
+`ZeroFrequenciesReal` implies RH; it is not proved.
 
 That single hypothesis — `ZeroFrequenciesReal` — is the analytic-continuation step in its sharpest
 form: *the ζ-zeros are the real spectrum of the self-adjoint generator* (Hilbert–Pólya / the Connes
 adele-class positivity / the Weil-positivity sign). It is RH-grade and is left uninhabited. The
-reality-preservation is built; the identification of the zeros with that real spectrum is the ζ-shadow / no-other
-(native closure: `native_rh`; re-graded 2026-06-21) — the i-bridge does not supply it, because the reality-preservation is a fact about `λ`, while
+reality-preservation is built; the identification of the zeros with that real spectrum is open and equivalent to
+RH (RH is open; the weld theorem `selfRelation_on_weld` does not mention ζ) — the i-bridge does not supply it, because the reality-preservation is a fact about `λ`, while
 `ZeroFrequenciesReal` is a fact about ζ.
 
 ## REAL vs OPEN
@@ -150,7 +151,7 @@ theorem rh_from_real_frequencies (h : ZeroFrequenciesReal) :
    the Wick rotation, with the i-bridge `z = iλ` as that rotation. The reality of `λ` (the generator's
    self-adjointness) is the single conserved datum behind unitarity, on-line-ness, and real scaling —
    preserved across the rotation because it is `λ`'s property, not the time's. So *if* the zeros are
-   the real spectrum of the self-adjoint generator, RH follows.
+   the real spectrum of the self-adjoint generator, RH follows; that identification is not proved.
 
 3. **OPEN (RH-grade — NOT inhabited).** `ZeroFrequenciesReal` — the ζ-zeros are the
    self-adjoint generator's real spectrum (Hilbert–Pólya / Connes positivity). The reality-preservation

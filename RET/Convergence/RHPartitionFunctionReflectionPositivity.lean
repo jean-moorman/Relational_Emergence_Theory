@@ -25,7 +25,7 @@ So the math, built, says cleanly: the partition function's **self-duality** (set
 the **reflection positivity** (every zero pointwise on the self-dual line) is the residual — and it is
 RH. The self-relation `x(x)=x` supplies the positivity *on the self-dual locus* (shipped
 `WeilPositivitySelfDualMechanism.Q_on_fixed_locus`: `θx = x ⟹ Q(x) = ‖x‖² ≥ 0`); whether it extends to
-the off-line content is exactly `ReflectionPositiveOnZeros`, the ζ-shadow extraction (native closure: `native_rh`; re-graded 2026-06-21).
+the off-line content is exactly `ReflectionPositiveOnZeros`, the ζ-shadow extraction (equivalent to RH, open; the weld theorem `selfRelation_on_weld` is ζ-free).
 
 ## Honest grade
 
@@ -105,8 +105,8 @@ def ReflectionPositiveOnZeros : Prop := ∀ β ∈ partitionZeros, betaSigma β 
 
 /-- **CONDITIONAL — RH from the partition function's reflection positivity.** If every partition zero
 is on the self-dual line, then every completed-ζ zero has `Re = ½`. Pure assembly: a ζ-zero `ρ` gives
-the partition zero `ρ/2`, on the line ⟹ `Re(ρ/2) = ¼` ⟹ `Re ρ = ½`. NOT a proof of RH (the hypothesis
-is the ζ-shadow extraction; native closure is `native_rh`). -/
+the partition zero `ρ/2`, on the line ⟹ `Re(ρ/2) = ¼` ⟹ `Re ρ = ½`. NOT a proof of RH: `ReflectionPositiveOnZeros`
+implies RH and is not proved. -/
 theorem rh_from_reflection_positive (h : ReflectionPositiveOnZeros) :
     ∀ ρ, completedRiemannZeta ρ = 0 → ρ.re = 1 / 2 := by
   intro ρ hρ
@@ -132,7 +132,7 @@ theorem rh_from_reflection_positive (h : ReflectionPositiveOnZeros) :
    self-duality and the set-symmetry of its zeros are THEOREMS; the self-dual line is `Re β = ¼`. The
    reflection positivity — every zero pointwise on that line — is the residual, and it is RH. The
    self-relation `x(x)=x` gives positivity on the self-dual locus (`Q_on_fixed_locus`, shipped); the
-   ζ-shadow step is the extension to the off-line zeros (`ReflectionPositiveOnZeros`). This is the real  [native closure `native_rh`; ζ = XVI shadow; re-graded 2026-06-21]
+   ζ-shadow step is the extension to the off-line zeros (`ReflectionPositiveOnZeros`). This is the real
    object (the zeros are literally `Z`'s zeros; no spectral identification), with the residual stated
    honestly.
 

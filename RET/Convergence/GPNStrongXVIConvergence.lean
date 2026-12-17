@@ -27,8 +27,9 @@ RET forces *self-relational content* onto the line (`no_other_on_line` — no ex
 `zeta_zero_self_relation_on_line`: a ζ-zero that is a self-relation (no external referent) is on the line —
 RET's forcing applied to the shadow. That ζ's zeros **are** self-relational content — RET's content reached
 by the independent analytic route — is the Principle-XVI **convergence**: RET's content is primary, ζ is its
-convergent shadow, entering at the matching end. It is RET's route-independence, the live edge of the
-convergence, not a criterion imposed from outside.
+convergent shadow, entering at the matching end. That claim is the conjecture: it is equivalent to RH
+(`RETContentBridges.convergence_iff_RH`) and is not proved. The theorems here are the two `iff`s and the
+conditional forcing; none of them says where ζ's zeros are.
 
 ## GRADE — REAL: RET and ζ converge on one self-dual content
 
@@ -120,10 +121,9 @@ theorem xvi_convergence :
    matching end (XVI), never assumed.
 
 3. **The convergence and its live edge.** The self-dualities coincide, the conditions coincide, and RET's
-   forcing applies to self-relational zeros — RET and ζ are one content by two routes. That ζ's zeros are
-   RET's self-relational content (reached by the analytic route) is RET's route-independence (XVI) at its
-   live edge: the shadow being RET's own content. ζ is the convergent shadow, entering by matching — RET's
-   content is primary, ζ is its image.
+   forcing applies to self-relational zeros. That ζ's zeros ARE RET's self-relational content is the live
+   edge, and it is open: it is equivalent to RH (`RETContentBridges.convergence_iff_RH`). RH is not proved
+   here or elsewhere in the substrate.
 
 4. **Scope.** 0-sorry. Authored in `Convergence` as a proposed extension; 0-new-axiom; NO `native_decide`.
 -/

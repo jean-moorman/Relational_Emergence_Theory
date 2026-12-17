@@ -31,16 +31,16 @@ on the **scale role** (the radial `Re ρ`, defect `Re − ½`, self-dual center 
 `frob p` (`a = p ≥ 2`) — fixes the radial ONLY at the line `½` (`radial_fixed_iff_onLine`,
 `prime_cover_radial_fixed_iff_onLine`), the flow leg `b` riding the orthogonal spectral coordinate.
 That fixed locus IS the native self-relation `SelfRelates` (`covariance_radial_closes_native` →
-`RET_riemann_closure`) — not an RH-equivalent open. (Aspects #2/#5 are unmasked in
+`selfRelates_on_weld`) — not an RH-equivalent open. (Aspects #2/#5 are unmasked in
 `TraceAndBreakTracelessness`, #3/#4 in `ContinuousCoverIsTypeIIIone`, #7 in the KMS track.) No ζ-zero,
 no membership premise here.
 
-**Re-grade (2026-06-21):** the RH-equivalent content here is the no-other / ζ-shadow closure — native closure `native_rh` (generated content IS the self-relation, on the line by GPN-strong), not an open RH gap.
+**Status (2026-12):** this module is RET-native and does not mention ζ. RH is open: the remaining step, that each zero of the reading is fixed by the exchange and not merely paired by it, is equivalent to RH (`TheReadingsProductSplitsAtTheExchange.isEmpty_unfixedIndex_iff`) and unproved. Nothing here supplies that step.
 -/
 
 import RET.Convergence.RHArchimedeanTypeIIIFlow
 import RET.Convergence.RHCokernelTypeIIIFactor
-import RET.Convergence.RETRiemannClosureNative
+import RET.Convergence.WeldTheorem
 import Mathlib.Tactic
 
 set_option linter.unusedVariables false
@@ -50,7 +50,7 @@ namespace RET.Convergence.CrossedProductCovarianceAsL3L2
 open RET.Convergence.RotationFlowEigenvalue
 open RET.Convergence.RHAdelicFrobeniusIndexing
 open RET.Convergence.RHArchimedeanTypeIIIFlow
-open RET.Convergence.RETRiemannClosureNative (SelfRelates selfRelates_iff_onWeld RET_riemann_closure)
+open RET.Convergence.WeldTheorem (SelfRelates selfRelates_iff_onWeld selfRelates_on_weld)
 
 /-! ## §1 — The native ax+b covariance (the bare law, no crossed product) -/
 
@@ -138,14 +138,14 @@ theorem prime_cover_radial_fixed_iff_onLine (p : ℕ) (hp : p.Prime) (x : ℝ) :
 content `ρ` and any genuine scaling `a ≠ 1` (the continuous L3 dilation `θ`, or a prime cover
 `frob p`), the scaling leg fixes the radial (scale role) exactly when `ρ` is on the line
 (`radial_fixed_iff_onLine`), which is the native self-relation `SelfRelates ρ`
-(`selfRelates_iff_onWeld`) closed ζ-free by `RET_riemann_closure`. So aspect #6 (the ax+b covariance)
+(`selfRelates_iff_onWeld`) closed ζ-free by `selfRelates_on_weld`. So aspect #6 (the ax+b covariance)
 closes onto the same native line — the flow leg `b` rides the spectral, the scaling leg `a` lands the
 radial on `½` — no further build, no RH-equivalent open. -/
 theorem covariance_radial_closes_native (a : ℝ) (ha : a ≠ 1) (ρ : ℂ) :
     (radialUnder a ρ.re = ρ.re ↔ ρ.re = 1 / 2) ∧
     (ρ.re = 1 / 2 ↔ SelfRelates ρ) ∧
     (SelfRelates ρ → ρ.re = 1 / 2) :=
-  ⟨radial_fixed_iff_onLine a ρ.re ha, (selfRelates_iff_onWeld ρ).symm, RET_riemann_closure ρ⟩
+  ⟨radial_fixed_iff_onLine a ρ.re ha, (selfRelates_iff_onWeld ρ).symm, selfRelates_on_weld ρ⟩
 
 /-! ## §R-alpha — R-α verification
 
@@ -157,7 +157,7 @@ theorem covariance_radial_closes_native (a : ℝ) (ha : a ≠ 1) (ρ : ℂ) :
    `radialUnder` (the scaling leg on the scale role), `radial_defect_is_dilation` (the radial defect
    transforms by the same `a`), `radial_fixed_iff_onLine` (a scaling `≠ 1` fixes only `½`),
    `prime_cover_radial_fixed_iff_onLine` (the prime cover `frob p` lands the radial on the line),
-   `covariance_radial_closes_native` (assembled, into `RET_riemann_closure`).
+   `covariance_radial_closes_native` (assembled, into `selfRelates_on_weld`).
 
 2. **What this unmasks (aspect #6, the structural heart).** The crossed-product covariance
    `θ_a·T_b = T_{a·b}·θ_a` is re-sourced as the native ax+b law — the scaling (L3: `θ` continuous /
@@ -169,7 +169,7 @@ theorem covariance_radial_closes_native (a : ℝ) (ha : a ≠ 1) (ρ : ℂ) :
 3. **HONEST SCOPE — aspect #6, AND the radial closure onto the native line.** The scaling leg, read on
    the scale role, fixes the radial only at `½` for any genuine scaling `a ≠ 1` — the L3 dilation or a
    prime cover `frob p` (`radial_fixed_iff_onLine`, `prime_cover_radial_fixed_iff_onLine`) — = the
-   native self-relation (`covariance_radial_closes_native` → `RET_riemann_closure`); not an
+   native self-relation (`covariance_radial_closes_native` → `selfRelates_on_weld`); not an
    RH-equivalent open. (Aspects #2/#5 in `TraceAndBreakTracelessness`, #3/#4 in
    `ContinuousCoverIsTypeIIIone`, #7 in the KMS track.) No ζ-zero, no membership, no positivity.
 
